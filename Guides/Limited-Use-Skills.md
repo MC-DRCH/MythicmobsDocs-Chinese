@@ -1,11 +1,11 @@
-**Difficulty: Intermediate**
+**难度：中级 (Difficulty: Intermediate)**
 
-There may be times when you want your skills to only be used a certain ammount of times, maybe you have a Zombie that can shoot 7 fireballs, in this guide we'll be doing just that!
+有些时候你可能希望你的技能只能使用一定次数，也许你有一个可以发射 7 个火球的 Zombie，在本指南中我们将这样做！
 
-We will be using variables to keep track of how many times a skill has been used, and once it reaches the total amount we want to use, the skill will stop working. 
+我们将使用 variables (变量) 来跟踪技能被使用的次数，一旦它达到我们想要使用的总数，技能将停止工作。
 
-# Specific Uses
-This example will add to a variable, but once it reaches 7 the skill will stop working.
+# 特定用途 (Specific Uses)
+此示例将增加一个变量，但一旦它达到 7，技能将停止工作。
 ```yaml
 FireballSkill:
   Conditions:
@@ -14,11 +14,11 @@ FireballSkill:
   - setvariable{var=caster.fireballs;val=<caster.var.fireballs|0>+1}
   - <Your skills mechanics go here>
 ```
-In this example, we are adding a value of "1" to the variable each time the skill is run, setting it to 1 if the variable does not exist at all via [variable fallbacks](/Skills/Variables#variable-fallback), then we run our mechanics as we normally would.
+在这个例子中，每次技能运行时我们都给变量增加值 "1"，如果变量根本不存在，则通过 [variable fallbacks](/Skills/Variables#variable-fallback) 将其设置为 1，然后我们像往常一样运行我们的机制。
 
-Our skill has the [VariableEquals](/skills/conditions/variableequals) condition set which means that once the variable reaches 7, the condition will prevent the skill from running.
+我们的技能设置了 [VariableEquals](/skills/conditions/variableequals) 条件，这意味着一旦变量达到 7，条件将阻止技能运行。
 
-If you would like to reset the counter you can simply using the [VariableUnset]() mechanic.
+如果你想重置计数器，你可以简单地使用 [VariableUnset]() 机制。
 ```yaml
 Skills:
 - variableunset{var=caster.fireballs}

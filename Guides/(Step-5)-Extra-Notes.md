@@ -1,17 +1,17 @@
-Hopefully the getting started guide gives you a good idea of how everything works and where to use things. You should read through the wiki and familiarize yourself with each section so that when the time comes that you need something, you are able to find it.
+希望入门指南能让你对一切如何工作以及在哪里使用事物有一个很好的了解。你应该通读 wiki 并熟悉每个部分，以便当需要某些东西时，你可以找到它。
 
-# Troubleshooting
-Any issues you come across can be troubleshooted using the information found in this page
+# 故障排除 (Troubleshooting)
+你遇到的任何问题都可以使用此页面中找到的信息进行故障排除
 
 [Troubleshooting](/Troubleshooting/Troubleshooting)
 
-# Bugs and Issues
-If you have found something which appears to be a bug with the plugin rather than an error with your code, you can create a post in the issues section of this wiki.
+# 错误和问题 (Bugs and Issues)
+如果你发现了似乎是插件的 bug 而不是你的代码错误的东西，你可以在本 wiki 的 issues 部分创建一个帖子。
 
 [Issues](/../issues)
 
 # Discord
-You can join the MythicMobs Discord to gain access to the support chat where we can help you troubleshoot any issues you may come across or point you in the right direction for creating what you want. While we are always happy to help, we would appreciate it if you have tried to do it yourself, rather than just asking us to do it for you.
+你可以加入 MythicMobs Discord 以获得访问支持聊天的权限，在那里我们可以帮助你解决你可能遇到的任何问题，或者为你指明创建你想要的东西的正确方向。虽然我们总是乐于助人，但如果你能先尝试自己做，而不是只要求我们为你做，我们会很感激。
 
 https://discord.com/invite/K3tqXfT
 

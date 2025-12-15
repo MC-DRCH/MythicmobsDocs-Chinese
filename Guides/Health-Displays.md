@@ -1,9 +1,9 @@
-**Difficulty: Beginner**
+**难度：初学者 (Difficulty: Beginner)**
 
-You may want to display your mobs health to players who are fighting it, there are a few different ways of doing this and this guide will go over them!
+你可能想向正在与之战斗的玩家显示你的 mobs 的生命值，有几种不同的方法可以做到这一点，本指南将介绍它们！
 
 # Boss Bars
-You can create a Boss Bar for your mob and use it to display your mobs health much like the Ender Dragon or Wither has. The process is simple.
+你可以为你的 mob 创建一个 Boss Bar，并用它来显示你的 mobs 生命值，就像 Ender Dragon 或 Wither 一样。过程很简单。
 ```yaml
 SkeletonKing:
   Type: WITHER_SKELETON
@@ -15,11 +15,11 @@ SkeletonKing:
     Style: SEGMENTED_12
 ```
 
-# Nameplate
-You can display the mobs health in its nameplate above it, you can do this many different ways, here are 2 examples, one which shows the mobs health as a number (15/20) and another which has a bar that changes as the mob loses health.
+# 名牌 (Nameplate)
+你可以在 mob 上方的名牌中显示 mobs 生命值，你可以用许多不同的方式做到这一点，这里有 2 个例子，一个显示 mobs 生命值为数字 (15/20)，另一个有一个条形，随着 mob 失去生命值而变化。
 
-### Number
-You will need to use the [SetName](/skills/mechanics/setname) mechanic and the [~onDamaged](/Skills/Triggers/onDamaged) trigger. We will use the mobs display option to set the information. We are using the caster.hp and caster.mhp placeholders to get the current HP and the max HP.
+### 数字 (Number)
+你需要使用 [SetName](/skills/mechanics/setname) 机制和 [~onDamaged](/Skills/Triggers/onDamaged) 触发器。我们将使用 mobs display 选项来设置信息。我们使用 caster.hp 和 caster.mhp 占位符来获取当前 HP 和最大 HP。
 ```yaml
 SkeletonKing:
   Type: WITHER_SKELETON

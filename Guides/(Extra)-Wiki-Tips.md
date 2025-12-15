@@ -1,4 +1,4 @@
-The Wiki is a big and scary place, but it is home to all the information you can need. Here are a few tips that can make navigating the wiki much easier!
+Wiki 是一个庞大而令人生畏的地方，但它包含了你需要的所有信息。这里有一些技巧可以让你更轻松地浏览 Wiki！
 
-# Searching
-Using the search bar located at the top of the page can sometimes be less than reliable, but it is an option. A more ideal approach is identifying which section you need and pressing `ctrl+f` on your keyboard to search through that page. For example, heading to the [Mechanics](/Skills/Mechanics) page presents you with a long list of every mechanic. Using `ctrl+f` you can simply search "Message" and it will take you to the Message mechanic. The same process can be applied to each category, Mechanics, Triggers, Targeters and so on.
+# 搜索 (Searching)
+使用位于页面顶部的搜索栏有时可能不太可靠，但这是一个选择。更理想的方法是确定你需要哪个部分，然后在键盘上按 `ctrl+f` 在该页面中进行搜索。例如，前往 [Mechanics](/Skills/Mechanics) 页面会向你展示一个包含每个机制的长列表。使用 `ctrl+f` 你可以简单地搜索 "Message"，它会将你带到 Message 机制。同样的过程可以应用于每个类别，Mechanics, Triggers, Targeters 等等。
