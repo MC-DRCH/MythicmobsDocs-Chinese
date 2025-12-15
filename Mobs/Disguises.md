@@ -1,21 +1,21 @@
-### Mob Disguises
+### 生物伪装 (Mob Disguises)
 
-**Mob disguises are dependent on the plugins [LibsDisguises ](https://www.spigotmc.org/resources/libs-disguises.81/). They will not work without both of those plugins. [The most up to date documentation for LibsDisguises can be found here](https://www.spigotmc.org/wiki/lib-s-disguises/)**
+**生物伪装依赖于插件 [LibsDisguises ](https://www.spigotmc.org/resources/libs-disguises.81/)。没有这两个插件，它们将无法工作。[LibsDisguises 的最新文档可以在这里找到](https://www.spigotmc.org/wiki/lib-s-disguises/)**
 
-Most features do not require the premium version of LibsDisguises because LibraryAddict is a pretty nice dude.
+大多数功能不需要 LibsDisguises 的高级版本，因为 LibraryAddict 是个很好的人。
 
-### Now that the technical mumbo-jumbo is over... What is a disguise?
+### 既然技术术语讲完了... 什么是伪装？
 
-Disguises allow you to make your mob look like a different mob, a block, or even an item! Disguises are great for shaking things up with mobs, allowing you to do things that are otherwise not possible… for example, making a spider that looks like a zombie– a zombie that climbs walls!. The possibilities are huge.
+伪装允许您让您的生物看起来像另一个生物、方块，甚至是一个物品！伪装非常适合改变生物的外观，允许您做一些本来不可能做到的事情……例如，制造一个看起来像僵尸的蜘蛛——一个会爬墙的僵尸！可能性是巨大的。
 
-Any entity type found in the spigot docs should function correctly.
+spigot 文档中找到的任何实体类型都应该可以正常工作。
 https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html
 
-## How To Set up Disguises
-With the newer versions of MythicMobs, disguises can now be done completely inline using the same **disguise string** syntax as the in-game ``/disguise`` command.
+## 如何设置伪装
+在较新版本的 MythicMobs 中，伪装现在可以使用与游戏内 `/disguise` 命令相同的 **disguise string (伪装字符串)** 语法完全内联完成。
 
-For example, let's say we want a skeleton that is glowing, spinning, and on fire. To get this disguise ingame, we would use the command: ``/disguise SKELETON setGlowing setSpinning setBurning``.
-We can take this command, and use it on a mob next to the disguise option, like in the example below:
+例如，假设我们想要一个发光、旋转且着火的骷髅。要在游戏中获得此伪装，我们将使用命令：`/disguise SKELETON setGlowing setSpinning setBurning`。
+我们可以获取此命令，并将其用于伪装选项旁边的生物，如下例所示：
 ```yml
 SLSkelF:
   Type: ZOMBIE
@@ -29,37 +29,37 @@ SLSkelF:
   Display: '&BSkeletal Fighter\n&ELv.<mob.level>'
   Disguise: SKELETON setGlowing setSpinning setBurning
 ```
-## Disguise Options
+## 伪装选项 (Disguise Options)
 
-You can view additional disguise options by using `/dhelp <disguisetype>`. You can also view more information on types by using `/dhelp`.\
-Examples:
+您可以使用 `/dhelp <disguisetype>` 查看其他伪装选项。您也可以使用 `/dhelp` 查看有关类型的更多信息。\
+示例：
 
 ```yml
-#Invisible powered Creeper
+#隐形的带电苦力怕
 Disguise: creeper setPowered true setInvisible true
 
-#Brown horse with white spots and gold armor
+#带有白点和金马铠的棕色马
 Disguise: horse setColor brown setStyle white_dots setHorseArmor 418
 
-#Upside-down player disguise with Notch's skin
+#倒立的玩家伪装，使用 Notch 的皮肤
 Disguise: player Dinnerbone setSkin Notch
 ```
 
-## Saving Disguises
+## 保存伪装 (Saving Disguises)
 
-1. Download the skin.png file you want to use for your disguises and put it inside of the server/plugins/libsdisguises/skins folder. 
-2. use the command ``/savedisguise RumiIsAwesome player <inherit> setSkin RumiExMachina.png setDynamicName`` to save your skin to a disguise. 
-3. Apply it to your MM with ``Disguise: RumiIsAwesome``
+1. 下载您想要用于伪装的 skin.png 文件，并将其放入 server/plugins/libsdisguises/skins 文件夹中。
+2. 使用命令 `/savedisguise RumiIsAwesome player <inherit> setSkin RumiExMachina.png setDynamicName` 将您的皮肤保存为伪装。
+3. 使用 `Disguise: RumiIsAwesome` 将其应用到您的 MythicMob
 
-### Detailed steps
+### 详细步骤
 
-1. ``RumiIsAwesome`` would be the name of your disguise
-2. ``player`` means it's a player disguise
-3. ``<inherit>`` means it will take its name from `Display:` instead of adding it here
-4. ``setSkin RumiExMachina.png`` is telling it to set the disguise skin to your .png file in the skins folder  So if you have a skin named Goblin.png in the skins folder, use setSkin Goblin.png
-5. ``setDynamicName`` is used to allow the disguise name to change often, useful when you want to display the entity's health in its name
+1. `RumiIsAwesome` 将是您的伪装名称
+2. `player` 表示这是一个玩家伪装
+3. `<inherit>` 表示它将从 `Display:` 获取名称，而不是在此处添加
+4. `setSkin RumiExMachina.png` 告诉它将伪装皮肤设置为 skins 文件夹中的 .png 文件。因此，如果您的 skins 文件夹中有一个名为 Goblin.png 的皮肤，请使用 setSkin Goblin.png
+5. `setDynamicName` 用于允许伪装名称经常更改，当您想在实体名称中显示其实体生命值时很有用
 
-Excessive Example:
+过度示例：
 ```yml
 SneakyDisguisingMob:
   Type: wither_skeleton
@@ -70,12 +70,12 @@ SneakyDisguisingMob:
   Disguise: player Steve setSkin meeeh.png setBurning true setSneaking true setSprinting true setModifyBoundingBox false setDynamicName true
 ```
 
-#### Nameplates
+#### 名牌 (Nameplates)
 
-Nameplates allow you to extend the nameplates of Player-disguise mobs, which are normally limited to 16 characters.
-To use this, simply have Holograms installed and then leave out the “Player” field in your disguise (skin is still required!).
-If you don't specify the player field, it will use the Display field instead using a custom nameplate.
-Additionally, mob names can be put on multiple lines with diacritics (\n)
+名牌允许您扩展玩家伪装生物的名牌，通常限制为 16 个字符。
+要使用此功能，只需安装 Holograms，然后在您的伪装中省略“Player”字段（皮肤仍然是必需的！）。
+如果您不指定玩家字段，它将使用 Display 字段代替使用自定义名牌。
+此外，生物名称可以使用变音符号 (\n) 放在多行上
  
 
 ```yml
@@ -84,15 +84,15 @@ Monkey:
   Display: "this display name is too \n long for players normally"
   Disguise: player Steve setSkin Kurdie.png
 ```
-This feature requires LibsDisguises and the Holograms plugin: [https://www.spigotmc.org/resources/holograms.4924/](https://www.spigotmc.org/resources/holograms.4924/)
+此功能需要 LibsDisguises 和 Holograms 插件：[https://www.spigotmc.org/resources/holograms.4924/](https://www.spigotmc.org/resources/holograms.4924/)
 
-If you have LibsDisguises premium you can use multi line disguise names using the `setDynamicName` option
+如果您拥有 LibsDisguises 高级版，则可以使用 `setDynamicName` 选项使用多行伪装名称
 
 ![image](uploads/e9f3926c7a8d74dfb1b8fa6d2cd2d67c/image.png)
 
-#### Examples
+#### 示例 (Examples)
 
-Examples of Disguises being used:
+使用的伪装示例：
 
 ```yml
 ExampleMob:
@@ -121,26 +121,26 @@ ExampleMob4:
   Disguise: FALLING_BLOCK STONE
 ```
 
-<!-- NOT USED ANYMORE! KEEPING THIS HERE IF ANYONE WANTS TO USE DISGUISE OPTIONS SYNTAX
-## LEGACY: Disguise Options
+<!-- 不再使用！如果有人想使用伪装选项语法，请保留此内容
+## 旧版：伪装选项
 
-### NOTE: As of MM 5.0, you must setup your disguises using inline disguise.
-These options are no longer utilized in modern disguises and the documentation is preserved for historical purposes only.
+### 注意：截至 MM 5.0，您必须使用内联伪装设置伪装。
+这些选项不再用于现代伪装，文档仅出于历史目的而保留。
 
-All disguises have certain options available to them. These options go under the Disguises block, and can only be used in conjunction with a disguise (they will not work on their own). Some options will be mob specific. The lists of options for any entity can be found using `/dhelp <entity>`. Because this is generated by your plugin it should _always_ be up to date.
+所有伪装都有某些可用的选项。这些选项位于 Disguises 块下，并且只能与伪装一起使用（它们本身不起作用）。某些选项是特定于生物的。可以使用 `/dhelp <entity>` 找到任何实体的选项列表。因为这是由您的插件生成的，所以它应该_始终_是最新的。
 
-Here are some common ones that may be of interest to you:
+以下是您可能感兴趣的一些常见选项：
 
-- Disguise.Burning: true - Causes the mob to always appear to be burning
-- Disguise.Blocking: true - Causes certain disguises to be stuck in the “blocking” animation.
-- Disguise.Invisible: true - Makes the mob permanently invisible
-- Disguise.Name: - Sets the disguised entity name
-- Disguise.ShowName: true - Displays a nametag over certain disguises that would not normally have one (such as a block or item)
-- Disguise.Sneaking: true - Causes certain disguises to be stuck in the “sneaking” animation.
-- Disguise.Sprinting: true - Causes certain disguises to be stuck in the “sprinting” animation.
-- Disguise.ModifyBoundingBox: false - Setting this to false will make mobs keep their original hitbox.
-- Disguise.Glowing: [true/false] - Makes the disguise glow permanently.
-- Disguise.Gliding: [true/false] - Makes the disguise glide permanently.
+- Disguise.Burning: true - 使生物看起来总是燃烧
+- Disguise.Blocking: true - 使某些伪装卡在“格挡”动画中。
+- Disguise.Invisible: true - 使生物永久隐形
+- Disguise.Name: - 设置伪装实体的名称
+- Disguise.ShowName: true - 在通常没有名牌的某些伪装（例如方块或物品）上方显示名牌
+- Disguise.Sneaking: true - 使某些伪装卡在“潜行”动画中。
+- Disguise.Sprinting: true - 使某些伪装卡在“疾跑”动画中。
+- Disguise.ModifyBoundingBox: false - 将此设置为 false 将使生物保持其原始碰撞箱。
+- Disguise.Glowing: [true/false] - 使伪装永久发光。
+- Disguise.Gliding: [true/false] - 使伪装永久滑翔。
 
-“Glowing” and “Gliding” were added in version 2.3.2.
+“Glowing”和“Gliding”是在版本 2.3.2 中添加的。
 -->

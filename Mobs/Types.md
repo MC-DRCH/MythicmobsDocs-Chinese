@@ -1,153 +1,149 @@
-Mob Types
+生物类型 (Mob Types)
 =========
 
-This is the current list of entity types implemented into MythicMobs.
-Other Bukkit entitytypes may work but options are only applied to
-supported entities. Custom mob types may work if they are registered in
-Bukkit, but it is not guaranteed nor directly supported. The
-mobtype-strings are not case sensitive. Some entitytypes are only
-available beyond certain versions of Minecraft.
+这是当前实施到 MythicMobs 中的实体类型列表。
+其他 Bukkit 实体类型可能有效，但选项仅适用于受支持的实体。如果自定义生物类型已在 Bukkit 中注册，则它们可能有效，但不保证也不直接支持。生物类型字符串不区分大小写。某些实体类型仅在特定版本的 Minecraft 之后可用。
 
-List
+列表 (List)
 ----
 
-- ALLAY
-- ARMADILLO
-- ARMOR_STAND
-- AXOLOTL
-- BABY_DROWNED
-- BABY_HUSK
-- BABY_PIGLIN
-- BABY_PIGLIN_BRUTE
-- BABY_PIG_ZOMBIE
-- BABY_PIG_ZOMBIE_VILLAGER
-- BABY_ZOGLIN
-- BABY_ZOMBIE
-- BABY_ZOMBIE_VILLAGER
+- ALLAY (悦灵)
+- ARMADILLO (犰狳)
+- ARMOR_STAND (盔甲架)
+- AXOLOTL (美西螈)
+- BABY_DROWNED (幼年溺尸)
+- BABY_HUSK (幼年尸壳)
+- BABY_PIGLIN (幼年猪灵)
+- BABY_PIGLIN_BRUTE (幼年猪灵蛮兵)
+- BABY_PIG_ZOMBIE (幼年僵尸猪人)
+- BABY_PIG_ZOMBIE_VILLAGER (幼年僵尸猪灵村民)
+- BABY_ZOGLIN (幼年佐格林)
+- BABY_ZOMBIE (幼年僵尸)
+- BABY_ZOMBIE_VILLAGER (幼年僵尸村民)
   - BABY_VILLAGER_ZOMBIE
-- BAT
-- BEE
-- BLAZE
-- BLOCK_DISPLAY
-- BOGGED
-- BREEZE
-- BOAT
-- CAT
-- CAMEL
-- CAVE_SPIDER
-- CHEST_BOAT
-- CHICKEN
-- COD
-- COW
-- CREAKING
+- BAT (蝙蝠)
+- BEE (蜜蜂)
+- BLAZE (烈焰人)
+- BLOCK_DISPLAY (方块显示)
+- BOGGED (沼骸)
+- BREEZE (旋风人)
+- BOAT (船)
+- CAT (猫)
+- CAMEL (骆驼)
+- CAVE_SPIDER (洞穴蜘蛛)
+- CHEST_BOAT (运输船)
+- CHICKEN (鸡)
+- COD (鳕鱼)
+- COW (牛)
+- CREAKING (嘎吱)
 - CREAKING_TRANSIENT
-- CREEPER
-- CUSTOM
-- DOLPHIN
-- DONKEY
-- DROWNED
-- ELDER_GUARDIAN
-- ENDER_DRAGON
-- ENDERMAN
-- ENDERMITE
-- EVOKER
-- EXPERIENCE_BOTTLE
+- CREEPER (苦力怕)
+- CUSTOM (自定义)
+- DOLPHIN (海豚)
+- DONKEY (驴)
+- DROWNED (溺尸)
+- ELDER_GUARDIAN (远古守卫者)
+- ENDER_DRAGON (末影龙)
+- ENDERMAN (末影人)
+- ENDERMITE (末影螨)
+- EVOKER (唤魔者)
+- EXPERIENCE_BOTTLE (附魔之瓶)
   - THROWN_EXP_BOTTLE
-- EXPERIENCE_ORB
-- FALLING_BLOCK
-- FOX
-- FROG
-- GHAST
-- GIANT
-- GOAT
-- GLOW_SQUID
+- EXPERIENCE_ORB (经验球)
+- FALLING_BLOCK (下落方块)
+- FOX (狐狸)
+- FROG (青蛙)
+- GHAST (恶魂)
+- GIANT (巨人)
+- GOAT (山羊)
+- GLOW_SQUID (发光鱿鱼)
   - GLOWING_SQUID
-- GUARDIAN
-- HOGLIN
-- HORSE
-- HUSK
-- ILLUSIONER
-- INTERACTION
-- IRON_GOLEM
+- GUARDIAN (守卫者)
+- HOGLIN (疣猪兽)
+- HORSE (马)
+- HUSK (尸壳)
+- ILLUSIONER (幻术师)
+- INTERACTION (交互)
+- IRON_GOLEM (铁傀儡)
   - VILLAGER_GOLEM
-- ITEM
+- ITEM (物品)
   - DROPPED_ITEM
-- ITEM_DISPLAY
-- LLAMA
-- MAGMA_CUBE
+- ITEM_DISPLAY (物品显示)
+- LLAMA (羊驼)
+- MAGMA_CUBE (岩浆怪)
   - LAVA_SLIME
-- MARKER
-- MINECART
-- MINECART_CHEST
+- MARKER (标记)
+- MINECART (矿车)
+- MINECART_CHEST (运输矿车)
   - CHEST_MINECART
-- MINECART_COMMAND
+- MINECART_COMMAND (命令方块矿车)
   - COMMAND_BLOCK_MINECART
   - COMMAND_MINECART
-- MINECART_FURNACE
+- MINECART_FURNACE (动力矿车)
   - FURNACE_MINECART
-- MINECART_HOPPER
+- MINECART_HOPPER (漏斗矿车)
   - HOPPER_MINECART
-- MINECART_MOB_SPAWNER
+- MINECART_MOB_SPAWNER (刷怪笼矿车)
   - SPAWNER_MINECART
-- MINECART_TNT
+- MINECART_TNT (TNT 矿车)
   - TNT_MINECART
-- MULE
-- MUSHROOM_COW
+- MULE (骡)
+- MUSHROOM_COW (蘑菇牛)
   - MOOSHROOM
   - COW_MUSHROOM
-- OCELOT
-- PANDA
-- PARROT
-- PHANTOM
-- PIG
-- PIGLIN
+- OCELOT (豹猫)
+- PANDA (熊猫)
+- PARROT (鹦鹉)
+- PHANTOM (幻翼)
+- PIG (猪)
+- PIGLIN (猪灵)
   - PIGMAN
-- PIGLIN_BRUTE
-- ZOMBIFIED_PIGLIN
+- PIGLIN_BRUTE (猪灵蛮兵)
+- ZOMBIFIED_PIGLIN (僵尸猪灵)
   - ZOMBIE_PIGMAN
   - PIG_ZOMBIE
   - ZOMBIE_PIG
-- ZOMBIFIED_PIGLIN_VILLAGER
-- PILLAGER
-- POLAR_BEAR
-- PRIMED_TNT
+- ZOMBIFIED_PIGLIN_VILLAGER (僵尸猪灵村民)
+- PILLAGER (掠夺者)
+- POLAR_BEAR (北极熊)
+- PRIMED_TNT (点燃的 TNT)
   - TNT
-- PUFFERFISH
-- RABBIT
-- RAVAGER
-- SALMON
-- SHEEP
-- SHULKER
-- SILVERFISH
-- SKELETON
-- SKELETON_HORSE
+- PUFFERFISH (河豚)
+- RABBIT (兔子)
+- RAVAGER (劫掠兽)
+- SALMON (鲑鱼)
+- SHEEP (绵羊)
+- SHULKER (潜影贝)
+- SILVERFISH (蠹虫)
+- SKELETON (骷髅)
+- SKELETON_HORSE (骷髅马)
   - SKELETAL_HORSE
-- SLIME
-- SNIFFER
-- SNOWMAN
+- SLIME (史莱姆)
+- SNIFFER (嗅探兽)
+- SNOWMAN (雪傀儡)
   - SNOW_GOLEM
-- SPIDER
-- STRAY
-- STRIDER
-- SQUID
-- TADPOLE
-- TEXT_DISPLAY
-- TRADER_LLAMA
-- TROPICAL_FISH
-- TURTLE
-- VEX
-- VILLAGER
-- VINDICATOR
+- SPIDER (蜘蛛)
+- STRAY (流浪者)
+- STRIDER (炽足兽)
+- SQUID (鱿鱼)
+- TADPOLE (蝌蚪)
+- TEXT_DISPLAY (文本显示)
+- TRADER_LLAMA (行商羊驼)
+- TROPICAL_FISH (热带鱼)
+- TURTLE (海龟)
+- VEX (恼鬼)
+- VILLAGER (村民)
+- VINDICATOR (卫道士)
   - VINDIOCELOTOR
-- WANDERING_TRADER
-- WARDEN
-- WITCH
-- WITHER
-- WITHER_SKELETON
-- WOLF
-- ZOGLIN
-- ZOMBIE
-- ZOMBIE_HORSE
+- WANDERING_TRADER (流浪商人)
+- WARDEN (监守者)
+- WITCH (女巫)
+- WITHER (凋灵)
+- WITHER_SKELETON (凋灵骷髅)
+- WOLF (狼)
+- ZOGLIN (佐格林)
+- ZOMBIE (僵尸)
+- ZOMBIE_HORSE (僵尸马)
   - ZOMBIFIED_HORSE
-- ZOMBIE_VILLAGER
+- ZOMBIE_VILLAGER (僵尸村民)
   - VILLAGER_ZOMBIE

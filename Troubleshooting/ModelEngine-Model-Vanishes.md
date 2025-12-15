@@ -1,12 +1,12 @@
-If your ModelEngine model vanishes on a server restart, or when you leave the area the mob is in, you need to make sure the Model has the `save` attribute set to true  
+如果您的 ModelEngine 模型在服务器重启或离开生物所在区域时消失，您需要确保模型已将 `save` 属性设置为 true
 
-Your current mob file may have a line like the following:
+您当前的生物文件可能包含如下行：
 ```yaml
 Skills:
 - model{m=Duck;n=name} @self ~onSpawn
 ```
 
-While you can solve the issue by adding the following: 
+虽然您可以通过添加以下内容来解决此问题：
 ```yaml
 Skills:
 - model{m=Duck;n=name;save=true} @self ~onSpawn

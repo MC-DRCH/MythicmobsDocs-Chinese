@@ -1,8 +1,8 @@
-The enchantments attribute is used to apply enchantments to items made using MythicMobs.
-Any of these can be put on any item and can exceed natural enchantment-level limits set by Minecraft.
-Some enchantments may not have any effects if put on items that they weren't made for.
+附魔属性用于将附魔应用于使用 MythicMobs 制作的物品。
+其中任何一个都可以放在任何物品上，并且可以超过 Minecraft 设置的自然附魔等级限制。
+某些附魔如果放在非其设计的物品上可能没有任何效果。
 
-Syntax
+语法 (Syntax)
 ------
 ```yml
 internal_itemname:
@@ -13,18 +13,18 @@ internal_itemname:
   - ...
 ```
 **\<enchantment>**  
-Type of enchantment to be applied to the specified item.
+要应用于指定物品的附魔类型。
 
 **\<level>**  
-The level of the specified enchantment.
+指定附魔的等级。
 
-## Available Enchantments
+## 可用附魔 (Available Enchantments)
 
-A list of available [enchantments](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html) can be found on spigot javadocs
+可以在 spigot javadocs 上找到可用 [附魔](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html) 的列表
 
-Enchantments can also be added via the `namespace:enchant_name` syntax, if there are other providers
+如果有其他提供者，也可以通过 `namespace:enchant_name` 语法添加附魔
 
-## Example
+## 示例 (Example)
 ```yml
 lethal_pickaxe:
   Id: diamond_pickaxe

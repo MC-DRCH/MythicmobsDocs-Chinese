@@ -1,39 +1,39 @@
-MythicMobs has [a lot of commands]. While all of them are useful in their own right, you might want to know about the more useful ones before diving in, and this guide is here for that exact purpose!
+MythicMobs 有 [很多命令]。虽然它们本身都很有用，但在深入研究之前，您可能想了解更有用的命令，本指南正是为此目的而设计的！
 
-# Reload the plugin
-`/mm reload`  
-Without reloading, all the changes you may do will not be applied!
+# 重载插件
+`/mm reload`
+如果不重新加载，您所做的所有更改都不会应用！
 
-# Essentials
-### Spawn a mob
-`/mm mobs spawn [mobtype]`  
-Allows you to spawn the specified mob
-### Remove a mob
-`/mm mobs kill [mobtype]` To kill the specified mobtype  
-`/mm mobs killall` to kill all non persistent mobs  
-`/mm mobs killall <radius>` to kill all non persistent mobs in a radius  
-### Get an item
-`/mm items get [itemname]`  
-To get the specified item
+# 基础命令 (Essentials)
+### 生成生物
+`/mm mobs spawn [mobtype]`
+允许您生成指定的生物
+### 移除生物
+`/mm mobs kill [mobtype]` 杀死指定的生物类型
+`/mm mobs killall` 杀死所有非持久性生物
+`/mm mobs killall <radius>` 杀死半径内的所有非持久性生物
+### 获取物品
+`/mm items get [itemname]`
+获取指定的物品
 
-# Utility
-### Debug Level
-`/mm debug [level]`  
-Ahhhh, the one and only debug command! It allows for more information regarding mechanics and events that are being executed to be printed out in console, based on the level argument passed to it (using `/mm debug 4` will enable debug message "up to level 4" to be displayed, while `/mm debug 0` will disable all debug messages)
-### Listactive
-`/mm mobs listactive <mobtype>`  
-Allows you to list all the active mobs, optionally filtered by their mobtype, and to obtain further information for their entry, teleport to them or kill/remove them
-### Get Coordinates
-`/mm utilities getcoordinates`  
-Allows you to get formatted coordinates of your position and the one pointed and the target's
-### Get Item Info
-`/mm utilities getiteminfo`  
-Allows you to see all of the nbts present on the held item
-### Get Path
-`/mm utilities getpathstring`  
-With this command you can place blocks and obtain a list of coordinates you can use in patrol aigoal or similar instances
-### List All Entities
-`mm utilities listallentities <radius/mobtype>`  
-Allows you to list all entities, enabling you to filter them by the distance or their type
+# 实用工具 (Utility)
+### 调试级别
+`/mm debug [level]`
+啊，唯一的调试命令！它允许将有关正在执行的机制和事件的更多信息打印到控制台中，基于传递给它的级别参数（使用 `/mm debug 4` 将启用显示“高达 4 级”的调试消息，而 `/mm debug 0` 将禁用所有调试消息）
+### 列出活动生物
+`/mm mobs listactive <mobtype>`
+允许您列出所有活动的生物，可选择按其生物类型过滤，并获取有关其条目的更多信息，传送到它们或杀死/移除它们
+### 获取坐标
+`/mm utilities getcoordinates`
+允许您获取您所在位置、指向位置和目标位置的格式化坐标
+### 获取物品信息
+`/mm utilities getiteminfo`
+允许您查看手持物品上存在的所有 NBT
+### 获取路径
+`/mm utilities getpathstring`
+使用此命令，您可以放置方块并获取坐标列表，您可以在 patrol (巡逻) AI 目标或类似实例中使用这些坐标
+### 列出所有实体
+`mm utilities listallentities <radius/mobtype>`
+允许您列出所有实体，使您能够按距离或类型过滤它们
 
-**[>> Step 5](/Guides/(Step-5)-Extra-Notes)**
+**[>> 步骤 5](/Guides/(Step-5)-Extra-Notes)**

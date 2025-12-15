@@ -1,66 +1,61 @@
-This attribute is used to apply potion effects to potion based items.
-Note that potion effects can be added to any kind of item, but will only
-have an actual function on potions. Here is an example:
+此属性用于将自定义药水效果添加到药水、喷溅药水、滞留药水和药箭物品中。
 
-### Format
+### 语法 (Syntax)
 ```yml
-internal_itemname:
-  Id: potion
-  Options:
-    Color: 0,0,0 #rgb(red,green,blue) format
+ItemName:
+  Id: <potion/splash_potion/lingering_potion/tipped_arrow>
   PotionEffects:
-    - <type> <duration> <level>
+  - <type> <duration> <level>
+  - <type> <duration> <level>
 ```
-#### **\<type>**
-The type of potion effect that should be applied. See below for a list of all types.
 
-#### **\<duration>** 
-The duration of the potion effect measured in ticks <sup>(*20 ticks is 1 second*)</sup>.
+**\<type>**
+要应用的药水效果类型。
 
-#### **\<level>** 
-The level modifier for the potion effect. 0 = Level I, 1 = Level II, Etc.
+**\<duration>**
+持续时间（以 tick 为单位）。20 tick = 1 秒。
 
-Potion Effects
---------------
+**\<level>**
+药水效果等级。0 是 1 级。
 
-A complete list of all supported potion effects are listed on the [spigot javadocs](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html)
+### 药水效果类型 (Potion Effect Types)
+
+所有药水效果类型都可以在 [这里](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html) 找到。
 
 <!--
-This is a complete list of all potion effects currently usable by MythicMobs. These can be utilized by either potion based items or the [potion mechanic](/skills/mechanics/potion).
-
-| **Potion Type**        | **Description**                                                                                                     |
-|------------------------|---------------------------------------------------------------------------------------------------------------------|
-| **ABSORPTION**         | Increases the maximum health of an entity with health that cannot be regenerated, but is refilled every 30 seconds. |
-| **BLINDNESS**          | Blinds an entity.                                                                                                   |
-| **BAD_OMEN**           | oof.                                                                                                                |
-| **CONDUIT\_POWER**     | Increases underwater visibility and mining speed, prevents drowning.                                                |
-| **CONFUSION**          | Warps vision on the client.                                                                                         |
-| **DAMAGE\_RESISTANCE** | Decreases damage dealt to an entity.                                                                                |
-| **DOLPHINS\_GRACE**    | Increases swimming speed.                                                                                           |
-| **FAST\_DIGGING**      | Increases dig speed.                                                                                                |
-| **FIRE\_RESISTANCE**   | Stops fire damage.                                                                                                  |
-| **GLOWING**            | Makes the target entity glow.                                                                                       |
-| **HARM**               | Hurts an entity.                                                                                                    |
-| **HEAL**               | Heals an entity.                                                                                                    |
-| **HEALTH\_BOOST**      | Increases the maximum health of an entity.                                                                          |
-| **HUNGER**             | Increases hunger.                                                                                                   |
-| **INCREASE\_DAMAGE**   | Increases damage dealt.                                                                                             |
-| **INVISIBILITY**       | Makes the target invisible.                                                                                         |
-| **JUMP**               | Increases jump height.                                                                                              |
-| **LEVITATION**         | Makes the target entity levitate.                                                                                   |
-| **LUCK**               | Grants the target entity luck.                                                                                      |
-| **NIGHT\_VISION**      | Allows an entity to see in the dark.                                                                                |
-| **POISON**             | Deals damage to an entity over time.                                                                                |
-| **REGENERATION**       | Regenerates health.                                                                                                 |
-| **SATURATION**         | Increases the food level of an entity each tick.                                                                    |
-| **SLOW**               | Decreases movement speed.                                                                                           |
-| **SLOW\_DIGGING**      | Decreases dig speed.                                                                                                |
-| **SLOW\_FALLING**      | Decreases falling speed and negates all fall damage. Eliminates all damage from thrown ender pearls.                |
-| **SPEED**              | Increases movement speed.                                                                                           |
-| **UNLUCK**             | Grants the target entity bad luck.                                                                                  |
-| **WATER\_BREATHING**   | Allows breathing underwater.                                                                                        |
-| **WEAKNESS**           | Decreases damage dealt by an entity.                                                                                |
-| **WITHER**             | Deals damage to an entity over time and gives the health to the shooter.                                            |
+| **Effect**             | **Description**                                                                                     |
+|------------------------|-----------------------------------------------------------------------------------------------------|
+| **ABSORPTION**         | Adds absorption hearts.                                                                             |
+| **BAD\_OMEN**          | Triggers a raid when the player enters a village.                                                   |
+| **BLINDNESS**          | Blinds an entity.                                                                                   |
+| **CONDUIT\_POWER**     | Effects granted by a conduit.                                                                       |
+| **CONFUSION**          | Warps vision on a client.                                                                           |
+| **DAMAGE\_RESISTANCE** | Decreases damage dealt to an entity.                                                                |
+| **DOLPHINS\_GRACE**    | Squeaky dolphin goodness.                                                                           |
+| **FAST\_DIGGING**      | Increases dig speed.                                                                                |
+| **FIRE\_RESISTANCE**   | Stops fire damage.                                                                                  |
+| **GLOWING**            | Makes the target entity glow.                                                                       |
+| **HARM**               | Hurts an entity.                                                                                    |
+| **HEAL**               | Heals an entity.                                                                                    |
+| **HEALTH\_BOOST**      | Increases the maximum health of an entity.                                                          |
+| **HUNGER**             | Increases hunger.                                                                                   |
+| **INCREASE\_DAMAGE**   | Increases damage dealt.                                                                             |
+| **INVISIBILITY**       | Makes the target invisible.                                                                         |
+| **JUMP**               | Increases jump height.                                                                              |
+| **LEVITATION**         | Makes the target entity levitate.                                                                   |
+| **LUCK**               | Grants the target entity luck.                                                                      |
+| **NIGHT\_VISION**      | Allows an entity to see in the dark.                                                                |
+| **POISON**             | Deals damage to an entity over time.                                                                |
+| **REGENERATION**       | Regenerates health.                                                                                 |
+| **SATURATION**         | Increases the food level of an entity each tick.                                                    |
+| **SLOW**               | Decreases movement speed.                                                                           |
+| **SLOW\_DIGGING**      | Decreases dig speed.                                                                                |
+| **SLOW\_FALLING**      | Decreases falling speed and negates all fall damage. Eliminates all damage from thrown ender pearls. |
+| **SPEED**              | Increases movement speed.                                                                           |
+| **UNLUCK**             | Grants the target entity bad luck.                                                                  |
+| **WATER\_BREATHING**   | Allows breathing underwater.                                                                        |
+| **WEAKNESS**           | Decreases damage dealt by an entity.                                                                |
+| **WITHER**             | Deals damage to an entity over time and gives the health to the shooter.                            |
 
 -->
 <!--
@@ -106,7 +101,7 @@ them!
 | 8292               | 16484             |                      | Poison Potion II (1:00)       | Does \~101 damage over a minute                                       |
 | 8297               | 16489             |                      | Strength Potion II (4:00)     | Increase melee damage by 260% + 130% per tier for 4 minutes           |
 -->
-Examples
+示例 (Examples)
 --------
 ```yml
 SupremeHealingPotion:

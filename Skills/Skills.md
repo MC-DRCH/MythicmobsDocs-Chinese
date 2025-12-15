@@ -1,20 +1,20 @@
-Skills are an integral feature of MythicMobs.
-All mobs (and items if you have the [Crucible] add-on) are able to have skills of various types that can be triggered under different circumstances with varying
-conditions. The MythicMob skill system is quite intuitive once you get used to it, and can be used to create anything from simple mobs to incredibly complex bosses.
+技能是 MythicMobs 的一项完整功能。
+所有生物（以及物品，如果您有 [Crucible] 附属插件）都可以拥有各种类型的技能，这些技能可以在不同的情况下以不同的条件触发。
+一旦您习惯了，MythicMob 技能系统就非常直观，可用于创建从简单的生物到极其复杂的 Boss 的任何东西。
 
-Skills are made up of several distinct parts:
+技能由几个不同的部分组成：
 
--   [Mechanics]
--   [Targeters]
--   [Triggers]
--   [Conditions]
+-   [机制 (Mechanics)][Mechanics]
+-   [目标选择器 (Targeters)][Targeters]
+-   [触发器 (Triggers)][Triggers]
+-   [条件 (Conditions)][Conditions]
 
 
-# Getting Started
+# 入门指南
 
-So what makes a skill?
+那么，什么构成了技能呢？
 
-Skills are made up of [skill mechanics][Mechanics], or "base skills", which are simple basic skills by themselves that come with MythicMobs. Each skill mechanic is called in the **Skills** section of a mob. Lets take a look at an example of what this looks like:
+技能由 [技能机制 (skill mechanics)][Mechanics] 或“基础技能”组成，它们本身是 MythicMobs 自带的简单基础技能。每个技能机制都在生物的 **Skills** 部分调用。让我们看一个示例，看看它是什么样子的：
 
 ```yaml
 FieryZombie:
@@ -29,8 +29,7 @@ FieryZombie:
   - etc
 ```
 
-Each skill mechanic is assigned to the mob in a list such as the one
-above. But what would a real mechanic look like? Here's a real example:
+每个技能机制都像上面的列表一样分配给生物。但是真正的机制是什么样子的呢？这是一个真实的例子：
 ```yaml
 FieryZombie:
   Type: ZOMBIE
@@ -40,31 +39,28 @@ FieryZombie:
   - ignite{ticks=100} @target ~onAttack <50% 0.5
 ```
 
-Yikes! What does all of that mean? Let's take a look at what makes up
-this skill:
+哎呀！这都是什么意思？让我们看看这个技能是由什么组成的：
 
 ```yaml
 Skills:
 - mechanic{argument=value} @[targeter] ~on[trigger] [health_modifier] [chance]
 ```
 
-This may still look pretty intimidating, but each part by itself is very
-simple, and some are even optional. Lets break each part down
-separately!
+这可能看起来仍然很吓人，但每个部分本身都很简单，有些甚至是可选的。让我们分别细分每个部分！
 
 
-## Mechanics
+## 机制 (Mechanics)
 
-The first, and most important part of a skill, is the mechanic. This is what you want to happen, it is the base skill you are performing. It may be dealing damage, or setting something on fire, or striking lightning. [There are many different mechanics][Mechanics] you can use, but they are composed of two main types: mechanics that target entities, and mechanics that target a location. Some can target both, or neither.
+技能的第一个也是最重要的部分是机制。这是您想要发生的事情，是您正在执行的基础技能。它可能是造成伤害，或者点燃某物，或者发出闪电。[有很多不同的机制][Mechanics]可供您使用，但它们主要由两种类型组成：针对实体的机制和针对位置的机制。有些可以同时针对两者，或者都不针对。
 
-Most mechanics also have arguments. These come directly after the mechanic name and are surrounded in curly-braces {}. Each argument is separated by a semi-colon (;). Each mechanic has its own arguments, all of which can be found on the [Mechanics] wiki page.
+大多数机制也有参数。这些参数直接位于机制名称之后，并用花括号 {} 包围。每个参数用分号 (;) 分隔。每个机制都有自己的参数，所有这些参数都可以在 [机制 (Mechanics)][Mechanics] wiki 页面上找到。
 
 ```yaml
 Skills:
 - mechanic{option1=value;option2=value;option2=value;...}
 ```
 
-You can also expand the syntax to be more readable if you prefer, but keeping the correct indentation is very important or YAML will be upset. Below is a format I would personally recommend for both its clarity and neatness.
+如果您愿意，您也可以扩展语法使其更易读，但保持正确的缩进非常重要，否则 YAML 会出错。下面是我个人推荐的格式，既清晰又整洁。
 
 ```yaml
 Skills:
@@ -73,7 +69,7 @@ Skills:
            option=value}
 ```
 
-Setting up a mechanic is as simple as identifying the mechanic you want to use and plugging in the options you want. Most options have a default value and are optional. So if you wanted to set someone on fire for 5 seconds, you'd use the ignite mechanic and set the "ticks" option to 100 (there are 20 ticks in a second):
+设置机制就像确定您要使用的机制并插入您想要的选项一样简单。大多数选项都有默认值，并且是可选的。因此，如果您想让某人着火 5 秒，您可以使用 ignite 机制并将 "ticks" 选项设置为 100（1 秒有 20 ticks）：
 
 ```yaml
 Skills:
@@ -81,102 +77,102 @@ Skills:
 ```
 
 
-## Targeters
+## 目标选择器 (Targeters)
 
-Targeters are another core part of implementing skills. Targeters are "what you want the skill to be aimed at". There are many types of targeters, and most can be categorized into targeting "Entities" or "Locations". It is important to choose the right targeter for what you want to do. [Here is a list of all the targeters].
+目标选择器是实现技能的另一个核心部分。目标选择器是“您希望技能针对的目标”。有多种类型的目标选择器，大多数可以归类为针对“实体”或“位置”。为您想要做的事情选择正确的目标选择器很重要。[这里是所有目标选择器的列表][Here is a list of all the targeters]。
 
-Targeters go directly after the mechanic in your skill line, and are always prefixed with an @ symbol. Some can also have their own options, which also go in curley braces after the targeter.
+目标选择器直接位于技能行的机制之后，并始终以 @ 符号为前缀。有些也可以有自己的选项，这些选项也位于目标选择器之后的花括号中。
 
 ```yaml
     Skills:
     - mechanic{option=value} @targeter{option1=value;option2=value;...}
 ```
 
-Going back to our previous example, lets say you want it to set the mob's target on fire. You'd simply do this...
+回到前面的例子，假设您想让它点燃生物的目标。您只需这样做...
 
 ```yaml
 Skills:
 - ignite{ticks=100} @target
 ```
 
-Or perhaps you want it to set ALL players nearby on fire. Let's say within a 5 blocks radius...
+或者也许您想让附近的所有玩家着火。假设在 5 个方块半径内...
 
 ```yaml
 Skills:
 - ignite{ticks=100} @PlayersInRadius{radius=5}
 ```
 
-Essentially, the targeter is what you want to the mechanic to hit.
+本质上，目标选择器就是您希望机制击中的对象。
 
 
-## Triggers
+## 触发器 (Triggers)
 
-Triggers are also a very important part of skills. Triggers determine "what causes this skill to happen".
+触发器也是技能中非常重要的部分。触发器决定“什么导致此技能发生”。
 
-Triggers go directly after the targeter, and generally start with **~on** followed by the trigger name.
+触发器直接位于目标选择器之后，通常以 **~on** 开头，后跟触发器名称。
 
 ```yaml
 Skills:
 - mechanic{option=value} @targeter{option=value} ~onTrigger
 ```
 
-Going back to our previous example, lets say you want this trigger to fire when the mob attacks its target, so its melee attacks apply fire also.
+回到前面的例子，假设您希望此触发器在生物攻击其目标时触发，因此其近战攻击也会施加火焰。
 
 ```yaml
 Skills:
 - ignite{ticks=100} @target ~onAttack
 ```
 
-Some targeters also work hand-in-hand with certain triggers. For example, the @Trigger targeter targets whatever entity triggered the skill. In the example below, the player who right-clicks the mob (interacts with the mob) will be set on fire, as they are the @Trigger.
+某些目标选择器也与某些触发器协同工作。例如，@Trigger 目标选择器针对触发技能的任何实体。在下面的示例中，右键单击生物（与生物交互）的玩家将被点燃，因为他们是 @Trigger。
 
 ```yaml
 Skills:
 - ignite{ticks=100} @Trigger ~onInteract
 ```
 
-**Note: Items have a different set of Triggers. [Click here to see which triggers work with Crucible].**
+**注意：物品有一套不同的触发器。[点击这里查看哪些触发器适用于 Crucible][Click here to see which triggers work with Crucible]。**
 
 
-## Health Modifiers
+## 生命值修正 (Health Modifiers)
 
-Health modifiers are a special type of condition that come after the trigger. These allow you to easily set health ranges at which skills will execute, and are entirely optional to add. Health modifiers come in several simple forms. Here are some examples:
+生命值修正是一种特殊类型的条件，位于触发器之后。这些允许您轻松设置技能执行的生命值范围，并且完全是可选添加的。生命值修正有几种简单的形式。这是一些示例：
 
--   **=90%** - The skill will only trigger when the mob is below 90% health. Please note, using this modifier will cause the skill to only ever trigger once.
--   **&lt;50%** - The skill will only trigger when the mob is below 50% health.
--   **=30%-50%** - The skill will only trigger when the mob is between 30% and 50% health.
--   **&lt;2000** - The skill will only trigger when the mob is below 2000 Health.
--   **&gt;500** - The skill will only trigger when the mob is above 500 Health.
+-   **=90%** - 技能仅在生物生命值低于 90% 时触发。请注意，使用此修饰符将导致技能仅触发一次。
+-   **&lt;50%** - 技能仅在生物生命值低于 50% 时触发。
+-   **=30%-50%** - 技能仅在生物生命值介于 30% 和 50% 之间时触发。
+-   **&lt;2000** - 技能仅在生物生命值低于 2000 时触发。
+-   **&gt;500** - 技能仅在生物生命值高于 500 时触发。
 
-Health Modifiers go directly after the trigger and are prefixed with either **=**, **&lt;**, or **&gt;**, depending on the range you want to use.
+生命值修正直接位于触发器之后，并以 **=**、**&lt;** 或 **&gt;** 为前缀，具体取决于您要使用的范围。
 
 ```yaml
 Skills:
 - mechanic{option=value} @targeter{options=value} ~onTrigger =/</> HealthModifier
 ```
 
-Going back to our previous example, lets say you want the skill to only work when the mob is below 50% health:
+回到前面的例子，假设您希望技能仅在生物生命值低于 50% 时起作用：
 
 ```yaml
 Skills:
 - ignite{ticks=100} @target ~onAttack <50%
 ```
 
-## Chance
+## 几率 (Chance)
 
-Chance is another simple and optional conditional you can add onto skill lines. Chance is always the last thing you put on the skill line, and is a simple decimal number where 1.0 is 100%, 0.5 is 50%, and 0 is 0%.
+几率是您可以添加到技能行的另一个简单且可选的条件。几率始终是您放在技能行上的最后一项，是一个简单的小数，其中 1.0 是 100%，0.5 是 50%，0 是 0%。
 
-So to wrap up the example, lets say you want this trigger to only fire on 50% of melee attacks while below 50% health: 
+总结这个例子，假设您希望此触发器仅在生命值低于 50% 时在 50% 的近战攻击中触发：
 
 ```yaml
 Skills:
 - ignite{ticks=100} @target ~onAttack <50% 0.5
 ```
 
-# Wrapping it all Up
+# 总结
 
-As you can see, while the original skill looked intimidating, breaking it down into pieces makes things much simpler.
+如您所见，虽然原始技能看起来很吓人，但将其分解成各个部分会使事情变得简单得多。
 
-Once you get the hang of using individual base-skills, you can use Meta-Skills to combine them into more complex skills. This will be covered in a later article.
+一旦您掌握了使用单个基础技能的窍门，就可以使用元技能 (Meta-Skills) 将它们组合成更复杂的技能。这将在以后的文章中介绍。
 
   [Crucible]: https://git.mythiccraft.io/mythiccraft/mythiccrucible
   [Mechanics]: /Skills/Mechanics/
@@ -186,6 +182,6 @@ Once you get the hang of using individual base-skills, you can use Meta-Skills t
   [Here is a list of all the targeters]: /Skills/Targeters/
   [Click here to see which triggers work with Crucible]: https://git.mythiccraft.io/mythiccraft/mythiccrucible/-/wikis/Skills/Triggers
 
-# Cheat Sheet
+# 速查表
 ![image](uploads/ebf67740e7bc604db56a95cf62397030/image.png)
-> You can use this fabulous schema made by the fantastic [ShenKuro](https://discord.com/users/695202854134218763)
+> 您可以使用由 [ShenKuro](https://discord.com/users/695202854134218763) 制作的这个很棒的图解

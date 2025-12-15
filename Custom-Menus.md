@@ -1,83 +1,43 @@
-Custom Menus are a special feature added by MythicMobs Premium (or by using MythicRPG with MythicMobs free) that allows you to make, well, custom menus!
+# 自定义菜单 (Custom Menus)
 
-> **This feature requires either [MythicMobs Premium](/Premium-Features) or [MythicRPG](https://mythiccraft.io/index.php?resources/mythicrpg-spells-classes-professions-more.129/) to be used!**
+MythicMobs 允许您创建可以由玩家打开的自定义 GUI 菜单。这对于创建商店、选择器或信息屏幕很有用。
 
-[[_TOC_]]
+### 配置文件
+菜单配置通常放在 `plugins/MythicMobs/Menus` 文件夹中（如果该文件夹不存在，您可以创建它）。
 
-# Custom Menus
-### Creating Menus
-You can create menus by placing them in any `.yml` file inside a `menus` folder in any mythic pack.
-
-For example, you can create a new `.yml` file at `plugins/MythicMobs/menus/custom_menus.yml`. 
-
-Any top-level node will be loaded as a menu using the standard Mythic menu format. For example, to create a menu named `MyCustomMenu` you'd place this in the file:
+### 语法
 ```yaml
-MyCustomMenu:
-  Display: "My Custom Menu"
+MyMenu:
+  Title: 'My Awesome Menu'
   Size: 27
-  Schema:
-    - '1 1 1 1 1 1 1 1 1'
-    - '0 0 0 0 B 0 0 0 0'
-    - '1 1 1 1 1 1 1 1 1'
-  Icons:
-    FILLER:
-      Mapping: 1
-      Material: RED_STAINED_GLASS_PANE
-      Display: ''
-      Model: 1
-    TEST_BUTTON:
-      Mapping: B
-      Material: GOLD_INGOT
-      Model: 4
-      Display: 'Test'
+  Items:
+    Icon1:
+      Material: DIAMOND_SWORD
+      Slot: 11
+      Display: '&aCool Sword'
+      Lore:
+      - '&7Click to get a sword!'
       Skills:
-      - sound{s=entity.chicken.egg}
-      - setcustommenubutton{slot=11;icon=DYNAMIC_BUTTON}
-      - message{m="you hit me"} @self
-    DYNAMIC_BUTTON:
-      Material: IRON_SWORD
-      Model: 100
+      - command{c="give <trigger.name> diamond_sword 1"} @trigger ~onInteract
+    Icon2:
+      Material: BARRIER
+      Slot: 15
+      Display: '&cClose'
+      Skills:
+      - closeinventory @trigger ~onInteract
 ```
 
-This example includes many of the features of the custom menu system.
+### 选项
+- **Title**: 菜单顶部的标题。
+- **Size**: 菜单的大小（必须是 9 的倍数，最大 54）。
+- **Items**: 菜单中的物品列表。
 
-The `Schema` defines how the menu looks - it's basically a `9 x height` grid representing the menu's icons. Each letter/number is mapped to one of the icons defined under the `Icons` section.
+### 物品选项
+- **Material**: 物品的材质。
+- **Slot**: 物品的槽位（0-53）。
+- **Display**: 物品的显示名称。
+- **Lore**: 物品的描述。
+- **Skills**: 点击物品时执行的技能列表。
 
-For example, any slot in the Schema with 1 is mapped to FILLER:
-```yaml
-    FILLER:
-      Mapping: 1
-```
-
-Icons contain:
-- `Mapping`: a letter or number used to map the icon to the schema
-- `Material`: the Material of the icon
-- `Model`: the CustomModelData of the icon
-- `Display`: the Display Name of the icon
-- `Lore`: a list of lines of lore
-- `Skills`: Skills executed when the button is pressed
-
-### Modifying a Menu
-You can modify an open menu using the `setcustommenubutton{slot=11;icon=ICON}` mechanic
-
-### Opening Menus
-To open a custom menu you've created, you can use one of the following:
-- **`Command`** - `/mm menus open [menu] <player>`
-- **`Mechanic`** - the `openCustomMenu{menu=name}` mechanic
-
-# Button Skills
-As shown above, each button in the menu can have a set of skills associated with it. Once the button is clicked, the skills are executed.  
-
-| [Implemented Placeholders]     |
-|--------------------------------|
-| `<skill.var.click-type>`       |
-
-```yaml
-  Skills:
-  - sound{s=entity.chicken.egg}
-  - message{m="<skill.var.click-type>"} @self
-```
-
-
-<!-- LINKS -->
-[Implemented Placeholders]: /Skills/Placeholders#variable-placeholders
+### 打开菜单
+您可以使用命令 `/mm menu open [menu_name]` 打开菜单，或者使用 `menu:open` 机制。

@@ -1,66 +1,13 @@
-Customizing Mob AI
-==================
+MythicMobs 包含一个非常复杂的派系系统，允许您创建彼此战斗、仅攻击玩家、帮助玩家、攻击其他派系的怪物等等！
 
-MythicMobs provides the ability to program custom mob AI in your mobs
-which allows for a huge amount of additional customization as to how
-mobs attack, what targets they choose to attack, and other actions.
+所有这些都通过 [自定义 AI (Custom AI)](/Mobs/Custom-AI) 页面上描述的 AI 目标选择器进行控制。
 
-In the following sections I will provide some examples on how to
-configure a couple common scenarios that you may want to use on your
-server.
+派系完全区分大小写，并且是即时创建的——只需在派系字段中编造任何名称，该生物现在就属于该派系！
 
-**Note on Players:**
-By default, MythicMobs uses a permission system for players to be considered part of a faction. If a player has the permission `faction.(factionname)`, they will be considered in the faction.
+下面我们将详细介绍两个常见的示例，以帮助您开始。
 
-This behavior can be overridden using the API by registering a custom faction provider.
-
-AI Goals, Targets, and Factions
--------------------------------
-
--   Custom AI generally requires two things configured in order to work.
-    You need **AI Goals**, which tell the mob how it should act, and you
-    need **AI Targets** which tells the mob how it should target things.
--   **Factions** are used to separate mobs into groups and will be used
-    later for more advanced configurations.
--   By default, most (not all) Minecraft mobs have some sort of internal
-    list of AI goals that tells them how their AI should work. As an
-    example, the Skeleton AI says that it should target players and that
-    it should use the arrow attack option when attacking said players.
--   In order to re-program AI using MythicMobs we must first clear its
-    AI goals and targets and then add new objectives to these areas.
--   Custom AI does not work with all mobs. Some mobs, such as the
-    Enderdragon, are hard-coded and cannot be changed. **Attempting to
-    change the AI on these may even crash your server, so be wary and
-    use test environments!**
-
-<!-- -->
-```yaml
-DecayingSkeleton:
-  Type: skeleton
-  Display: '&aa decaying skeleton'
-  Health: 15
-  Damage: 1
-  Faction: Undead
-  AIGoalSelectors:
-  - clear
-  - arrowattack
-  AITargetSelectors:
-  - clear
-  - players
-  Options:
-    FollowRange: 10
-    MovementSpeed: 0.2
-    PreventOtherDrops: true
-```
--   This example shows how the Skeleton AI generally works for
-    attacking. (minus all the fluff, such as randomly walking around).
-
-<!-- -->
-
-        * The **AIGoalSelectors** section tells the Skeleton Mob to use the **arrowattack** action when it is going about its day to day goals.
-        * The **AITargetSelectors** section tells the Skeleton Mob that it should look to target players to use the **arrowattack** action on.
-        * As you see **clear** is always first, which in this case wipes the mobs AI so you have a clean slate to work with. This is important otherwise your AI may not function the way you would expect.
-    * Now lets say we want the skeleton to attack other mobs instead and we want him to use a melee attack instead of a ranged attack. See below for how we accomplish this.
+-   **注意：请确保使用 `Despawn: true` 选项，这样如果区块卸载，您就有了一个干净的状态来工作。这一点很重要，否则您的 AI 可能无法按您预期的方式运行。**
+    * 现在假设我们希望骷髅攻击其他生物，并且我们希望它使用近战攻击而不是远程攻击。请参阅下文了解我们如何实现这一目标。
 
 ```yaml
 DecayingSkeleton:
@@ -84,35 +31,24 @@ DecayingSkeleton:
     PreventOtherDrops: true
 ```
 
--   The skeleton AI now is programmed to attack other mobs, and any mobs
-    that attack it first. In addition, it will use the melee attack
-    instead of ranged attack.
+-   现在骷髅 AI 被编程为攻击其他生物，以及任何先攻击它的生物。此外，它将使用近战攻击而不是远程攻击。
 
 <!-- -->
 
-        * The **AIGoalSelectors** section now has the **meleeattack** goal which says to attack using melee. It should be noted that you must equip the skeleton with a sword now so he can use the melee attack since you can't melee with a bow equipped (the skeletons default weapon) This would not be required however for a zombie.
-        * The **AITargetSelectors** section now has the **players** target removed so the skeleton will not actively engage players. Instead it has the **otherfactionmonsters** target, which tells it that it should attack any monsters that are not in its own faction (in this case Undead). There is also **hurtbytarget** selector with a priority of 1 which says that if any other entities attacks the skeleton first (such as a player) then it will retaliate. This target selector is a common one that should be set as a higher priority so that mobs don't end up being exploitable. Without this here, the player could kill the skeleton without it attacking back which generally is not wanted.
+        * **AIGoalSelectors** 部分现在有 **meleeattack** 目标，表示使用近战攻击。需要注意的是，您现在必须为骷髅装备一把剑，这样它才能使用近战攻击，因为装备弓（骷髅默认武器）时无法进行近战攻击。但是，对于僵尸来说，这不是必需的。
+        * **AITargetSelectors** 部分现在移除了 **players** 目标，因此骷髅不会主动攻击玩家。相反，它具有 **otherfactionmonsters** 目标，告诉它应该攻击任何不在其自己派系（在本例中为 Undead）中的怪物。还有一个优先级为 1 的 **hurtbytarget** 选择器，表示如果任何其他实体先攻击骷髅（例如玩家），那么它将进行报复。这个目标选择器很常见，应该设置为较高的优先级，以免生物被利用。如果没有这个，玩家可以在骷髅不还手的情况下杀死它，这通常不是我们想要的。
 
--   For a list of all the target and goal selectors please see [Mob's Custom AI](/Mobs/Custom-AI)
+-   有关所有目标和目的选择器的列表，请参阅 [生物的自定义 AI](/Mobs/Custom-AI)
 
 <!-- -->
 
--   In the next two sections I will provide some examples for AI
-    configuration for two common scenarios you may wish to implement on
-    your server.
+-   在接下来的两节中，我将为您希望在服务器上实施的两种常见场景提供一些 AI 配置示例。
 
-Example 1: Guards attack nearby monsters
+示例 1：守卫攻击附近的怪物
 ----------------------------------------
 
--   In this scenario we want to setup some guards at the entrance to our
-    city which should repel monsters that wander too close. You could
-    use an Iron Golem for this function disguised as a villager, but
-    their AI harder to control and they have special knock-up attacks
-    that make it unfair for the mobs, so we're going to use MythicMobs'
-    Custom AI to accomplish the same thing in a better way.
--   The first thing we need is a beefy guard mob to protect our town.
-    Lets create a skeleton disguised as a villager, and equip him with a
-    sword.
+-   在这种情况下，我们希望在城市入口处设置一些守卫，他们应该击退游荡得太近的怪物。您可以使用伪装成村民的铁傀儡来实现此功能，但它们的 AI 更难控制，并且它们具有特殊的击飞攻击，这使得它们对生物不公平，所以我们将使用 MythicMobs 的自定义 AI 以更好的方式完成同样的事情。
+-   首先我们需要一个强壮的守卫生物来保护我们的城镇。让我们创建一个伪装成村民的骷髅，并给他装备一把剑。
 
 <!-- -->
 
@@ -135,9 +71,7 @@ SummonedGuard1:
   Disguise: villager
 ```
 
--   So if we tie this mob to a mob spawner at our gates, he's going to
-    go attack all of our players in the town so we need to make some
-    adjustments to make him friendly.
+-   因此，如果我们将此生物绑定到大门口的刷怪笼，他将去攻击我们镇上的所有玩家，因此我们需要进行一些调整以使其变得友好。
 
 <!-- -->
 
@@ -169,15 +103,9 @@ SummonedGuard1:
   Disguise: Villager
 ```
 
--   Now the mob will target other factions containing monsters besides
-    his own and will target anyone that hurts him (this will keep some
-    of our less ethical players from killing our guards for the hell of
-    it) He will also open any doors in his way to get to his target.
--   So this is the first half of the problem. Next we need to ensure
-    that our monsters that are roaming outside our walls will attack
-    back against our guards.
--   Below we will grab our Decaying Skeleton mob and configure him as
-    such.
+-   现在，该生物将以除了他自己派系之外包含怪物的其他派系为目标，并将以任何伤害他的人为目标（这将阻止我们一些不道德的玩家为了好玩而杀死我们的守卫）。他还会打开挡在他面前的任何门来到达目标。
+-   所以这是问题的前半部分。接下来我们需要确保在墙外游荡的怪物会反击我们的守卫。
+-   下面我们将抓取我们的 Decaying Skeleton 生物并对其进行如下配置。
 
 <!-- -->
 
@@ -206,40 +134,20 @@ DecayingSkeleton:
     PreventOtherDrops: true
 ```
 
--   Our decaying skeleton is now in the Undead faction (different then
-    the Guard faction) and so he will be attacked by the guard. Also, by
-    adding the **hurtbytarget** target selector, our decaying skeleton
-    will now fight back if engaged with a guard (and ultimately die)
--   For any other mobs we have that spawn near the town, we would want
-    to add the the same AI Goals and Targets as configured above for the
-    skeleton making sure that the mob has a different faction then the
-    guard.
+-   我们的 Decaying Skeleton 现在处于 Undead 派系（不同于 Guard 派系），因此他将受到守卫的攻击。此外，通过添加 **hurtbytarget** 目标选择器，如果我们的 Decaying Skeleton 与守卫交战，现在将会反击（并最终死亡）。
+-   对于我们在城镇附近生成的任何其他生物，我们将要添加与上面为骷髅配置的相同的 AI 目标和选择器，确保该生物具有与守卫不同的派系。
 
 <!-- -->
 
--   Now when we setup our mob spawners for our town guard at the gates,
-    he will repel monsters but ignore players (as long as they leave the
-    guard alone)
--   Some additional settings that we would probably want to set in this
-    case are a short follow range for the guard (5 in this case) and a
-    short leash range for the mob spawner. This will ensure that the
-    guard doesn't go off on a rampage and kill all the monsters that we
-    want our players to be able to kill for experience and loots. We
-    also want to ensure that the guard has the **PreventMobKillDrops**
-    set to true so that his kills don't drop exp/loot for our players.
+-   现在，当我们为大门口的城镇守卫设置生物刷怪笼时，他将击退怪物但忽略玩家（只要他们不打扰守卫）。
+-   在这种情况下，我们可能想要设置的一些额外设置是守卫的短跟随范围（本例中为 5）和生物刷怪笼的短牵引范围。这将确保守卫不会发狂并杀死我们希望玩家能够杀死以获得经验和战利品的所有怪物。我们还想确保守卫将 **PreventMobKillDrops** 设置为 true，这样他的击杀不会为我们的玩家掉落经验/战利品。
 
-Example 2: Orcs and Goblins attack each other
+示例 2：兽人和哥布林互相攻击
 ---------------------------------------------
 
--   So in our world we have two factions, the goblins and the orcs and
-    they don't like each other much. We have a battlefield setup where
-    they are at constant war except right now they are both using the
-    skeleton mob type with its default AI and they aren't doing much
-    fighting.
--   We want to configure them using Mythic Mobs Custom AI so that they
-    fight each other when nearby in addition to any players that wander
-    onto the battlefield.
--   Lets create an Orc mob and a Goblin mob.
+-   所以在我们的世界里有两个派系，哥布林和兽人，他们彼此不太喜欢。我们设置了一个战场，他们处于持续的战争中，只是现在他们都使用具有默认 AI 的骷髅生物类型，并且他们没有进行太多战斗。
+-   我们想使用 Mythic Mobs 自定义 AI 配置它们，以便它们在附近时互相攻击，以及任何游荡到战场上的玩家。
+-   让我们创建一个兽人生物和一个哥布林生物。
 
 <!-- -->
 
@@ -309,16 +217,16 @@ GoblinBattlemaster:
     KnockbackResistance: 0.4    
     PreventMobKillDrops: true
 ```
--   So there are a few things we've configured here of note.
+-   这里我们配置了几点值得注意的地方。
 
 <!-- -->
 
-        * First we have set the orc mob on the **Orc Faction** and the Goblin mob on the **Goblin Faction**. This will logically separate the two mob types.
-        * Next we configure both of the mobs with the standard **clear, opendoors, and meleeattack** actions which is common for most melee type mobs.
-        * Lastly we clear our AI then setup three AI target selectors. 
+        * 首先，我们将兽人生物设置为 **Orc Faction**，将哥布林生物设置为 **Goblin Faction**。这将在逻辑上区分这两种生物类型。
+        * 接下来，我们为这两个生物配置了标准的 **clear, opendoors, 和 meleeattack** 动作，这是大多数近战类型生物所通用的。
+        * 最后，我们清除 AI，然后设置三个 AI 目标选择器。
 
-            * First is the **hurtbytarget** selector which as mentioned before is a good fall back option so that mobs can not be exploited by other mobs or players that they will not retaliate against.
-        * Next is the **specifictargetfaction** selector with the opposing faction in it. This is set to priority 2 so the goblins and orcs will target each other first when they aren't already in combat 
-            * Last is the **players** target selector which tells that mobs to attack players if there are no goblins/orcs nearby.
-    * Lastly remember to set the **PreventMobKillDrops** to true so that warring npc factions don't drop exp / loots for players that happen to wander by.
-    * If we have other goblin or orc mob types, we need only copy and paste these AI configurations into their mob setups and they should react similarly to the two mobs above.
+            * 首先是 **hurtbytarget** 选择器，如前所述，这是一个很好的后备选项，这样生物就不会被其他生物或玩家利用，因为它们不会对那些生物或玩家进行报复。
+        * 接下来是包含对立派系的 **specifictargetfaction** 选择器。将其设置为优先级 2，这样哥布林和兽人在尚未战斗时将首先以对方为目标
+            * 最后是 **players** 目标选择器，如果附近没有哥布林/兽人，它会告诉生物攻击玩家。
+    * 最后记得将 **PreventMobKillDrops** 设置为 true，这样交战的 NPC 派系不会为碰巧经过的玩家掉落经验/战利品。
+    * 如果我们有其他哥布林或兽人生物类型，我们只需将这些 AI 配置复制并粘贴到他们的生物设置中，它们的反应应该与上面的两个生物类似。

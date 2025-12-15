@@ -1,67 +1,41 @@
-### Modelengine Custom Models
+# 模型引擎 (ModelEngine)
 
-**ModelEngine is dependent on the plugin [ModelEngine](https://www.spigotmc.org/resources/conxeptworks-model-engine%E2%80%94ultimate-entity-model-manager-1-14-1-16-5.79477/)  
-and requires the use of a custom resource pack. [The most up to date documentation for ModelEngine can be found here](https://git.lumine.io/mythiccraft/model-engine-4/-/wikis/home).  
-You can also join Mythic's own [support discord](https://discord.com/invite/K3tqXfT) should you need help with your models**
+[ModelEngine](https://www.spigotmc.org/resources/model-engine-ultimate-custom-entity-model-manager.79477/) 是一个允许您将 Blockbench 模型用作生物外观的插件。MythicMobs 与 ModelEngine 深度集成，允许您轻松控制这些模型。
 
-*Modelengine has a free trial for a few special models so you can try before you buy, and there is a free test model on their wiki. You will have to make, or buy, your own models.*
-
-### Now that the technical mumbo-jumbo is over... Why use ModelEngine??
-
-ModelEngine allows anyone with BlockBench to quickly and easily create their own custom models and hit boxes similar to what you would see in mod packs, all in a vanilla client, using armor stands and a resource pack.
-
-It is generally advised to use the `PreventOtherDrops` and `silent` mob options to avoid weird drops or noises coming from your ModelEngine Monster
-
-<!-- ![image](uploads/5862ab1f31634ae0211a3c226d834540/image.png) -->
-![image](uploads/934d66a2973c6e2cabce6d87cc0033db/left.png)
-
-### Mechanics
-
-ModelEngine runs a few mechanics in order to apply to the mob.  
-
-To apply the "kindletronjr" model to a mob you would use this in the skills section of the mob:  
-`- model{mid=kindletronjr;n=false} @self ~onSpawn`  
-To play an attack animation you have made, you would put this in the skills section of a mob:  
-`- state{mid=kindletronjr;s=attack;} @self ~onAttack`
-
-For a full list of attributes and mechanics please visit the ModelEngine wiki:
-https://git.mythiccraft.io/mythiccraft/model-engine-4/-/wikis/home
-
-### Example:
+### 设置模型
+要在 MythicMob 上使用模型，请使用 `Model` 选项。
 
 ```yaml
-KindletronJR:
-  Type: SILVERFISH
-  Health: 20
-  Damage: 0
-  Skills:
-  - model{mid=kindletronjr} @self ~onSpawn
-  - skill{s=KindletronJRInit;sync=true} @self ~onAttack
-  Options:
-    Silent: true
-    MovementSpeed: 0.1
-    MaxCombatDistance: 25
-    PreventOtherDrops: true
-    PreventBlockInfection: true
+MyModelMob:
+  Type: ZOMBIE
+  Model:
+    Id: my_model_id
+    ViewRadius: 64
+    Drive: true
+    DamageTint: true
 ```
 
-Alternatively, the following way of setting the model up is also available:
+### 选项
+- **Id**: 模型的 ID（您在 ModelEngine 中使用的名称）。
+- **ViewRadius**: 模型的可见半径。
+- **Drive**: 生物是否像车辆一样移动。
+- **DamageTint**: 受到伤害时模型是否变红。
+
+### 机制
+MythicMobs 提供了一些特定的机制来控制 ModelEngine 模型。
+
+- [**model:state**](/skills/mechanics/modelstate): 设置模型的动画状态。
+- [**model:bone**](/skills/mechanics/modelbone): 控制模型的骨骼。
+- [**model:damage**](/skills/mechanics/modeldamage): 播放伤害动画。
+- [**model:tint**](/skills/mechanics/modeltint): 给模型着色。
+
+### 示例
 ```yaml
-KindletronJR:
-  Type: SILVERFISH
-  Health: 20
-  Damage: 0
+CoolRobot:
+  Type: IRON_GOLEM
   Model:
-    Id: kindletronjr
-    ViewRadius: 64
-    Drive: false
-    DamageTint: true
+    Id: robot_v1
   Skills:
-  - skill{s=KindletronJRInit;sync=true} @self ~onAttack
-  Options:
-    Silent: true
-    MovementSpeed: 0.1
-    MaxCombatDistance: 25
-    PreventOtherDrops: true
-    PreventBlockInfection: true
+  - model:state{mid=robot_v1;state=attack;speed=1} @self ~onAttack
+  - model:damage @self ~onDamaged
 ```

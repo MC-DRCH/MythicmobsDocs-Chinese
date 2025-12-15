@@ -1,177 +1,34 @@
-Templates are a functionality that allows a mob to "inherit" the characteristics of one or more other mobs.
+模板 (Templates) 允许您创建具有共享属性和能力的生物，这些生物可以用作其他生物的“基础”，而无需重复大量的配置代码。
+这允许您创建“基本”类型，然后创建使用该基本类型的许多变体。
 
-If you are already familiar with Object Oriented Programming, you will then probably find the following quite similar to the concept of Inheritance.
-
-But regardless, Template may still be found to be quite complicated to understand at first. As such, we will be adding more nuanche to the concept as we go on explaining it, starting from the very basics and gettings to the more complex use cases.
-
-[[_TOC_]]
-
-## Introduction
-As already stated, Templates allows a mob to inherit the characteristics of another. But what does this even mean?
-
-To explain it in simpler terms, we will present, as an example, a mob:
+### 模板的工作原理
+模板本质上是生物（或物品），它们已将其配置注入到从它们继承的生物中。
+例如，如果我们有一个名为 `BaseZombie` 的生物，我们可以通过使用 `Template: BaseZombie` 设置将 `BaseZombie` 的所有属性赋予另一个生物，如下所示：
 ```yaml
-ZombieBrute:
-  Type: ZOMBIE
-  Display: "&2Zombie Brute &7[Lv. <caster.level>]&r"
-  Health: 30
-  Damage: 5
-  Faction: Monster
-  Equipment:
-  - Iron_Helmet HEAD
-  - Iron_Chestplate CHEST
-  - Iron_Leggings LEGS
-  - Iron_Boots FEET
-  - Shield OFFHAND
-  Drops:
-  - exp 10-15 1
-  - rotten_flesh 1-2 1
-  - ZombieBrute_Hearth 1 0.01
+BaseZombie:
+  Type: zombie
+  Display: '&aZombie'
+  Health: 100
+  Damage: 10
   Options:
-    AlwaysShowName: true
-    PreventOtherDrops: true
-    PreventRandomEquipment: true
-    PreventSunburn: true
-    PreventItemPickup: true
-    PreventJockeyMounts: true
-    PreventTransformation: true
-  AITargetSelectors:
-  - clear
-  - attacker
-  - players
-  AIGoalSelectors:
-  - clear
-  - meleeattack
-  - randomstroll
-  DamageModifiers:
-  - PROJECTILE 1.15
-  - ENTITY_ATTACK 0.75
-  KillMessages:
-  - '<target.name> was reduced to paste by a <caster.name>'
-  - 'Despite his best efforts, <target.name> could not prevail against a <caster.name>'
-  - '<target.name> was killed by a <caster.name>'
-  Skills:
-  - skill{s=SelectRandomWeapon} @self ~onSpawn
-  - skill{s=ZombieBrute_Bash} @target ~onTimer:60 0.4 ?targetwithin{d=10}
-  - skill{s=CallZombies} @EIR ~onTimer:180 0.6
-```
-That, while not complex to make, certainly has quite a number of elements associated with it, hasn't he? He's got a Faction, some Drops, some Options...
-
-Now, what if we wanted to create another mob that shares some (if not most!) of the characteristics this mob has? We would normally need to copy-paste what we want from one mob to another, and while that works on the short term, what if we want to later *modify* those characteristics? We would need to track down every instance of them being present on some mob and then change those, one by one. That has no scalability whatsoever!
-
-But here, Templates comes to the rescue: remember what we said originally? They allows to inherit characteristics across mobs, and so, we would need to only make one mob that has all of those common characteristics, and if we want to change some of them at a later date, instead of going mob-by-mob, we could just modify that one mob and see the change being automatically applied to any mob that uses it as a template!
-
-And that brings us to our first, real example of using templates.
-
-## Single Template
-Let's say that we want to make a group of mobs share the Factions, the Options, the Ai, some of the Skills and some other element from ZombieBrute. First, we put those elements into a mob
-```yaml
-MonsterFaction_Base:
-  Type: ZOMBIE
-  Faction: Monster
+    MovementSpeed: 0.3
   Drops:
-  - exp 10-15 1
+  - gold_nugget 1 1
+
+FasterZombie:
+  Template: BaseZombie
   Options:
-    AlwaysShowName: true
-    PreventOtherDrops: true
-    PreventRandomEquipment: true
-    PreventSunburn: true
-    PreventItemPickup: true
-    PreventJockeyMounts: true
-    PreventTransformation: true
-  AITargetSelectors:
-  - clear
-  - attacker
-  - players
-  AIGoalSelectors:
-  - clear
-  - meleeattack
-  - randomstroll
-  DamageModifiers:
-  - PROJECTILE 0.75
-  - ENTITY_ATTACK 0.75
-  KillMessages:
-  - '<target.name> was killed by a <caster.name>'
-  Skills:
-  - skill{s=SelectRandomWeapon} @self ~onSpawn
-```
-And once we do that, let's make the (now slimmer) ZombieBrute inherit those
-```yaml
-ZombieBrute:
-  Template: MonsterFaction_Base
-  Display: "&2Zombie Brute &7[Lv. <caster.level>]&r"
-  Health: 30
-  Damage: 5
-  Equipment:
-  - Iron_Helmet HEAD
-  - Iron_Chestplate CHEST
-  - Iron_Leggings LEGS
-  - Iron_Boots FEET
-  - Shield OFFHAND
-  Drops:
-  - rotten_flesh 1-2 1
-  - ZombieBrute_Hearth 1 0.01
-  DamageModifiers:
-  - PROJECTILE 1.15
-  KillMessages:
-  - '<target.name> was reduced to paste by a <caster.name>'
-  - 'Despite his best efforts, <target.name> could not prevail against a <caster.name>'
-  Skills:
-  - skill{s=ZombieBrute_Bash} @target ~onTimer:60 0.4 ?targetwithin{d=10}
-  - skill{s=CallZombies} @EIR ~onTimer:180 0.6
-```
-And there! With just a simple line, `Template: MonsterFaction_Base`, is now being Inherited by `ZombieBrute`, with any elements contained in `MonsterFaction_Base` now being automatically inherited by `ZombieBrute`
-
-```mermaid
-flowchart TD
-    A[MonsterFaction_Base] -->|Is Inherited by| B[ZombieBrute]
+    MovementSpeed: 0.4
 ```
 
-But what about elements that are present on both the mob and its template?
+这将创建一个名为 `FasterZombie` 的生物，它具有与 `BaseZombie` 完全相同的属性（100 生命值，10 伤害等），除了它的移动速度将被覆盖为 0.4。
 
-### Shared Elements
-When both the Mob and its Template share some elements, one of the following three things happens:
-  * The element of the template is overridden by the one in the Mob. (**Overridden**)
-    * Example: both `MonsterFaction_Base` and `ZombieBrute` have a `PROJECTILE` DamageModifier, so the one in `ZombieBrute` overrides the one in the Template, and is the one that is ultimately applied
-  * The element of the Template is added alongside the one of the Mob. (**Partially Overridden**)
-    * Example: Since the Mob has no `Faction` element, it will inherit the one in the Template, ultimately  being considered as part of the `Monsters` faction
-    * Example: both `MonsterFaction_Base` and `ZombieBrute` have a DamageModifiers element, with the Template's having `PROJECTILE` and `ENTITY_ATTACK`, while the Mob has only `PROJECTILE`. Since no `ENTITY_ATTACK` DamageModifier is specified in the Mob, the Template's gets inherited, so in the end the `ZombieBrute` mob will take 75% of the damage it would normally take from the `ENTITY_ATTACK` damage source, despite not having that DamageModifier itself
-  * The elements of the Mob and of the Template are applied simultaneously, if the elements are part of a list. (**Merged**)
-    * Example: `Skills` and `KillMessages` are both a list of mechanics and messagges respectively, so you can add them to both the Template and the Mob and expect to see all of them to be present on the Mob
-    * `AIGoalSelectors` and `AITargetSelectors` are, too, considered a list, so by adding more of them on the Mob, more Selectors are being added at the end of the list, essentially becoming other Selectors but with less importance than the ones in the Template, since Selectors that are placed lower on the list are followed only the one ones above them cannot be.
-      * To clear the Selectors of the Template, just use the `clear` Selector
+### 排除元素
+对于 AI 目标选择器 (AIGoalsSelector) 和 AI 目标选择器 (AITargetSelectors) 元素的行为，必须加以说明，因为仅仅说它们是“合并的”有点过于简化。事实上，生物的选择器被添加到模板的选择器的**末尾**。因此，例如，如果模板具有 `clear`、`meleeattack` AI 目标，而生物具有 `randomstroll` AI 目标，则最终的生物将有效地具有 `clear`、`meleeattack`、`randomstroll` 作为其 AI 目标。
+如果希望重置模板中的选择器，可以使用 [`Exclude`](#excluding-elements) 元素或使用 `clear` 选择器，因为这将“删除”之前的所有选择器。
 
-To make this more understandable, the following is a list of all of the elements a Template may have and how the Mob will treat them if the Mob has them too
-
-| **Element** *(in the Template)*       | **How it is inherited** *(if the Mob has it too)*              |
-|---------------------------------------|----------------------------------------------------------------| 
-| Type                                  | Overridden                                                     |
-| Display                               | Overridden                                                     |
-| Health                                | Overridden                                                     |
-| Damage                                | Overridden                                                     |
-| Armor                                 | Overridden                                                     |
-| Bossbar                               | Overridden                                                     |
-| Faction                               | Overridden                                                     |
-| Mount                                 | Overridden                                                     |
-| Options                               | Partially Overridden (only the shared options are overridden)  |           
-| Modules                               | Partially Overridden (only the shared modules are overridden)  |
-| AIGoalSelectors                       | Merged*                                                        |
-| AITargetSelectors                     | Merged*                                                        |
-| Drops                                 | Merged                                                         |
-| DamageModifiers                       | Partially Overridden (only the shared modifiers are overridden)|
-| Equipment                             | Partially Overridden (only equipment with the same slot is overridden)|
-| KillMessages                          | Merged                                                         |
-| LevelModifiers                        | Partially Overridden (only the shared modifiers are overridden)|
-| Disguise                              | Overridden                                                     |
-| Skills                                | Merged                                                         |
-| Trades                                | Partially Overridden (only trades with the same number are overridden)|
-
-
-\* A special note must be made regarding the behavior of the AIGoalsSelector and the AITargetSelectors elements, as only stating that they are "merged" is a bit reductive. The selector of the Mob are, in fact, added to the end of the Template's. So, for instance, if the Template has a `clear`,`meleeattack` AIGoals and the Mob has a `randomstroll` one, the final mob will effectively have `clear`,`meleeattack`,`randomstroll` as its AIGoals.
-If one wishes to reset the Selectors from the Template, one can either use the [`Exclude`](#excluding-elements) element or use the `clear` Selector, as that will "delete" every Selector that came before it.
-
-### Excluding Elements
-It is possible to stop a Mob from inheriting unwanted elements from its Template using the following syntax
+### 排除元素 (Excluding Elements)
+可以使用以下语法阻止生物从其模板继承不需要的元素
 ```yaml
   Exclude:
   - Element1
@@ -179,7 +36,7 @@ It is possible to stop a Mob from inheriting unwanted elements from its Template
   - {...}
 ```
 
-So, for instance, if we wanted a mob to not inherit the Equipment, the AITargetSelectors and the Skills, we would be using
+因此，例如，如果我们希望一个生物不继承装备、AI 目标选择器和技能，我们将使用
 
 ```yaml
 ExampleMob:
@@ -189,10 +46,10 @@ ExampleMob:
   - AITargetSelectors
   - Skills
 ```
-And the mob will now not inherit the specified elements.
+现在，该生物将不会继承指定的元素。
 
-## Chained Templates
-But why should we stop at only one Template? After all, Templates can have a Template, too! Let's revisit out example from earlier, but this time splitting it up a little bit more
+## 链式模板 (Chained Templates)
+但是为什么要止步于一个模板呢？毕竟，模板也可以有模板！让我们重新审视之前的示例，但这次将其拆分得更细一些
 
 ```yaml
 MonsterFaction_Base:
@@ -256,21 +113,21 @@ ZombieBrute:
   - skill{s=CallZombies} @EIR ~onTimer:180 0.6
 ```
 
-This way, we have created a new mob, `MonsterFaction_MeleeEntity`, that is using `MonsterFaction_Base` as a Template.
+通过这种方式，我们创建了一个新生物 `MonsterFaction_MeleeEntity`，它使用 `MonsterFaction_Base` 作为模板。
 
-And with `ZombieBrute` using `MonsterFaction_MeleeEntity` as a Template, it does not inherit the only elements of `MonsterFaction_MeleeEntity`, but also those that `MonsterFaction_MeleeEntity` itself inherited up to that point.
+当 `ZombieBrute` 使用 `MonsterFaction_MeleeEntity` 作为模板时，它不仅继承了 `MonsterFaction_MeleeEntity` 的元素，还继承了 `MonsterFaction_MeleeEntity` 本身继承的所有元素。
 
 ```mermaid
 flowchart TD
     A[MonsterFaction_Base] -->|Is Inherited by| B[MonsterFaction_MeleeEntity] -->|Is Inherited by| C[ZombieBrute]
 ```
 
-## Multi Templates
-Up until now we have shown how to use a single Template inside of a mob, but a mob can use more than one at the same time.
+## 多重模板 (Multi Templates)
+到目前为止，我们已经展示了如何在生物内部使用单个模板，但生物可以同时使用多个模板。
 
-By simply using a list of Templates as the Template argument, we can make the mob inherit one template after another **from the leftmost on the list to the rightmost**. Simply said, by making a list of templates, it's like we are chaining multiple templates together, starting from the leftmost one and ending with the rightmost one.
+只需使用模板列表作为 Template 参数，我们就可以使生物**从列表中最左边的到最右边的**依次继承一个模板。简单来说，通过制作模板列表，就像我们将多个模板链接在一起，从最左边的开始，到最右边的结束。
 
-But let's see an example to make things clear:
+让我们看一个例子来弄清楚：
 ```yaml
 DiamondArmorSet:
   Type: ZOMBIE
@@ -280,7 +137,7 @@ DiamondArmorSet:
   - Diamond_Leggings LEGS
   - Diamond_Boots FEET
 ```
-This mob does nothing in particular by itself, its only characteristic being the diamond set of armor it has equipped. But if we use it like so:
+这个生物本身并没有什么特别之处，它唯一的特点是装备了一套钻石盔甲。但是如果我们像这样使用它：
 
 ```yaml
 ZombieBrute:
@@ -301,7 +158,7 @@ ZombieBrute:
   - skill{s=CallZombies} @EIR ~onTimer:180 0.6
 ```
 
-Then our dear `ZombieBrute` now will spawn with a shiny new set of diamond armor, since the `DiamondArmorSet` Template is overriding some of the equipments present in `MonsterFaction_MeleeEntity`
+那么我们要亲爱的 `ZombieBrute` 现在生成时将穿戴一套闪亮的新钻石盔甲，因为 `DiamondArmorSet` 模板覆盖了 `MonsterFaction_MeleeEntity` 中存在的一些装备。
 
 ```mermaid
 flowchart TD
@@ -311,8 +168,8 @@ flowchart TD
 
 ##
 
-## Item Templates
-[Items](/Items/Items#template) can use Templating like mobs while referencing other items!
+## 物品模板 (Item Templates)
+[物品](/Items/Items#template) 可以像生物一样使用模板，同时引用其他物品！
 ```yaml
 MyItem:
   Template: MyOtherItem
