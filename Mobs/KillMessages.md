@@ -1,20 +1,32 @@
-Kill Messages allow you to customize what is displayed when a player is killed by your mobs. Normally when someone is killed, it will just print “Player was slain by Zombie” or “Player burned to death”, Etc. Giving your mobs custom kill messages with MythicMobs is easy and can add new depth to… dying.
+自定义击杀信息 (Kill Messages) 允许您在生物杀死玩家时自定义发送给玩家的聊天信息。
 
-Syntax
-------
+您可以根据需要添加任意数量的自定义信息。MythicMobs 会随机选择一条来显示。如果不想在生物杀死玩家时显示任何信息，请将列表留空。
 
-The syntax for adding Kill Messages is simple. You can even have multiple messages defined for each mob (a random one is then chosen).
+要添加自定义击杀信息，只需将 `KillMessages` 字段添加到您的生物中。
+
+该字段中的每行代表一条潜在的信息。您可以使用颜色代码、变量，如果您的信息需要，还可以使用引号。
+
+示例：
 ```yaml
-Souleater:
-  Type: SKELETON
-  Display: 'Soul Eater'
-  Health: 666
+SpecialZombie:
+  Type: zombie
+  Display: '&aSpecial Zombie'
+  Health: 200
+  Damage: 10
   KillMessages:
-  - '<target.name> had their soul completely devoured'
-  - '<target.name><&sq>s soul was feasted upon by <caster.name>'
-  Skills:
-  ...
-````
-It's that easy! Any player killed by the Soul Eater mob would have one of those two custom death messages displayed to the server. [Placeholders](/Skills/Placeholders) can also be used in the message, the important one being <target.name> for the name of the dead player.
-
-For more customization, you can also edit your `config-mobs.yml` file and change KillMessagePrefix. This allows you to put a simple prefix in front of all kill messages (Placeholders do not work in the prefix).
+  - '<target.name> was killed by a Special Zombie'
+  - '<target.name> thought he could take on a Special Zombie'
+  - 'A Special Zombie has killed <target.name>'
+```
+```yaml
+AnotherZombie:
+  Type: zombie
+  KillMessages:
+  - '<target.name> was completely annihilated by <caster.name>!'
+```
+```yaml
+SilentKiller:
+  Type: zombie
+  KillMessages: []
+```
+`SilentKiller` 不会广播任何死亡信息。

@@ -1,123 +1,76 @@
-JavaDocs
---------
+# API (应用程序接口)
 
-JavaDocs for Mythic API can be found here:
+### 在线 Javadocs
+[**MythicMobs Javadocs**](https://ci.lumine.io/job/MythicMobs/javadoc/)
 
-1.  <https://www.mythiccraft.io/javadocs/mythic/>
-
--------------------------
-## Repositories
-
-#### Maven
-```xml
-<repository>
-    <id>nexus</id>
-    <name>Lumine Releases</name>
-    <url>https://mvn.lumine.io/repository/maven-public/</url>
-</repository>
-```
-#### Gradle (Groovy)
-```groovy
-repositories {
-    // ...
-    mavenCentral()
-    maven { url 'https://mvn.lumine.io/repository/maven-public/' }
-}
-```
-#### Gradle (Kotlin)
-```kotlin
-repositories {
-    // ...
-    mavenCentral()
-    maven(url = "https://mvn.lumine.io/repository/maven-public/")
-}
-```
-
-## Dependencies
-#### Maven
-```xml
-<dependency>
-    <groupId>io.lumine</groupId>
-    <artifactId>Mythic-Dist</artifactId>
-    <version>5.6.1</version>  
-    <scope>provided</scope>
-</dependency>
-```
-#### Gradle (Groovy)
-```groovy
-dependencies {
-    //...
-    compileOnly 'io.lumine:Mythic-Dist:5.6.1'
-}
-```
-#### Gradle (Kotlin)
-```kotlin
-dependencies {
-    // ...
-    compileOnly("io.lumine:Mythic-Dist:5.6.1")
-}
-```
---------------------------
-
-Examples
---------
-The MythicMobs API contains numerous events and helper classes to help
-you utilize our mobs, items, and skill systems.
-
-Some examples to help you get started can be found here:
-
-1.  [MythicMobs API Examples Repo](https://github.com/xikage/MythicMobs-API-Examples)
-
-### Spawning a MythicMob
-
+### 如何在您的插件中获取 MythicMobs
 ```java
-MythicMob mob = MythicBukkit.inst().getMobManager().getMythicMob("SkeletalKnight").orElse(null);
-Location spawnLocation = player.getLocation();
-if(mob != null){
-    // spawns mob            
-    ActiveMob knight = mob.spawn(BukkitAdapter.adapt(spawnLocation),1);
-    
-    // get mob as bukkit entity
+public class MyPlugin extends JavaPlugin {
+  private MythicMobs mythicMobs;
+
+  @Override
+  public void onEnable() {
+    mythicMobs = JavaPlugin.getPlugin(MythicMobs.class);
+  }
+}
+```
+
+### 如何生成 Mythic Mob
+```java
+// 检查给定的生物类型是否存在
+if(mythicMobs.getMobManager().getMythicMob("SkeletalKnight").isPresent()){
+    // 获取 MythicMob
+    MythicMob mob = mythicMobs.getMobManager().getMythicMob("SkeletalKnight").get();
+
+    // 在给定位置生成生物
+    ActiveMob knight = mob.spawn(BukkitAdapter.adapt(location), 1);
+
+    // 如果您想获取 org.bukkit.entity.Entity
     Entity entity = knight.getEntity().getBukkitEntity();
 }
 ```
 
-### Check if a Bukkit Entity is a MythicMob
+### 事件 (Events)
+要使用事件，您必须将 `MythicMobs` 添加为您的插件的 `depend`（依赖项）。
+
+| 事件 | 描述 |
+|---|---|
+| `MythicMobSpawnEvent` | 当 Mythic Mob 生成时触发 |
+| `MythicMobDeathEvent` | 当 Mythic Mob 死亡时触发 |
+| `MythicMobDespawnEvent` | 当 Mythic Mob 消失时触发 |
+| `MythicMobLootDropEvent` | 当 Mythic Mob 掉落战利品时触发 |
+| `MythicMechanicLoadEvent` | 当 Mythic Mechanic 加载时触发 |
+| `MythicConditionLoadEvent` | 当 Mythic Condition 加载时触发 |
+| `MythicTargeterLoadEvent` | 当 Mythic Targeter 加载时触发 |
+| `MythicDropLoadEvent` | 当 Mythic Drop 加载时触发 |
+| `MythicReloadedEvent` | 当 MythicMobs 重载时触发 |
+
+### 示例：创建自定义机制
 ```java
-Entity bukkitEntity = ...;
-boolean isMythicMob = MythicBukkit.inst().getMobManager().isMythicMob(bukkitEntity);
-if(isMythicMob){
-    // ...             
+public class MyCustomMechanic implements ITargetedEntitySkill {
+    
+    public MyCustomMechanic(MythicLineConfig config) {
+        super(config.getLine(), config);
+    }
+
+    @Override
+    public SkillResult castAtEntity(SkillMetadata data, AbstractEntity target) {
+        // 在这里做您的事情
+        return SkillResult.SUCCESS;
+    }
 }
 ```
-
-### Get ActiveMob instance from Bukkit Entity
+然后您需要注册它：
 ```java
-Entity bukkitEntity = ...;
-Optional<ActiveMob> optActiveMob = MythicBukkit.inst().getMobManager().getActiveMob(bukkitEntity.getUniqueId());
-optActiveMob.ifPresent(activeMob -> {
-    //...
-}).orElse(() -> /* ... */);
+@EventHandler
+public void onMythicMechanicLoad(MythicMechanicLoadEvent event) {
+    if(event.getMechanicName().equalsIgnoreCase("MyCustomMechanic")) {
+        event.register(new MyCustomMechanic(event.getConfig()));
+    }
+}
 ```
-
-### Get a collection of ActiveMobs using a predicate
-```java
-Collection<ActiveMob> activeMobs = MythicBukkit.inst().getMobManager().getActiveMobs(am -> am.getMobType().equals("SkeletalKnight"));
+现在您可以在您的技能配置中使用它：
+```yaml
+Skills:
+- MyCustomMechanic @target
 ```
-<!--
-Events
-------
-
-|                                                                  |                                                |
-|------------------------------------------------------------------|------------------------------------------------|
-| Event                                                            | Description                                    |
-| [MythicReloadedEvent](/api/events/MythicReloadedEvent)           | Called when the plugin is reloaded             |
-| [MythicMobSpawnEvent](/api/events/MythicMobSpawnEvent)           | Called when a MythicMob spawns                 |
-| [MythicMobDeathEvent](/api/events/MythicMobDeathEvent)           | Called when a MythicMob dies                   |
-| [MythicMobDespawnEvent](/api/events/MythicMobDespawnEvent)       | Called when a MythicMob despawns without dying |
-| [MythicMobLootDropEvent](/api/events/MythicMobLootDropEvent)     | Called right before a loot table is generated  |
-| [MythicConditionLoadEvent](/api/events/MythicConditionLoadEvent) | Called when a custom condition is loaded       |
-| [MythicDropLoadEvent](/api/events/MythicDropLoadEvent)           | Called when a custom drop is loaded            |
-| [MythicMechanicLoadEvent](/api/events/MythicMechanicLoadEvent)   | Called when a custom mechanic is loaded        |
-| [MythicTargeterLoadEvent](/api/events/MythicTargeterLoadEvent)   | Called when a custom targeter is loaded        |
--->

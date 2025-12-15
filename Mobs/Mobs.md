@@ -1,31 +1,26 @@
-MythicMobs is based all around customized entities/mobs and there are
-plenty of options, attributes that you can utilize. Below you find a
-complete list of options/attributes that can be added to your custom
-creations.
+MythicMobs 的核心在于自定义实体/生物 (mobs)，并且您可以利用大量的选项和属性。在下面，您将找到可以添加到自定义创作中的选项/属性的完整列表。
 
-Most of the options below are optional, meaning you don't have to configure the entire
-list every time you are creating a new mob. All that really is required
-are the `Internal_Name` and the `Type`.
+下面的大多数选项都是可选的，这意味着您不必每次创建新生物时都配置整个列表。真正需要的只有 `Internal_Name` (内部名称) 和 `Type` (类型)。
 
-Table Of Contents:
+目录：
 
 [[_TOC_]]
 
-## Breaking Down The Mob Configuration
+## 解析生物配置
 
-#### Internal_Name
-This string will be how your mob will be referenced internally in MythicMobs and can be any name you like.
-Must be a unique name and does not clash with other internal mob names, **NO SPACES ALLOWED**.
+#### Internal_Name (内部名称)
+此字符串将是 MythicMobs 内部引用您的生物的方式，可以是您喜欢的任何名称。
+必须是唯一名称，并且不与其他内部生物名称冲突，**不允许包含空格**。
 ```yml
 example_name:
 ```
 
-#### Type
-This field determines which entity type your creation will be based upon.
-A complete list of available [entity types] can be found on spigot javadocs, while [here](/Mobs/Types) you can find a list of types that are explicitly implemented.
-> Several mob options for new entity types that Minecraft adds to the base game will not function until Mythic adds support for said entity types  
+#### Type (类型)
+此字段确定您的创作将基于哪种实体类型。
+可以在 spigot javadocs 上找到可用 [实体类型 (entity types)] 的完整列表，而 [这里](/Mobs/Types) 您可以找到明确实现的类型列表。
+> Minecraft 添加到基础游戏的某些新实体类型的几个生物选项在 Mythic 添加对这些实体类型的支持之前将无法运行。
 
-> Some entity types can have negative, hard-to-discover quirks. It is advised that you refer to the [unstable entity types](/Mobs/Mobs/Unstable-Entity-Types) page in order to form a better opinion on what entity you should be using for your current endeavor 
+> 某些实体类型可能具有负面的、难以发现的怪癖。建议您参考 [不稳定实体类型](/Mobs/Mobs/Unstable-Entity-Types) 页面，以便更好地了解当前应该使用什么实体。
 ```yml
 example_mob:
   Type: zombie
@@ -35,10 +30,10 @@ another_mob:
   Type: ZOMBIE
 ```
 
-#### Display
-Sets the display name of the mob.
-This option supports color codes and [placeholders].
-**The mob's name will not change or update on its own, you have to use [setname] mechanic to change or update it.**
+#### Display (显示名称)
+设置生物的显示名称。
+此选项支持颜色代码和 [占位符 (placeholders)]。
+**生物的名称不会自行更改或更新，您必须使用 [setname] 机制来更改或更新它。**
 ```yml
 example_mob:
   Type: zombie
@@ -50,11 +45,11 @@ example_mob:
   Display: Example Mob <caster.hp> <red><&heart></red>
 ```
 
-#### Health
-Sets the base value of the mob's max health attribute.
-Mythic doesn't have any limitations on max health but Spigot, however, caps the max health at `2048`.
-This can easily be changed in spigot's configuration file, `server_root\spigot.yml`.
-Whenever the mob is holding or wearing an item with attribute modifiers will also affect the total max health.
+#### Health (生命值)
+设置生物最大生命值属性的基础值。
+Mythic 对最大生命值没有任何限制，但是 Spigot 将最大生命值限制为 `2048`。
+这可以在 spigot 的配置文件 `server_root\spigot.yml` 中轻松更改。
+无论何时，生物持有或穿戴具有属性修饰符的物品也会影响总最大生命值。
 ```yml
 example_mob:
   Type: zombie
@@ -62,11 +57,11 @@ example_mob:
   Health: 30
 ```
 
-#### Damage
-Sets the base value of the mob's melee attack damage attribute.
-1 damage equals to 0.5 hearts, so a mob with 6 damage will deal 3 full hearts of damage.
-This attribute will never affect damage done by ranged attacks, like arrows or potions.
-Whenever the mob is holding or wearing an item with attribute modifiers will also affect the mob's melee damage.
+#### Damage (伤害)
+设置生物近战攻击伤害属性的基础值。
+1 点伤害等于 0.5 颗心，因此 6 点伤害的生物将造成 3 颗完整之心的伤害。
+此属性永远不会影响远程攻击造成的伤害，如箭矢或药水。
+无论何时，生物持有或穿戴具有属性修饰符的物品也会影响生物的近战伤害。
 ```yml
 example_mob:
   Type: zombie
@@ -74,10 +69,10 @@ example_mob:
   Damage: 20
 ```
 
-#### Armor
-Sets the base value of the mob's armor attribute. 
-Minecraft caps the max armor value to 30.
-Whenever the mob is holding or wearing an item with attribute modifiers will also affect the total armor.
+#### Armor (护甲)
+设置生物护甲属性的基础值。
+Minecraft 将最大护甲值限制为 30。
+无论何时，生物持有或穿戴具有属性修饰符的物品也会影响总护甲。
 ```yml
 example_mob:
   Type: zombie
@@ -85,8 +80,8 @@ example_mob:
   Armor: 25
 ```
 
-#### HealthBar
-Creates a basic health bar hologram above the mob, once the mob has been damaged.
+#### HealthBar (血量条)
+一旦生物受到伤害，就在生物上方创建一个基本的血量条全息图。
 ```yml
 example_mob:
   Type: zombie
@@ -97,10 +92,10 @@ example_mob:
     Offset: 1.45
 ```
 
-#### BossBar
-Defines and controls the health bar of the mob.
-Looks like the Ender Dragon's or the Wither's health bar, but is configurable in appearance.
-See [BossBar](/Mobs/BossBar)
+#### BossBar (Boss 血条)
+定义和控制生物的 Boss 血条。
+看起来像末影龙或凋灵的血条，但外观可配置。
+参见 [BossBar](/Mobs/BossBar)
 ```yml
 example_mob:
   Type: zombie
@@ -116,9 +111,9 @@ example_mob:
     PlayMusic: true
 ```
 
-#### Faction
-Sets the mob's faction, which can be used for advanced [Custom AI] configurations or [targeter filtering].
-Faction is case-sensitive, so be careful when using faction conditions.
+#### Faction (派系)
+设置生物的派系，可用于高级 [自定义 AI (Custom AI)] 配置 or [目标选择器过滤 (targeter filtering)]。
+派系区分大小写，因此在使用派系条件时要小心。
 ```yml
 example_mob:
   Type: zombie
@@ -126,19 +121,19 @@ example_mob:
   Faction: Tank
 ```
 
-#### Mount
-Sets the mount of your mob. 
-Must be another MythicMob.
-The mob will automatically ride on the defined mount when it spawns.
+#### Mount (坐骑)
+设置生物的坐骑。
+必须是另一个 MythicMob。
+生物生成时会自动骑在定义的坐骑上。
 ```yml
 another_example:
   Type: chicken
   Mount: example_mo
 ```
 
-#### Display Options
-Sets the display entity options.
-A list of available display options can be found in the [Display Options](/Mobs/DisplayOptions) page
+#### Display Options (显示选项)
+设置显示实体选项。
+可以在 [显示选项 (Display Options)](/Mobs/DisplayOptions) 页面找到可用显示选项的列表。
 ```yml
 cool_display:
   Type: block_display
@@ -146,10 +141,9 @@ cool_display:
     Block: grass_block
 ```
 
-#### Options
-This is a special field which comes with numerous sub-options, like determining if the mob should despawn,
-setting knockback resistance, follow range, movement speed and many more.
-A list of available mob options can be found in the [Mob Options](/Mobs/Options) page
+#### Options (选项)
+这是一个特殊字段，包含许多子选项，例如确定生物是否应该消失、设置击退抗性、跟随范围、移动速度等等。
+可以在 [生物选项 (Mob Options)](/Mobs/Options) 页面找到可用生物选项的列表。
 ```yml
 slow_persistent_mob:
   Type: husk
@@ -158,8 +152,8 @@ slow_persistent_mob:
     Despawn: PERSISTENT
 ```
 
-#### Modules
-This field allows you to enable or disable modules, like [Threat Tables] and/or [Immunity Tables]
+#### Modules (模块)
+此字段允许您启用或禁用模块，如 [仇恨列表 (Threat Tables)] 和/或 [免疫列表 (Immunity Tables)]
 ```yml
 example_mob:
   Type: husk
@@ -168,8 +162,8 @@ example_mob:
     ImmunityTable: false
 ```
 
-#### AIGoalSelectors
-Modifies and customizes the [AI goals] of the mob.
+#### AIGoalSelectors (AI 目标选择器)
+修改和自定义生物的 [AI 目标 (AI goals)]。
 ```yml
 dummy_mob:
   Type: zombie
@@ -185,8 +179,8 @@ passive_mob:
     - randomlookaround
 ```
 
-#### AITargetSelectors
-Modifies and customizes the [AI targets] of the mob.
+#### AITargetSelectors (AI 攻击目标选择器)
+修改和自定义生物的 [AI 攻击目标 (AI targets)]。
 ```yml
 neutral_mob:
   Type: zombie
@@ -200,10 +194,10 @@ neutral_mob:
     - attacker
 ```
 
-#### Drops
-Add or completely modify the mob loot drops.
-Can be vanilla items, mythic items, experience points, cross-plugin items (if supported), or even custom drop tables with their own condition system.
-See [Drops & DropTables](/drops/Drops) for more information.
+#### Drops (掉落物)
+添加或完全修改生物战利品掉落。
+可以是原版物品、mythic 物品、经验点、跨插件物品（如果支持），甚至是有自己条件系统的自定义掉落表。
+有关更多信息，请参见 [掉落物 & 掉落表 (Drops & DropTables)](/drops/Drops)。
 ```yml
 example_mob:
   Type: zombie
@@ -214,10 +208,10 @@ example_mob:
     - netherite_ingot 12 0.5
 ```
 
-#### DamageModifiers
-Modify how much damage the mob will take from different damage causes.
-For example, DamageModifiers can be used to make the mob immune to melee attacks, but weak to ranged attacks.
-See [Damage Modifiers](/Mobs/DamageModifiers) for more information.
+#### DamageModifiers (伤害修正)
+修改生物从不同伤害原因受到的伤害量。
+例如，DamageModifiers 可用于使生物免疫近战攻击，但对远程攻击较弱。
+有关更多信息，请参见 [伤害修正 (Damage Modifiers)](/Mobs/DamageModifiers)。
 ```yml
 example_mob:
   Type: zombie
@@ -226,9 +220,9 @@ example_mob:
     - PROJECTILE 1.25
 ```
 
-#### Equipment
-Equips the mob with vanilla items or mythic items when it first spawns.
-See [Equipment](/Mobs/Equipment) for more information.
+#### Equipment (装备)
+在生物首次生成时为其装备原版物品或 mythic 物品。
+有关更多信息，请参见 [装备 (Equipment)](/Mobs/Equipment)。
 ```yml
 example_mob:
   Type: zombie
@@ -239,8 +233,8 @@ example_mob:
     - diamond_helmet{name=<green>COMMON</green> helmet} HEAD
 ```
 
-#### KillMessages
-Customize the [kill messages] that appears when the mob kills a player.
+#### KillMessages (击杀信息)
+自定义当生物杀死玩家时出现的 [击杀信息 (kill messages)]。
 ```yml
 example_mob:
   Type: zombie
@@ -250,8 +244,8 @@ example_mob:
     - You're too weak <target.name>!!
 ```
 
-#### LevelModifiers
-MythicMobs can have [levels](/Mobs/Levels) and this field is used to determine which kinds of statistics they should gain on when their levels change.
+#### LevelModifiers (等级修正)
+MythicMobs 可以拥有 [等级 (levels)](/Mobs/Levels)，此字段用于确定当等级变化时它们应该获得哪种统计数据。
 ```yml
 example_mob:
   Type: zombie
@@ -261,10 +255,10 @@ example_mob:
     Health: 0.25
 ```
 
-#### Disguise
-Changes the appearance of the mob to be like other entity types.
-Requires the plugin [LibsDisguises](https://www.spigotmc.org/resources/libs-disguises-free.81/) to be installed and functioning on your server.
-See [Add-on: Disguises](/Mobs/Disguises) for more information.
+#### Disguise (伪装)
+将生物的外观更改为像其他实体类型。
+需要在您的服务器上安装并运行 [LibsDisguises](https://www.spigotmc.org/resources/libs-disguises-free.81/) 插件。
+有关更多信息，请参见 [附带插件: 伪装 (Disguises)](/Mobs/Disguises)。
 ```yml
 #This mob acts like a zombie but looks like a chicken
 example_mob:
@@ -272,10 +266,10 @@ example_mob:
   Disguise: chicken
 ```
 
-#### Skills
-Skills are an integral feature of Mythic. All mobs are able to have skills of various types that can be triggered under different circumstances with varying
-conditions. The Mythic skill system is quite intuitive once you get used to it, and can be used to create anything from simple mobs to incredibly complex bosses.
-See [Skills](/Skills/Skills) to get started on making your own skills.
+#### Skills (技能)
+技能是 Mythic 的一项完整功能。所有生物都可以拥有各种类型的技能，这些技能可以在不同的情况下以不同的条件触发。
+一旦您习惯了，Mythic 技能系统就非常直观，可用于创建从简单的生物到极其复杂的 Boss 的任何东西。
+请参阅 [技能 (Skills)](/Skills/Skills) 开始制作您自己的技能。
 ```yml
 #swaps locations with the player that right-clicked the mob
 example_mob:
@@ -284,9 +278,9 @@ example_mob:
     - swap @trigger ~onInteract
 ```
 
-#### Nameplate
-Forces the usage of Mythic nameplates on the mob, if the `Enabled: true` option is used.  
-This makes display names like `Display: "Hello\nWorld!"` be displayed on two separate lines.
+#### Nameplate (名牌)
+如果使用了 `Enabled: true` 选项，则强制在生物上使用 Mythic 名牌。
+这使得像 `Display: "Hello\nWorld!"` 这样的显示名称显示在两行分开的行上。
 ```yaml
 ExampleMob:
   Type: PIG
@@ -305,9 +299,9 @@ ExampleMob:
 ```
 
 
-#### Hearing
-Allows the mob to "hear" sounds like a warden would.  
-Turning this on enables the new [~onHear](/Skills/Triggers/onHear) trigger.  
+#### Hearing (听力)
+允许生物像监守者 (warden) 一样“听到”声音。
+打开此选项将启用新的 [~onHear](/Skills/Triggers/onHear) 触发器。
 ```yaml
 ICanHearYou:
   Type: ZOMBIE
@@ -317,8 +311,8 @@ ICanHearYou:
   - message{m="I can hear you <trigger.name>! <skill.var.volume>? Way too loud!"} @trigger ~onHear
 ```
 
-#### Totem
-Allows you to configure a custom structure that, once built, will summon a mob
+#### Totem (图腾)
+允许您配置一个自定义结构，一旦建成，就会召唤一个生物
 ```yaml
 ExampleMob:
   Type: ZOMBIE
@@ -343,15 +337,15 @@ ExampleMob:
     - 0,0,0 AIR
 ```
 
-The 'Head''s value is the actual block type that, once placed in the world, will prompt the plugin to check if the totem structure is built. It is, as such, suggested to not use a common block type for this
+'Head' 的值是实际的方块类型，一旦放置在世界中，将提示插件检查是否构建了图腾结构。因此，建议不要为此使用常见的方块类型。
 
-Block offsets are in a x,y,z syntax, configured from the perspective of facing yaw=0 and 0,0,0 being the very bottom of the totem where the mob spawns.
+方块偏移量采用 x,y,z 语法，从面向 yaw=0 的角度配置，0,0,0 是图腾的最底部，即生物生成的地方。
 
 <img src="https://i.imgur.com/yOc8Hnm.gif" alt="Mob Totem" width="50%">
 
 
-#### Variables
-Instead of using a lot of `setvariable` mechanics `~onSpawn`, you can make a mob spawn with already set [variables](/Skills/Variables) via the use the of Variables mob field.
+#### Variables (变量)
+您可以通过使用 Variables 生物字段使生物生成时已经设置了 [变量 (variables)](/Skills/Variables)，而不是使用大量的 `setvariable` 机制 `~onSpawn`。
 
 ```yaml
 VariableZombie:
@@ -361,21 +355,21 @@ VariableZombie:
        AnIntVariable: int/2
        AFloatVariable: float/420.69
 ```
-> The above example would set
-> - a `SomeVariable` variable of type `STRING` and of value `something`
-> - a `AnIntVariable` variable of type `INTEGER` and of value `2`
-> - a `AFloatVariable` variable of type `FLOAT` and of value `420.69`
+> 上面的示例将设置
+> - 一个 `SomeVariable` 变量，类型为 `STRING`，值为 `something`
+> - 一个 `AnIntVariable` 变量，类型为 `INTEGER`，值为 `2`
+> - 一个 `AFloatVariable` 变量，类型为 `FLOAT`，值为 `420.69`
 
-Possible prefixes:
+可能的前缀:
 - `int/`
 - `float/`
 - `set/`
 - `list/`
 - `map/`
 
-#### Trades
-Customizes the villager trades.
-Villagers must have a profession and a profession level of 2 to be able to keep its custom trades.
+#### Trades (交易)
+自定义村民交易。
+村民必须有职业且职业等级为 2 才能保留其自定义交易。
 
 ```yml
 MerchantTest:
@@ -400,12 +394,12 @@ MerchantTest:
       Result: 1 CUSTOM_ITEM
       MaxUses: 1
 ```
-> If `MaxUses` is not set, it will default to `10000`
+> 如果未设置 `MaxUses`，默认为 `10000`
 
 
-## Examples
+## 示例
 
-More mob examples can be found in the [Examples](/examples/Common-Examples#mobs) section.
+可以在 [示例 (Examples)](/examples/Common-Examples#mobs) 部分找到更多生物示例。
 <!--  ONLY NEED TO LINK USERS TO EXAMPLES SECTION
 Please keep in mind that you in no way have to use all of these mob
 options and that this is an advanced example designed to show the

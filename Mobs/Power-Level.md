@@ -1,49 +1,33 @@
-![](http://fs5.directupload.net/images/160325/wrovw3y5.jpg)
+**力量等级 (Power Level)**
 
-Skill Power is an attribute available to all skills that increases the
-potency of skills. Base attributes set in the mob configuration will not
-be affected by power levels. It is primarily used as a way to increase
-skill power with a mob's level, and can only be applied using [Level
-Modifiers](/Mobs/Levels). Some mechanics have certain
-attributes that can be multiplied by power levels.
+技能力量 (Skill Power) 是所有技能都可用的属性，可增加技能的效力。在生物配置中设置的基础属性不会受到力量等级的影响。它主要用作随着生物等级增加技能力量的一种方式，并且只能使用 [等级修正 (Level Modifiers)](/Mobs/Levels) 来应用。某些机制具有可以乘以力量等级的特定属性。
 
-Future builds will allow you to define a scaling factor on it. In
-current builds it's not possible to turn off the affection of power
-levels when using mechanics except for the
-[Projectile](/skills/mechanics/projectile) and
-[Missile](/skills/mechanics/missile) mechanics. If you don't wish to
-utilize power levels simply do not use them in the level modifiers.
+未来的版本将允许您在其上定义缩放因子。在当前版本中，除了 [Projectile (投掷物)](/skills/mechanics/projectile) 和 [Missile (导弹)](/skills/mechanics/missile) 机制外，在使用机制时无法关闭力量等级的影响。如果您不想利用力量等级，只需不要在等级修正中使用它们即可。
 
-**Mechanics that are affected by power levels + formulas:**
+受力量等级影响的机制 + 公式：
 
--   [basedamage](/skills/mechanics/basedamage){multiplier=M} - damage =
-    M \* power
--   [consume](/skills/mechanics/consume){damage=D} - damage = D \* power
--   [consume](/skills/mechanics/consume){heal=H} - heal = H \* power
--   [damage](/skills/mechanics/damage){amount=A} - damage = A \* power
--   [leap](/skills/mechanics/leap){velocity=V} - velocity = V \* ( 1 +
-    power \* 0.1 )
--   [projectile](/skills/mechanics/projectile){velocity=V} - velocity =
-    V \* power
--   [projectile](/skills/mechanics/projectile){maxrange=MR} - maxrange =
-    MR \* power
--   [missile](/skills/mechanics/missile){velocity=V} - velocity = V \*
-    power
--   [missile](/skills/mechanics/missile){maxrange=MR} - maxrange = MR \*
-    power
+| 机制 (Mechanic) | 属性 (Attribute) | 力量等级效果 (Power Levels Effect) |
+| ------------- | ----------| ----------------------------------------------------- |
+| [basedamage (基础伤害)](/skills/mechanics/basedamage) | {multiplier=M} | damage = M * power |
+| [consume (消耗)](/skills/mechanics/consume) | {damage=D} | damage = D * power |
+| [consume (消耗)](/skills/mechanics/consume) | {heal=H} | heal = H * power |
+| [damage (伤害)](/skills/mechanics/damage) | {amount=A} | damage = A * power |
+| [leap (跳跃)](/skills/mechanics/leap) | {velocity=V} | velocity = V * ( 1 + power * 0.1 ) |
+| [projectile (投掷物)](/skills/mechanics/projectile) | {velocity=V} | velocity = V * power |
+| [projectile (投掷物)](/skills/mechanics/projectile) | {maxrange=MR} | maxrange = MR * power |
+| [missile (导弹)](/skills/mechanics/missile) | {velocity=V} | velocity = V * power |
+| [missile (导弹)](/skills/mechanics/missile) | {maxrange=MR} | maxrange = MR * power |
 
-Examples
---------
-
-In this example, a Level 2 ThornySkeleton would do 10 damage instead of
-5 because it gains +1 power per level (base power of 1 + 1 per level =
-2, 5\*2 = 10). A level 3 ThornySkeleton would do 15 damage, and so on.
-
-    ThornySkeleton:
-      Type: SKELETON
-      Health: 20
-      LevelModifiers:
-        Health: 10
-        Power: 1
-      Skills:
-      - damage{a=5} @trigger ~onDamaged
+**示例**
+```
+ThornySkeleton:
+  Type: SKELETON
+  Health: 20
+  LevelModifiers:
+    Health: 10
+    Power: 1
+  Skills:
+  - damage{amount=5} @trigger ~onDamaged
+```
+在这个例子中，一个 2 级的 ThornySkeleton 的力量为 2（基础为 1，+1 来自其等级修正），因此它的技能将造成 10 点伤害，因为伤害量属性乘以了它的力量。\
+一个 3 级的 ThornySkeleton 由于有 3 点力量将造成 15 点伤害，依此类推。

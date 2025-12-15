@@ -1,100 +1,93 @@
-What is Mythic?
+Mythic 是什么?
 -------------------
 
-Mythic[ ](/Wiki-Editors-Resources/Wiki-Editors-Resources) allows server owners to fully modify all attributes of any non-player entity on your server, and even allows for the creation of your own custom complex systems!
+Mythic[ ](/Wiki-Editors-Resources/Wiki-Editors-Resources) 允许服务器所有者完全修改服务器上任何非玩家实体的所有属性，甚至允许创建您自己的自定义复杂系统！
 
-Above all, this plugin gives developers full control over how mobs behave, from simply increasing their HP and damage to giving mobs a vast arsenal of new abilities with a powerful yet simple scripting system. Your custom mobs can replace vanilla mobs, be spawned randomly using a vast array of spawn conditions, or you can set up custom mob spawners that activate under certain conditions or by commands.
+最重要的是，该插件让开发者完全控制生物的行为，从简单地增加生命值和伤害，到通过强大而简单的脚本系统赋予生物大量新能力。您的自定义生物可以替换原版生物，使用大量生成条件随机生成，或者您可以设置自定义生物刷怪笼，在特定条件下或通过命令激活。
 
-Looking to make the ultimate boss? We've got you covered. Just want to make simple mobs for your RPG? MythicMobs is your plugin. Wherever your server lies, from complex MMOs to friendly SMPS and fast-paced minigames, your imagination is the limit.
+想制作终极 BOSS？我们可以满足您的需求。只想为您的 RPG 制作简单的生物？MythicMobs 就是您的首选插件。无论您的服务器定位如何，从复杂的 MMO 到友好的 SMP 和快节奏的小游戏，您的想象力就是极限。
 
-As a brief summary, Mythic allows you to:
+简而言之，Mythic 允许您：
 
--   **Mob Skills**:  
-    Give mobs custom skills through the use of a powerful Yaml scripting system, with access to 
-    conditions, targeters, and triggers to control exactly when and where the skills will trigger.
-
-<!-- -->
-
--   **Mob Attributes**:  
-    Modify ALL mob attributes, a few examples being; Health, Damage, Movement Speed, Combat Range, Etc.
+-   **生物技能 (Mob Skills)**:
+    通过使用强大的 Yaml 脚本系统赋予生物自定义技能，可以访问条件 (conditions)、目标选择器 (targeters) 和触发器 (triggers)，以精确控制技能触发的时间和地点。
 
 <!-- -->
 
--   **Special Effects**:  
-    Allow mobs to use custom sounds, particles, and special effects.
+-   **生物属性 (Mob Attributes)**:
+    修改所有生物属性，例如：生命值、伤害、移动速度、攻击范围等。
 
 <!-- -->
 
--   **Equipment**:  
-    Create new equipment with custom attributes that can be worn by (or dropped by) any mob.
+-   **特殊效果 (Special Effects)**:
+    允许生物使用自定义声音、粒子和特殊效果。
 
 <!-- -->
 
--   **Damage Modifiers**:  
-    Alter how different damage types affect mobs, such that they can; become immune to fire, heal from 
-    drowning, take less damage from arrows, Etc.
+-   **装备 (Equipment)**:
+    创建具有自定义属性的新装备，任何生物都可以穿戴（或掉落）。
 
 <!-- -->
 
--   **Mob Spawners**:  
-    Create powerful custom Mob Spawners to spawn your Mythic Mobs at specific locations with optional 
-    timers, conditions, attributes, cooldowns, etc!
+-   **伤害修正 (Damage Modifiers)**:
+    改变不同伤害类型对生物的影响，例如：免疫火焰、溺水回血、减少箭矢伤害等。
 
 <!-- -->
 
--   **Spawning Control**:  
-    Set your custom mobs and bosses up to spawn randomly in different areas of the world, based on an extensive list of conditions you can specify. You can replace natural vanilla spawns completely!
+-   **生物刷怪笼 (Mob Spawners)**:
+    创建强大的自定义生物刷怪笼，在特定位置生成您的 Mythic Mobs，并带有可选的计时器、条件、属性、冷却时间等！
 
 <!-- -->
 
--   **Mob Levels**:  
-    Scale mobs in level and increase their power based on where and how they spawned, having scaled 
-    health, damage, and even more abilities as they level!
+-   **生成控制 (Spawning Control)**:
+    根据您可以指定的大量条件列表，将您的自定义生物和 BOSS 设置为在世界的不同区域随机生成。您可以完全替换自然的原版生成！
 
 <!-- -->
 
--   **Threat Tables**:  
-    Set mobs to use Threat Tables, granting increased power and control over their targeting behaviors, 
-    allowing for mobs to behave similar to enemies in RPGs.
+-   **生物等级 (Mob Levels)**:
+    根据生成位置和方式调整生物等级并增加其力量，随着等级提升，拥有按比例缩放的生命值、伤害甚至更多能力！
 
 <!-- -->
 
--   **Mob AI Controls**:  
-    Modify mob AI goals. Let zombies open doors, have friendly skeleton guards that fight skeletons from 
-    other mob factions, create creepers that run away from sheep, and much more!
+-   **仇恨列表 (Threat Tables)**:
+    设置生物使用仇恨列表，赋予其更强的力量和对其目标选择行为的控制，使生物的行为类似于 RPG 中的敌人。
 
 <!-- -->
 
--   **Mob Factions**:  
-    Allow mobs to be a part of factions! Works with the previously mentioned AI Controls so you can have 
-    mobs that will fight other factions of mobs, help players, and more!
+-   **生物 AI 控制 (Mob AI Controls)**:
+    修改生物 AI 目标。让僵尸开门，拥有友好的骷髅守卫与来自其他生物派系的骷髅作战，创建会逃离绵羊的爬行者等等！
 
 <!-- -->
 
--   **Disguises**:  
-    Powerful integration with LibsDisguises allows any mob to look like *anything*!
+-   **生物派系 (Mob Factions)**:
+    允许生物成为派系的一部分！与前面提到的 AI 控制一起使用，您可以拥有与其他生物派系作战、帮助玩家等的生物！
 
 <!-- -->
 
--   **Plugin Compatibility**:  
-    Integration with a wide variety of popular plugins, including ModelEngine!
+-   **伪装 (Disguises)**:
+    与 LibsDisguises 的强大集成允许任何生物看起来像*任何东西*！
 
 <!-- -->
 
--   *With many more features too extensive to list here!*
+-   **插件兼容性 (Plugin Compatibility)**:
+    与各种流行插件集成，包括 ModelEngine！
 
-Getting Started
+<!-- -->
+
+-   *还有更多功能，多到无法在这里一一列举！*
+
+入门指南
 -----
 
 <!--   [Configuration] -->
--   [Commands]
--   [Permissions]
--   [FAQ's]
--   [Examples]
--   [Guides](/Guides)
+-   [命令 (Commands)][Commands]
+-   [权限 (Permissions)][Permissions]
+-   [常见问题 (FAQ's)][FAQ's]
+-   [示例 (Examples)][Examples]
+-   [指南 (Guides)](/Guides)
 
 
-[![](http://img.youtube.com/vi/3rZtjFyLp3I/0.jpg)](http://www.youtube.com/watch?v=3rZtjFyLp3I "[MythicMobs Tutorial ①] Basic knowledge: How to install and run MythicMobs")
+[![](http://img.youtube.com/vi/3rZtjFyLp3I/0.jpg)](http://www.youtube.com/watch?v=3rZtjFyLp3I "[MythicMobs 教程 ①] 基础知识：如何安装和运行 MythicMobs")
 
 <!--   [Videos] -->
 
@@ -106,27 +99,25 @@ Getting Started
   [Permissions]: Commands-and-Permissions#permissions
   [Videos]: Videos
 
-Help & Questions
+帮助与提问
 ----------------
 
-Need more help?
+需要更多帮助？
 
--   [Discord Server](https://www.mythiccraft.io/discord)
+-   [Discord 服务器](https://www.mythiccraft.io/discord)
 
-Mythic can a dauntingly complex plugin that might be confusing to start out with due to the sheer scope of what it can accomplish.
+Mythic 可能是一个极其复杂的插件，由于其功能范围广泛，一开始可能会让人感到困惑。
 
-To get the most out of it, make sure to join the massive, active MythicMobs community to get help and support, either on our Discord Server or Forums, where you can ask questions, get ideas, and more, directly from the developers, as well as countless other server owners!
+为了充分利用它，请务必加入庞大、活跃的 MythicMobs 社区以获取帮助和支持，无论是在我们的 Discord 服务器还是论坛上，您都可以在那里直接向开发人员以及无数其他服务器所有者提问、获取想法等等！
 
-Development Builds
+开发构建 (Development Builds)
 ------------------
 
-Development builds are available to premium users, and can be found here:
+开发构建版本可供高级用户使用，可以在这里找到：
 
 <https://mythiccraft.io/index.php?pages/official-mythicmobs-dev/>
 
-Please note that development builds have untested features, and while made with the intent of stability, as with any beta there are no guarantees. They could potentially alter and/or break your
-previous MythicMobs configurations and may contain bugs and unfinished
-features. Please make sure you read changelogs *in full*.
+请注意，开发构建版本具有未经测试的功能，虽然旨在保持稳定性，但与任何测试版一样，没有任何保证。它们可能会改变和/或破坏您以前的 MythicMobs 配置，并且可能包含错误和未完成的功能。请务必*完整*阅读更新日志。
 
 <hr>
 

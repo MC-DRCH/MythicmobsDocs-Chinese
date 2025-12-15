@@ -1,225 +1,155 @@
-All available options will be listed here.
-These options must be placed under the `Options:` tag inside your item configurations.
+MythicMobs 内置了几个特殊选项，允许您自定义物品。
+这些选项位于配置的 `Options` 部分。
+
+### Color
+设置物品的颜色。
+接受使用 R,G,B 或 [DyeColor](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html) 格式的颜色值。
+适用于药水、皮革盔甲和烟花之星。
 ```yml
 example_item:
-  Id: diamond
+  Id: leather_chestplate
   Options:
-    SomeOption: value
+    Color: 255,0,0
 ```
 
-# Universal Options
-These options are applicable to all items:
-
-#### Repairable
-Sets the repair cost of the item to maximum, making it completely uneditable in anvils and/or enchantment tables.  
-Will override the RepairCost option.  
-Defaults to `false`.
-```yaml
+### Damage
+设置物品的耐久度。
+仅适用于有耐久度的物品。
+```yml
+example_item:
+  Id: diamond_sword
   Options:
-    Repairable: false
-```  
-
-#### RepairCost
-Sets the repair cost of the item.  
-If set to less than 0, the vanilla one will be used.  
-Defaults to `-1`.  
-```yaml
-  # Not an option, apparently, but kept here because of repairable
-  RepairCost: 10
+    Damage: 100
 ```
 
-#### Unbreakable
-Sets the unbreakable tag on the item.  
-Items with this set to true will not lose durability.  
-Defaults to `false`.  
-```yaml
+### DigSpeed
+设置物品的挖掘速度。
+仅适用于工具。
+```yml
+example_item:
+  Id: diamond_pickaxe
+  Options:
+    DigSpeed: 20
+```
+
+### Durability
+与 [Damage](#damage) 相同。
+```yml
+example_item:
+  Id: diamond_sword
+  Options:
+    Durability: 100
+```
+
+### FollowRange
+设置生物穿戴此物品时的跟踪范围。
+覆盖生物的 `FollowRange` 选项。
+仅适用于放在盔甲槽或手持的物品。
+```yml
+example_item:
+  Id: diamond_helmet
+  Options:
+    FollowRange: 32
+```
+
+### Health
+设置生物穿戴此物品时的最大生命值。
+覆盖生物的 `MaxHealth` 属性。
+仅适用于放在盔甲槽或手持的物品。
+```yml
+example_item:
+  Id: diamond_chestplate
+  Options:
+    Health: 20
+```
+
+### KnockbackResistance
+设置生物穿戴此物品时的击退抗性。
+覆盖生物的 `KnockbackResistance` 选项。
+仅适用于放在盔甲槽或手持的物品。
+```yml
+example_item:
+  Id: diamond_leggings
+  Options:
+    KnockbackResistance: 0.5
+```
+
+### MovementSpeed
+设置生物穿戴此物品时的移动速度。
+覆盖生物的 `MovementSpeed` 选项。
+仅适用于放在盔甲槽或手持的物品。
+```yml
+example_item:
+  Id: diamond_boots
+  Options:
+    MovementSpeed: 0.3
+```
+
+### Player
+设置头颅所有者的名称。
+仅适用于玩家头颅 (`PLAYER_HEAD`)。
+```yml
+example_item:
+  Id: player_head
+  Options:
+    Player: Notch
+```
+
+### PotionType
+设置药水的类型。
+仅适用于药水、喷溅药水、滞留药水和药箭。
+```yml
+example_item:
+  Id: potion
+  Options:
+    PotionType: FIRE_RESISTANCE
+```
+
+### RepairCost
+设置物品在铁砧上的维修成本。
+```yml
+example_item:
+  Id: diamond_sword
+  Options:
+    RepairCost: 10
+```
+
+### SkullType
+设置头颅的类型。
+已弃用，请使用 `Id` 和 `Options.Player` 代替。
+```yml
+example_item:
+  Id: player_head
+  Options:
+    SkullType: PLAYER
+```
+
+### Unbreakable
+设置物品是否不可破坏。
+```yml
+example_item:
+  Id: diamond_sword
   Options:
     Unbreakable: true
 ```
 
-
-#### Glint
-Adds the enchantment glint visual effect to an item
-Defaults to `false`.  
-```yaml
+### SkinTexture
+设置头颅的皮肤纹理。
+这通常用于 Base64 编码的皮肤数据。
+仅适用于玩家头颅。
+```yml
+example_item:
+  Id: player_head
   Options:
-    Glint: true
+    SkinTexture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGQ5YjYzM2Y4N2Y1ZGM2NTM4ODU5ZThmNzRhNzM1NDNlOWVjODU5ZThmNzRhNzM1NDNlOWVjIn19fQ==
 ```
 
-#### HideFlags
-**Note: this feature does not exist >=1.20.5!** [Use this instead](/Items/Items#hide)
-
-Hides all the item flags, making things like enchants not visible in the item's lore (please note however that the item will still have an enchanted glow).  
-Defaults to `false`.
-```yaml
+### Model
+设置物品的 CustomModelData。
+与 `CustomModelData` 相同。
+```yml
+example_item:
+  Id: stick
   Options:
-    HideFlags: true
-```
-
-#### PreventStacking
-Prevents the item from stacking to similar items.  
-Defaults to `false`.  
-```yaml
-  Options:
-    PreventStacking: true
-```
-
-#### StackSize
-Sets the maximum stack size of the item in the inventory. Does not work when used alongside attributes.
-```yaml
-  Options:
-    StackSize: 16
-```
-
-#### GenerateUUID
-Applies a random UUID to the item upon generation. Useful to easily detect duped items. Enabling this option automatically prevents similar items from stacking, as they share different UUIDs.
-```yaml
-  Options:
-    GenerateUUID: true
-```
-
-#### GenerateTimestamp
-Applies the current unix time to the item on generation. Useful to backtrack the exact time an item was created. Enabling this option will prevent items from stacking if they were generated at different times.
-```yaml
-  Options:
-    GenerateTimestamp: true
-```
-
-
-#### ItemModel
-The model that should be applied to the item, which [works like this item component](https://minecraft.wiki/w/Data_component_format#item_model)
-```yaml
-MODELED_ITEM:
-  Id: PAPER
-  Display: '&dKing Helmet'
-  Options:
-    ItemModel: SomeModel
-```
-
-#### FireResistant
-Whether the item is resistant to fire, as netherite is.  
-Defaults to `false`.  
-```yaml
-  Options:
-    FireResistant: true
-```
-
-# Playerheads
-Only applicable to playerhead type items
-
-#### Player
-Sets the texture of the player head.  
-The value must be the IGN of the target player.  
-Player heads must use data value 3 for this to work.  
-```yaml
-  Options:
-    Player: Herobrine
-```
-
-#### SkinTexture
-Also sets the texture of the player head, but instead uses a SkinURL.  
-> - Type into browser: https://sessionserver.mojang.com/session/minecraft/profile/trimmeduuidofplayerhere.  
-> - Use http://mcuuid.net/ to find the trimmed uuid of the player.  
-
-Player heads must use data value 3 for this to work.  
-This option also supports hashes.  
-```yaml
-  Options:
-    SkinTexture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODdlMGFhOTQzM2RiYTliNzU5MzJhMTFkYzk0ZDQwNmJkZTE5ZTg2MzUxNDIxNDkyYjNlZDM3OGM4ZTFhN2NjIn19fQ==
-```
-
-### SkinURL
-The URL to the skin
-
-```yaml
-TestHeadURL:
-  Id: PLAYER_HEAD
-  Options:
-    Placeable: true
-    SkinURL: "https://textures.minecraft.net/texture/1c45ee6a2592e890f2aaa5a68aaa98f9e2f964327c15d18fdf7665c577af23cc" 
-```
-
-#### SkinID
-The ID of the skin. It's the last part of the canonical [skin URL](#skinurl)
-
-```yaml
-TestHeadID:
-  Id: PLAYER_HEAD
-  Options:
-    Placeable: true
-    SkinID: 1c45ee6a2592e890f2aaa5a68aaa98f9e2f964327c15d18fdf7665c577af23cc
-```
-
-
-# Dyeable Items
-
-#### Color
-Dyes the armor piece to a color according to RGB settings. 0-255.  
-Alternately can use a predefined color. Found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/DyeColor.html).  
-Can pick colors using the Paint program on Windows. Open it up then choose "Edit Colors" to get your RGB value.  
-Only usable on leather armor type, banners, shields and such.
-```yaml
-  Options:
-    Color: RED
-```
-```yaml
-  Options:
-    Color: 102,102,153
-```
-
-
-# Examples
-```yaml
-ClothSlippers:
-  Id: 301
-  Data: 0
-  Display: '&fCloth Slippers'
-  Lore:
-  - ''
-  - 'So Soft!'
-  - ''
-  Enchantments:
-  - DURABILITY:1
-  Options:
-    Color: 200,200,200
-```
-Lots of possible options included:
-```yaml
-TestHead:
-  Id: 397
-  Data: 3
-  Options:
-    Player: Rickyling
-```
-```yaml
-dat_item_though:
-  Id: banner
-  Data: 4
-  Display: '&c&lThe Banner&r'
-  Lore:
-  - ''
-  - '&rIt<&sq>s the perfect stone.'
-  - '&cNever question that.'
-  - ''
-  Amount: 8
-  Options:
-    Color: 200,200,200
-    Unbreakable: true
-  Enchantments:
-  - DURABILITY:1
-  - ARROW_FIRE:10
-```
-An example of a firework rocket
-```yaml
-FireworkGoBoom:
-  Id: FIREWORK_ROCKET
-  Display: 'Rocket'
-  Firework:
-    Colors:
-    - 255,0,255
-    - 0,0,0
-    FadeColors:
-    - 200,0,0
-    Flicker: true
-    Trail: true
+    Model: 1
 ```

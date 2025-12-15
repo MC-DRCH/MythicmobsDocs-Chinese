@@ -1,106 +1,80 @@
-What's included in MythicMobs Premium?
+MythicMobs 高级版包含什么？
 --------------------------------------
 
-[MythicMobs
-Premium](http://www.mythicmobs.net/index.php?account/upgrades) comes
-with numerous Premium-only perks, including:
+[MythicMobs 高级版 (MythicMobs Premium)](http://www.mythicmobs.net/index.php?account/upgrades) 附带许多仅限高级版的功能，包括：
 
--   Special Premium role in Discord
--   Access to the premium support channel and ticket system
--   Access to the latest version faster
--   Access to development builds
--   Math and Placeholders are usable in most skills, drop amounts, and
-    options
--   Ability to use hit-conditions in any projectile skills
--   Ability to use custom damage types and damage modifiers
--   Ability to use several custom AI goals/targeters that can use
-    conditions
+-   Discord 中的特殊高级用户角色
+-   访问高级支持频道和工单系统
+-   更快访问最新版本
+-   访问开发构建版本
+-   在大多数技能、掉落数量和选项中可使用数学和占位符
+-   能够在任何投掷物 (projectile) 技能中使用命中条件 (hit-conditions)
+-   能够使用自定义伤害类型和伤害修正
+-   能够使用多种可以使用条件的自定义 AI 目标/目标选择器
 
-More premium-only features will continue to be added as time goes on.
+随着时间的推移，将继续添加更多仅限高级版的功能。
 
-You can upgrade your account to Premium [by clicking
-here](http://www.mythicmobs.net/index.php?account/upgrades).
+您可以[通过点击这里](http://www.mythicmobs.net/index.php?account/upgrades)将您的帐户升级到高级版。
 
-For those who wish to donate a little more or who have large servers,
-our Premium+ package gives you several added benefits:
+对于那些希望捐赠更多或拥有大型服务器的人，我们的 Premium+ 套餐为您提供多项额外福利：
 
--   Special Premium+ role in Discord
--   Priority on support tickets
--   License usable on multiple servers you own
+-   Discord 中的特殊 Premium+ 角色
+-   支持工单的优先权
+-   许可证可在您拥有的多个服务器上使用
 
-My mob disappears when I try to make a passive mob attack something!
+当我试图让被动生物攻击某些东西时，它消失了！
 ----------------------------------------------------------
 
-Passive mobs types (sheep, pigs, cows, Etc.) are unable to attack any entity as the base mob does not have the ability to deal damage. In older versions of Minecraft, this behaviour may crash the server, while on newer versions the mob simply vanishes. The best way to work around this is to use a hostile mob type (such as a zombie), and disguise it as a passive mob type using LibsDisguises.
+被动生物类型（绵羊、猪、牛等）无法攻击任何实体，因为基础生物没有造成伤害的能力。在旧版本的 Minecraft 中，这种行为可能会导致服务器崩溃，而在新版本中，生物只会消失。解决此问题的最佳方法是使用敌对生物类型（例如僵尸），并使用 LibsDisguises 将其伪装成被动生物类型。
 
-How can I get custom heads on my mob?
+我怎样才能在我的生物上使用自定义头颅？
 -------------------------------------
 
-Hold the head in your hand and use the \`mm i import\` command to import
-it as a MythicItem. Set the item the same way you would any other
-helmet.
+手里拿着头颅，使用 `mm i import` 命令将其作为 MythicItem 导入。像设置任何其他头盔一样设置该物品。
 
-How do I make "caster" mobs that cast spells instead of using melee attacks?
+如何制作施放法术而不是使用近战攻击的“施法者”生物？
 ----------------------------------------------------------------------------
 
-The best way to go about doing this is using a projectile casted onTimer. A more thorough example can be found on the wiki page for [Projectiles](/skills/mechanics/projectile).
+实现此目的的最佳方法是使用在计时器 (onTimer) 上投掷的投掷物 (projectile)。可以在 [投掷物 (Projectiles)](/skills/mechanics/projectile) wiki 页面上找到更详尽的示例。
 
-How do I use color codes in Player Disguises?
+如何在玩家伪装中使用颜色代码？
 ---------------------------------------------
 
-Make sure to use Disguise: option and use single quotes (‘ ‘) around the
-color code.
+确保使用 `Disguise:` 选项并在颜色代码周围使用单引号 (' ')。
 
-My particles are too spread out!
+我的粒子太分散了！
 --------------------------------
 
-Set the particle skill’s hS and vS to 0.1, the flame particles are
-naturally widespread as they are actually blaze and furnace particles
-that play in a wide fashion.
+将粒子技能的 hS 和 vS 设置为 0.1，火焰粒子自然是分散的，因为它们实际上是烈焰人和熔炉粒子，以宽广的方式播放。
 
-To narrow down their particles, you need to narrow down their radiuses
-both horizontally and vertically. Very small radiuses will keep them
-looking like a nice straight fiery line.
+要缩小它们的粒子范围，您需要在水平和垂直方向上缩小它们的半径。非常小的半径将使它们看起来像一条漂亮的直线火焰。
 
-Why can't I set a mob's health above 2000?
+为什么我不能将生物的生命值设置为 2000 以上？
 ------------------------------------------
 
-This is a problem with Spigot. Simply go into your spigot.yml config
-file and increase the max-health property.
+这是 Spigot 的问题。只需进入您的 spigot.yml 配置文件并增加 max-health 属性。
 
-How do I create a complex multi-skilled mob that won’t use all of its skills at the same time?! Its too OP!
+我如何创建一个复杂的、不会同时使用所有技能的多技能生物？！太 OP 了！
 -----------------------------------------------------------------------------------------------------------
 
-There are many ways of spacing out mob skills to make them less
-predictable, more spread out, and more random.
+有很多方法可以分散生物技能，使它们不那么可预测，更加分散和随机。
 
--   You can use the RandomSkill skill to cast random skills on an
-    interval
--   Use the "GCD" (global cooldown) skill along with the "OffGCD"
-    condition.
--   Give your skills lower chances and cooldowns.
--   Uses stances via the setstance mechanic and the stance condition.
+-   您可以使用 RandomSkill 技能按间隔施放随机技能
+-   将 "GCD" (全局冷却) 技能与 "OffGCD" 条件一起使用。
+-   给您的技能更低的几率和冷却时间。
+-   通过 setstance 机制和 stance 条件使用姿态 (stances)。
 
-I want to use my own custom sound effect, how do I do this? (Answer provided by SeanArmor on the MythicMobs forums)
+我想使用我自己的自定义音效，该怎么做？ (答案由 MythicMobs 论坛上的 SeanArmor 提供)
 -------------------------------------------------------------------------------------------------------------------
 
-To use custom sounds, they must be added to the resource pack your
-server is using. Players that don't use a resource pack with the custom
-sounds will NOT be able to hear them.
+要使用自定义声音，必须将它们添加到服务器使用的资源包中。不使用包含自定义声音的资源包的玩家将**无法**听到它们。
 
-Go to [www.wowhead.com/sounds](http://www.wowhead.com/sounds) or some
-other sound websites. Download the sound file. Than convert the sound
-file using
-[audio.online-convert.com/convert-to-ogg](http://audio.online-convert.com/convert-to-ogg)
+去 [www.wowhead.com/sounds](http://www.wowhead.com/sounds) 或其他一些声音网站。下载声音文件。然后使用 [audio.online-convert.com/convert-to-ogg](http://audio.online-convert.com/convert-to-ogg) 转换声音文件
 
-Or using SeanArmor's method <u>(not sure if this works)</u> Rename your
-file with the extension of .ogg
+或者使用 SeanArmor 的方法 <u>（不确定这是否有效）</u> 将文件重命名为 .ogg 扩展名
 
-Then put your new .ogg sound into your resource pack folder, and use the
+然后将新的 .ogg 声音放入您的资源包文件夹中，并使用
 effect:sound{something.something.yoursoundname}
 
-The something.something is the folder path to your file. So if your .ogg
-is in just the resource pack folder you would just put the name without
-the .ogg extension in the skill. If it was in a folder for Example
-(FolderA/FolderB/yoursound.ogg) you would type
+something.something 是文件的文件夹路径。因此，如果您的 .ogg 就在资源包文件夹中，您只需在技能中输入没有 .ogg 扩展名的名称。如果它在一个文件夹中，例如 (FolderA/FolderB/yoursound.ogg)，您可以输入
 effect:sound{FolderA.FolderB.yoursound}

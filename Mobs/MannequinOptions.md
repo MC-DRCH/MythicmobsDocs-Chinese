@@ -1,4 +1,4 @@
-All available mannequin entity options. All of these options go under the `MannequinOptions` sections, like so:
+所有可用的模特实体选项。所有这些选项都位于 `MannequinOptions` 部分下，如下所示：
 ```yml
 cool_display:
   Type: MANNEQUIN
@@ -8,81 +8,81 @@ cool_display:
 
 _[TOC]_
 
-#### Immovable
-Whether the mannequin should be immovable  
-Defaults to `false`
+#### Immovable (不可移动)
+模特是否应该不可移动
+默认为 `false`
 ```yaml
   MannequinOptions:
     Immovable: true
 ```
 
-#### Description
-The mannequin's description. Will appear below the mannequin's name.      
+#### Description (描述)
+模特的描述。将出现在模特名称下方。
 ```yaml
   MannequinOptions:
     Description: "Hello World!"
 ```
 
-#### HideDescription
-Whether the hide the mannequin's description    
-Defaults to `false`
+#### HideDescription (隐藏描述)
+是否隐藏模特的描述
+默认为 `false`
 ```yaml
   MannequinOptions:
     HideDescription: true
 ```
 
-#### MainHand
-Which hand should be the main one.    
-Can be either LEFT or RIGHT (The possible values of this [MainHand Spigot Enum](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/MainHand.html))
+#### MainHand (主手)
+哪只手应该是主手。
+可以是 LEFT (左) 或 RIGHT (右) (此 [MainHand Spigot 枚举](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/MainHand.html) 的可能值)
 ```yaml
   MannequinOptions:
     MainHand: LEFT
 ```
 
-#### Pose
-The pose of the mannequin.  
-Can be any of the poses available in the [Pose Spigot Enum](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Pose.html)
+#### Pose (姿势)
+模特的姿势。
+可以是 [Pose Spigot 枚举](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Pose.html) 中可用的任何姿势
 ```yaml
   MannequinOptions:
     Pose: DYING
 ```
 
-#### Player
-The player whose skin to use for the mannequin's  
-Defaults to `Ashijin`
+#### Player (玩家)
+用于模特的玩家皮肤
+默认为 `Ashijin`
 ```yaml
   MannequinOptions:
     Player: _xXSuperN00B67Xx_
 ```
 
-#### Skin
-The texture to use for the mannequin's skin  
-Reference the [minecraft wiki](https://minecraft.wiki/w/Mannequin#Entity_data:~:text=%5BString%5D%C2%A0texture,a%20default%20skin.) to know more
+#### Skin (皮肤)
+用于模特皮肤的纹理
+参考 [minecraft wiki](https://minecraft.wiki/w/Mannequin#Entity_data:~:text=%5BString%5D%C2%A0texture,a%20default%20skin.) 了解更多信息
 ```yaml
   MannequinOptions:
     Skin: namespace:directory/texturename
 ```
 
-#### Cape
-The texture to use for the mannequin's cape    
-Reference the [minecraft wiki](https://minecraft.wiki/w/Mannequin#Entity_data:~:text=%5BString%5D%C2%A0cape,displaying%20no%20cape.) to know more
+#### Cape (披风)
+用于模特披风的纹理
+参考 [minecraft wiki](https://minecraft.wiki/w/Mannequin#Entity_data:~:text=%5BString%5D%C2%A0cape,displaying%20no%20cape.) 了解更多信息
 ```yaml
   MannequinOptions:
     Cape: namespace:directory/texturename
 ```
 
-#### Elytra
-The texture to use for the mannequin's elytra
-Reference the [minecraft wiki](https://minecraft.wiki/w/Mannequin#Entity_data:~:text=%5BString%5D%C2%A0elytra,the%20default%20elytra.) to know more
+#### Elytra (鞘翅)
+用于模特鞘翅的纹理
+参考 [minecraft wiki](https://minecraft.wiki/w/Mannequin#Entity_data:~:text=%5BString%5D%C2%A0elytra,the%20default%20elytra.) 了解更多信息
 ```yaml
   MannequinOptions:
     Elytra: namespace:directory/texturename
 ```
 
-#### Model
-The model type of the mannequin.  
-Can be any of the models available in the [SkinModel Spigot Enum](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/profile/PlayerTextures.SkinModel.html)  
-Defaults to `CLASSIC`
+#### Model (模型)
+模特的模型类型。
+可以是 [SkinModel Spigot 枚举](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/profile/PlayerTextures.SkinModel.html) 中可用的任何模型
+默认为 `CLASSIC`
 ```yaml
   MannequinOptions:
     Model: SLIM

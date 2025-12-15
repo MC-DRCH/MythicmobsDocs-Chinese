@@ -1,67 +1,52 @@
-## Damage Modifiers
+DamageModifiers 属性允许您修改 Mythic Mob 受到不同伤害源伤害的方式。
 
-Damage Modifiers are an attribute you can add to your MythicMobs to increase or decrease the damage they receive from various sources.  
+您可以使它们免疫溺水、闪电或火焰。您可以使它们对远程攻击具有抗性，或者对近战攻击具有弱点。
 
-Let's say an entity takes damage by a `ENTITY_ATTACK` type of damage and of amount `10`. Depending on the value of its associated DamageModifier, different things will happen:
-- `A value > 0`: The amount of the damage would be multiplied by the value itself. If the value was `2`, the damage would be doubled. If it was `0.5`, it will be halved.
-- `A value of 0`: The damage event will not cause any damage, but would still play the damage animation
-- `A value < 0`: the associated damage event will be cancelled and the caster would be healed by the amount of the original damage multiplied by the absolute value of the damage modifier. If the value was `-2`, the caster would be healed by `20` hit points. If it was `-0.1`, it would be healed by `1` hit point. 
-
-Some of these won't work on certain mobs under normal circumstances (e.g. SUICIDE, as no mob naturally suicides).  
-Damage Modifiers are completely optional, you only need to add the ones you want to use.  
-
-See the [spigot javadocs](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html) for a complete list of available damage types.
-
-## Options
-
-| Modifier            | Explanation                                                        |
-| ------------------- | ------------------------------------------------------------------ |
-| BLOCK_EXPLOSION     | Damage caused by being in the area when a block explodes.          |
-| CAMPFIRE            | Damage caused when an entity steps on `CAMPFIRE` or `SOUL_CAMPFIRE`. |
-| CONTACT             | Damage caused when an entity contacts a block such as a Cactus,  Dripstone (Stalagmite) or Berry Bush. |
-| CRAMMING            | Damage caused when an entity is colliding with too many entities due  to the maxEntityCramming game rule. |
-| CUSTOM              | Custom damage.                                                     |
-| DRAGON_BREATH       | Damage caused by a dragon breathing fire.                          |
-| DROWNING            | Damage caused by running out of air while in water                 |
-| DRYOUT              | Damage caused when an entity that should be in water is not.       |
-| ENTITY_ATTACK       | Damage caused when an entity attacks another entity.               |
-| ENTITY_EXPLOSION    | Damage caused by being in the area when an entity, such as a  Creeper, explodes. |
-| ENTITY_SWEEP_ATTACK | Damage caused when an entity attacks another entity in a sweep attack. |
-| FALL                | Damage caused when an entity falls a distance greater than 3 blocks |
-| FALLING_BLOCK       | Damage caused by being hit by a falling block which deals damage   |
-| FIRE                | Damage caused by direct exposure to fire                           |
-| FIRE_TICK           | Damage caused due to burns caused by fire                          |
-| FLY_INTO_WALL       | Damage caused when an entity runs into a wall.                     |
-| FREEZE              | Damage caused from freezing.                                       |
-| HOT_FLOOR           | Damage caused when an entity steps on `MAGMA_BLOCK`.               |
-| KILL                | Damage caused by /kill command                                     |
-| LAVA                | Damage caused by direct exposure to lava                           |
-| LIGHTNING           | Damage caused by being struck by lightning                         |
-| MAGIC               | Damage caused by being hit by a damage potion or spell             |
-| MELTING             | Damage caused due to a snowman melting                             |
-| POISON              | Damage caused due to an ongoing poison effect                      |
-| PROJECTILE          | Damage caused when attacked by a projectile.                       |
-| SONIC_BOOM          | Damage caused by the Sonic Boom attack from `Warden`               |
-| STARVATION          | Damage caused by starving due to having an empty hunger bar        |
-| SUFFOCATION         | Damage caused by being put in a block                              |
-| SUICIDE             | Damage caused by committing suicide.                               |
-| THORNS              | Damage caused in retaliation to another attack by the Thorns  enchantment. |
-| VOID                | Damage caused by falling into the void                             |
-| WITHER              | Damage caused by Wither potion effect                              |
-| WORLD_BORDER        | Damage caused by the World Border                                  |
+## 伤害类型 (Damage Types)
+| 伤害类型 | 描述 |
+|---|---|
+| BLOCK_EXPLOSION | 受到方块爆炸的伤害（TNT、床等） |
+| CONTACT | 接触方块造成的伤害（仙人掌、浆果丛） |
+| CRAMMING | 由于过多实体被挤在狭小空间中而造成的伤害 |
+| CUSTOM | 自定义伤害源 |
+| DRAGON_BREATH | 被末影龙的龙息击中造成的伤害 |
+| DROWNING | 水下空气耗尽造成的伤害 |
+| DRYOUT | 在水外太久造成的伤害（仅限守卫者/海豚/鱼） |
+| ENTITY_ATTACK | 被其他实体近战攻击造成的伤害 |
+| ENTITY_EXPLOSION | 实体爆炸造成的伤害（苦力怕、TNT 矿车等） |
+| ENTITY_SWEEP_ATTACK | 扫荡攻击造成的伤害 |
+| FALL | 坠落造成的伤害 |
+| FALLING_BLOCK | 被下落方块击中造成的伤害 |
+| FIRE | 站在火中造成的伤害 |
+| FIRE_TICK | 持续燃烧造成的伤害 |
+| FLY_INTO_WALL | 动能伤害（使用鞘翅飞入墙壁） |
+| FREEZE | 冻结造成的伤害（细雪） |
+| HOT_FLOOR | 站在热方块上造成的伤害（岩浆块） |
+| LAVA | 在熔岩中造成的伤害 |
+| LIGHTNING | 被闪电击中造成的伤害 |
+| MAGIC | 被伤害药水或法术击中造成的伤害 |
+| MELTING | 雪人融化造成的伤害 |
+| POISON | 持续中毒效果造成的伤害 |
+| PROJECTILE | 被投掷物攻击造成的伤害 |
+| SONIC_BOOM | 被监守者 (Warden) 的声波攻击造成的伤害 |
+| STARVATION | 饥饿条为空导致的饥饿伤害 |
+| SUFFOCATION | 窒息在方块中造成的伤害 |
+| SUICIDE | 自杀造成的伤害 |
+| THORNS | 荆棘附魔反击造成的伤害 |
+| VOID | 掉入虚空造成的伤害 |
+| WITHER | 凋零药水效果造成的伤害 |
+| WORLD_BORDER | 世界边界造成的伤害 |
 
 <!--
-These Options are automatically generated via a script. Do not edit them directly.
+这些选项是通过脚本自动生成的。请勿直接编辑它们。
 -->
 
+## 示例 (Examples)
 
+注意：修正值为 1 将导致生物从该来源受到正常伤害。大于 1 的数字将使其受到的伤害乘以该数量。小于 1 的数字将使其受到的伤害减少该数量。0 将使生物对该伤害源免疫。
+负值将导致生物从该类型的伤害中恢复生命值。请注意，如果生物天生免疫该伤害，则此方法无效，例如：铁傀儡免疫 FALL（坠落），烈焰人免疫 FIRE（火焰）、FIRE_TICK（燃烧）或 LAVA（熔岩）等。
 
-## Examples
-
-NOTE: A modifier of 1 will cause the mob to take normal damage from that source. A number higher than 1 will multiply the damage it takes by that amount. A number lower than 1 will reduce the damage it takes by that amount. And 0 will make the mob immune to that damage source.
-A negative value will cause the mob to heal from that type of damage. Note that this doesn't work if the mob is naturally immune to that damage, E.g. Iron Golems with FALL, Blazes with FIRE, FIRE_TICK, or LAVA. Etc.
-
-In this first example our Armored Zombie mob is just a basic MythicMob with nothing added to it.
+在第一个示例中，我们的装甲僵尸只是一个基本的 MythicMob，没有添加任何内容。
 
 ```yaml
 ArmoredZombie:
@@ -71,7 +56,7 @@ ArmoredZombie:
   Damage: 6
 ```
 
-But, if we add the DamageModifiers attribute to him we can start messing around with his weaknesses and resistances. In this example we are going to make it so melee and projectile attacks only do 75% of their normal damage to our Armored Zombie.
+但是，如果我们给它添加 DamageModifiers 属性，我们就可以开始调整它的弱点和抗性。在这个例子中，我们将使近战和投掷物攻击只对我们的装甲僵尸造成正常伤害的 75%。
 
 ```yaml
 ArmoredZombie:
@@ -84,7 +69,7 @@ ArmoredZombie:
   - PROJECTILE 0.75
 ```
 
-Alright, we have our damage resistant zombie now. Any melee and projectile damage it receives will be reduced by 25% (This includes from players and other mobs.) but now he seems a little overpowered, so, lets give him a weakness to go along with it.
+好了，现在我们有了一个抗伤害的僵尸。它受到的任何近战和投掷物伤害都会减少 25%（包括来自玩家和其他生物的伤害），但现在它看起来有点过于强大，所以，让我们给它一个弱点来平衡一下。
 
 ```yaml
 ArmoredZombie:
@@ -98,10 +83,10 @@ ArmoredZombie:
   - MAGIC 1.25
 ```
 
-Our little Armored Zombie is still well protected against projectile and melee attacks, but we have given him a weakness to magic (splash health potions) to compensate.
+我们的小装甲僵尸仍然很好地防御投掷物和近战攻击，但我们给了它一个对魔法（喷溅治疗药水）的弱点作为补偿。
 
 
-Our second example is a fire elemental, not only does this mob not take damage from burning, it also heals health when standing in fire, and regains even more health when in lava. Note: This DOES NOT work on Nether mobs as they don't take damage from fire at all, preventing them from having their fire and lava damage modified.
+我们的第二个例子是一个火元素，这种生物不仅不会受到燃烧伤害，而且站在火中时还会恢复生命值，在熔岩中时恢复的生命值更多。注意：这**不适用**于下界生物，因为它们根本不受火焰伤害，从而阻止了修改它们的火焰和熔岩伤害。
 
 ```yaml
 FireElemental:

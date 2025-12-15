@@ -1,113 +1,75 @@
-Triggers are used to determine how a skill is triggered from within the
-mobs skill configuration section.
+触发器 (Triggers) 用于确定技能何时激活。
+触发器在您的技能 YAML 语法中用波浪号表示，并且必须是技能行中的最后一项，除了几率。
 
-<u>**TRIGGERS CANNOT BE USED IN META-SKILLS AND SHOULD NOT BE INCLUDED
-IN THEM.**</u> 
-
-Triggers can only be used *to activate* the meta-skill
-itself (in the mob's configuration file).
-
-> Each trigger starts with a `on` string. That string is **case sensitive**, so make sure to write it correctly or the trigger will not work
-
-## Using Triggers
-Triggers are defined in the skill section of the mob configuration and
-must use a tilde (~) in front of them. In the case of the Timer, a time
-in ticks is also required.
-```yml
-SkeletalWizard_Fire:
-  Type: WITHER_SKELETON
-  Display: '&Skeletal Fire Wizard'
-  Health: 50
-  Damage: 0.5
-  Skills:
-  - ignite{ticks=100} @target ~onAttack
-  - skill{s=FireShield} @trigger ~onDamaged 0.1
-  - skill{s=AOEFire} ~onTimer:300
+```yaml
+- mechanic{option=value} @targeter ~onTrigger 0.5
 ```
 
-In this example the mob will also set its target on fire when
-melee-attacking, will use a "FireShield" skill when taking damage, and
-will use the "AOEFire" skill every 300 ticks, or every 15 seconds.
+[[_TOC_]]
 
-## Not using Triggers...
-Skill triggers give far more flexibility in determining exactly when a
-skill should go off. It is **highly** recommended that you trigger all
-your skills using advanced triggers as opposed to the old, legacy
-methods.
+## 技能触发器 (Skill Triggers)
+这些触发器在生物技能中使用。
 
-If a skill does not have a trigger, it will default to the `~onCombat`
-trigger which will execute when these events occur:
-- When the mob deals or takes damage
-- When the mob spawns
-- When the mob dies
+| 触发器 | 别名 | 描述 |
+|---|---|---|
+| [~onAttack](/Skills/Triggers/onAttack) |  | 当生物攻击时触发 |
+| [~onBowHit](/Skills/Triggers/onBowHit) |  | 当生物用弓箭击中目标时触发 |
+| [~onBreed](/Skills/Triggers/onBreed) |  | 当生物繁殖时触发 |
+| [~onBucket](/Skills/Triggers/onBucket) |  | 当玩家用桶与生物互动时触发 |
+| [~onCombat](/Skills/Triggers/onCombat) |  | 在战斗中每秒触发一次 |
+| [~onCreeperCharge](/Skills/Triggers/onCreeperCharge) |  | 当苦力怕被闪电击中并充电时触发 |
+| [~onDamaged](/Skills/Triggers/onDamaged) |  | 当生物受到伤害时触发 |
+| [~onDeath](/Skills/Triggers/onDeath) |  | 当生物死亡时触发 |
+| [~onDespawn](/Skills/Triggers/onDespawn) |  | 当生物消失时触发 |
+| [~onDismounted](/Skills/Triggers/onDismounted) | ~onDismount | 当实体从生物上下来时触发 |
+| [~onDropCombat](/Skills/Triggers/onDropCombat) |  | 当生物脱离战斗时触发 |
+| [~onEnterCombat](/Skills/Triggers/onEnterCombat) |  | 当生物进入战斗时触发 |
+| [~onExplode](/Skills/Triggers/onExplode) |  | 当生物爆炸时触发 |
+| [~onChangeTarget](/Skills/Triggers/onChangeTarget) |  | 当生物改变其目标时触发 |
+| [~onChangeWorld](/Skills/Triggers/onChangeWorld) |  | 当生物改变世界时触发 |
+| [~onHear](/Skills/Triggers/onHear) |  | 当生物听到声音时触发 (需要 [Hearing](/Mobs/Mobs#hearing) 选项) |
+| [~onInteract](/Skills/Triggers/onInteract) |  | 当玩家与生物互动（右键点击）时触发 |
+| [~onLoad](/Skills/Triggers/onLoad) |  | 当生物被加载时触发 |
+| [~onPlayerKill](/Skills/Triggers/onPlayerKill) |  | 当生物杀死玩家时触发 |
+| [~onPrime](/Skills/Triggers/onPrime) |  | 当 TNT 或苦力怕被点燃时触发 |
+| [~onProjectileHit](/Skills/Triggers/onProjectileHit) |  | 当生物的投掷物击中某物时触发 |
+| [~onProjectileLand](/Skills/Triggers/onProjectileLand) |  | 当生物的投掷物落地时触发 |
+| [~onReady](/Skills/Triggers/onReady) |  | 当生物准备好攻击时触发 |
+| [~onShoot](/Skills/Triggers/onShoot) |  | 当生物射击投掷物时触发 |
+| [~onSignal](/Skills/Triggers/onSignal) |  | 当生物收到信号时触发 |
+| [~onSignal:[signal]](/Skills/Triggers/onSignal) |  | 当生物收到特定信号时触发 |
+| [~onSkillDamage](/Skills/Triggers/onSkillDamage) |  | 当生物受到技能伤害时触发 |
+| [~onSpawn](/Skills/Triggers/onSpawn) |  | 当生物生成时触发 |
+| [~onSpawnOrLoad](/Skills/Triggers/onSpawnOrLoad) |  | 当生物生成或被加载时触发 |
+| [~onTame](/Skills/Triggers/onTame) |  | 当生物被驯服时触发 |
+| [~onTeleport](/Skills/Triggers/onTeleport) |  | 当生物传送时触发 |
+| [~onTimer:[ticks]](/Skills/Triggers/onTimer) |  | 每隔指定 tick 数触发一次 |
+| [~onTrade](/Skills/Triggers/onTrade) |  | 当玩家与村民交易时触发 |
 
-```yml
-SkeletalWarrior:
-  Mobtype: skeleton
-  Display: '<blue>A Skeletal Warrior</blue>'
-  Skills:
-  - skill{s=Bash} =10%-90%
-```
-In this instance the Bash skill is triggered when the mob deals or takes
-damage when it is between 10% and 90% health.
+## 物品触发器 (Item Triggers)
+这些触发器在 [Artifacts](https://git.mythiccraft.io/mythiccraft/mythiccrucible) 或 [Items](/Items/Items) 配置中使用。
 
+| 触发器 | 别名 | 描述 |
+|---|---|---|
+| ~onAttack |  | 当玩家持有/穿着物品攻击时触发 |
+| ~onBlockBreak |  | 当玩家持有/穿着物品破坏方块时触发 |
+| ~onBlockPlace |  | 当玩家持有/穿着物品放置方块时触发 |
+| ~onBowHit |  | 当玩家持有/穿着物品用弓箭击中目标时触发 |
+| ~onBowShoot |  | 当玩家持有/穿着物品射箭时触发 |
+| ~onConsume |  | 当玩家消耗物品时触发 |
+| ~onCrouch | ~onSneak | 当玩家持有/穿着物品蹲下时触发 |
+| ~onDamaged |  | 当玩家持有/穿着物品受到伤害时触发 |
+| ~onDeath |  | 当玩家持有/穿着物品死亡时触发 |
+| ~onDrop |  | 当玩家丢弃物品时触发 |
+| ~onEquip |  | 当玩家装备物品时触发 |
+| ~onInteract | ~onRightClick | 当玩家持有物品右键点击时触发 |
+| ~onItemBreak |  | 当物品耐久度耗尽并破碎时触发 |
+| ~onLeftClick |  | 当玩家持有物品左键点击时触发 |
+| ~onPickup |  | 当玩家捡起物品时触发 |
+| ~onSwing |  | 当玩家持有/穿着物品挥动手臂时触发 |
+| ~onTimer:[ticks] |  | 当玩家持有/穿着物品时，每隔指定 tick 数触发一次 |
+| ~onUnCrouch | ~onUnSneak | 当玩家持有/穿着物品停止蹲下时触发 |
+| ~onUnEquip |  | 当玩家卸下物品时触发 |
+| ~onUse |  | 当玩家使用物品（如弓、三叉戟等）时触发 |
 
-# The @trigger Targeter
-
-You may have noticed there is an [`@trigger`](/Skills/Targeters/Trigger) targeter in the examples
-shown above, and listed in the [targeters](/Skills/Targeters) section. The `@trigger` will target the
-entity that "caused" the skill to trigger, i.e. when a player damages a mob and
-that mob has an ~onDamaged skill, it will target that player.
-If a signal is being sent to a mob, it will target the mob that sent
-the signal, and so on.
-
-
-# Additional Triggers
-Links to triggers added by addon plugins. Any triggers from these links will not work without that plugin installed.
-
-- [Mythic Crucible](https://git.mythiccraft.io/mythiccraft/mythiccrucible/-/wikis/Skills/Triggers)
-- [Mythic Enchantments](https://git.mythiccraft.io/mythiccraft/mythicenchants/-/wikis/Skills/Triggers)
-
-
-# Triggers 
-**Table of all available triggers:**
-| Trigger                                | When it fires...                                              |
-|----------------------------------------|---------------------------------------------------------------|
-| [onCombat](/Skills/Triggers/onCombat)  | Default                                                       |
-| [onAttack](/Skills/Triggers/onattack)   | When the mob hits something                                  |
-| [onDamaged](/Skills/Triggers/ondamaged) | When the mob is damaged                                      |
-| [onSpawn](/Skills/Triggers/onspawn)     | When the mob spawns                                          |
-| [onDespawn](/Skills/Triggers/ondespawn) | When the mob is despawned                                    |
-| [onReady](/Skills/Triggers/onready) | Triggered the first time a mob is spawned from a spawner     |
-| [onLoad](/Skills/Triggers/onload)       | When the mob is loaded after a server restart                |
-| [onSpawnOrLoad](/Skills/Triggers/onspawnorload) | When the mob either [spawns](/Skills/Triggers/onspawn) or [loads](/Skills/Triggers/onload)   |
-| [onDeath](/Skills/Triggers/ondeath)     | When the mob dies                                            |
-| [onTimer](/Skills/Triggers/onTimer) | Every \# ticks (where \# is the interval in ticks)           |
-| [onInteract](/Skills/Triggers/oninteract) | When the mob is right-clicked                                |
-| [onPlayerKill](/Skills/Triggers/onplayerkill) | When the mob kills a player                                  |
-| [onEnterCombat](/Skills/Triggers/onentercombat) | When the mob enters combat (requires threat tables be on)    |
-| [onDropCombat](/Skills/Triggers/ondropcombat) | When the mob leaves combat (requires threat tables be on)    |
-| [onChangeTarget](/Skills/Triggers/onchangetarget) | When the mob changes targets (requires threat tables be on)  |
-| [onExplode](/Skills/Triggers/onexplode) | When the mob explodes (typically only used for creepers)     |
-| [onPrime](/Skills/Triggers/onprime)     | When the creeper charges up for an explosion                 |
-| [onCreeperCharge](/Skills/Triggers/oncreepercharge) | When the creeper is charged (when lightning hits a creeper)  |
-| [onTeleport](/Skills/Triggers/onteleport) | When the mob teleports (typically only used for endermen)    |
-| [onSignal](/Skills/Triggers/onsignal) | When the mob receives a signal                               |
-| [onShoot](/Skills/Triggers/onshoot)     | When the mob fires a projectile                              |
-| [onBowHit](/Skills/Triggers/onbowhit)   | When the mob's fired projectile hits an entity               |
-| [onTame](/Skills/Triggers/ontame)       | When the mob gets tamed                                      |
-| [onBreed](/Skills/Triggers/onbreed)     | When the mob breeds with another mob.                        |
-| [onTrade](/Skills/Triggers/ontrade)     | When the Villager completes a trade. Requires Paper          |
-| [onChangeWorld](/Skills/Triggers/onchangeworld) | When the mob changes world                                   |
-| [onBucket](/Skills/Triggers/onbucket)   |When the cow is milked or an entity is bucketed (axolotl etc.)|
-| [onSkillDamage](/Skills/Triggers/onskilldamage) | When the mob deals damage to other entities via a mechanic   |
-| [onHear](/Skills/Triggers/onhear)       | When the mob hears a sound, [if enabled](/Mobs/Mobs#hearing) |
-| [onProjectileHit](/Skills/Triggers/onProjectileHit) | When a mob's special projectile hits an entity   |
-| [onProjectileLand](/Skills/Triggers/onProjectileLand) | When a mob's special projectile hits a block   |
-| [onDismounted](/Skills/Triggers/onDismounted) | When the mob is dismounted from |
-
-<!-- LINKS -->
-[ThreatTables]: /Mobs/ThreatTables
-[@trigger]: /Skills/Targeters/Trigger
-[@origin]: /Skills/Targeters/Origin
-[Implemented Placeholders]: /Skills/Placeholders#variable-placeholders
+> 注意：物品触发器需要 [MythicCrucible](https://git.mythiccraft.io/mythiccraft/mythiccrucible) 附属插件才能完全发挥作用，或者至少对于高级触发器来说是这样。

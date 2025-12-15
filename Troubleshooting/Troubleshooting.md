@@ -1,21 +1,21 @@
-If you are having problems with a feature, see if you can find it down below: by following the associated link, you will land on a page that gives you a step-by-step guide as to how to troubleshoot your issue. If you still cannot solve your issue, consider asking for help over our [discord]
+如果您在使用某个功能时遇到问题，请查看下面是否可以找到它：通过点击相关链接，您将进入一个页面，该页面为您提供了有关如何解决问题的分步指南。如果您仍然无法解决问题，请考虑通过我们的 [discord][discord] 寻求帮助。
 
-## General Guidelines
-#### Creative Mode
-Never test in creative for whatever reason. It will break most things. Test in survival mode instead.
+## 一般准则 (General Guidelines)
+#### 创造模式 (Creative Mode)
+无论出于什么原因，永远不要在创造模式下进行测试。它会破坏大多数事情。请在生存模式下进行测试。
 
-#### Max Health
-Spigot by default limits the max health of mobs to 2048. You can change this limit in your `spigot.yml` file by changing `maxHealth` to a higher number.
+#### 最大生命值 (Max Health)
+Spigot 默认将生物的最大生命值限制为 2048。您可以通过将 `maxHealth` 更改为更高的数字来在 `spigot.yml` 文件中更改此限制。
 
-#### Console logs deaths
-If you are seeing messages in your Console such as "Skeletal Knight was slain by PlayerName" and you don't want to see those, you can head to `/spigot.yml` and set `log-named-deaths` to false, then restart your server.
+#### 控制台记录死亡 (Console logs deaths)
+如果您在控制台中看到诸如 "Skeletal Knight was slain by PlayerName" 之类的消息，并且不想看到这些消息，您可以前往 `/spigot.yml` 并将 `log-named-deaths` 设置为 false，然后重启您的服务器。
 
-## Specific Features
+## 特定功能 (Specific Features)
 ### MythicMobs
-- [RandomSpawns](./RandomSpawns)
+- [随机生成 (RandomSpawns)](./RandomSpawns)
 
 ### ModelEngine
-- [ModelEngine Model Vanishes](./ModelEngine-Model-Vanishes)
+- [ModelEngine 模型消失 (ModelEngine Model Vanishes)](./ModelEngine-Model-Vanishes)
 
 <!-- LINKS -->
 [discord]: https://www.mythiccraft.io/discord

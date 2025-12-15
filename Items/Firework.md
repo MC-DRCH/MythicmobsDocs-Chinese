@@ -1,7 +1,7 @@
-This attribute is used to modify the firework effects of a firework or firework_charge items.
-This attribute is required for every firework or firework_charge items.
+此属性用于修改烟花或烟火之星物品的烟花效果。
+每个烟花或烟火之星物品都需要此属性。
 
-### Format
+### 格式 (Format)
 ```yml
 ItemName:
   Id: material
@@ -12,11 +12,11 @@ ItemName:
     Trail:
 ```
 
-Breaking Down The Firework Configuration
+解析烟花配置
 ---------------------------------------
 
-### Colors
-A list of primary colors to be added to the firework effect. The colors must be using RGB(red,green,blue) format.
+### Colors (颜色)
+要添加到烟花效果的主颜色列表。颜色必须使用 RGB(红,绿,蓝) 格式。
 ```yml
 # adds red(255,0,0), green(0,255,0), and blue(0,0,255) colors
 # to the firework effect
@@ -28,8 +28,8 @@ example_item:
       - 0,255,0
       - 0,0,255
 ```
-### FadeColors
-Similar to the [colors](/Items/Firework#Colors) option but adds the colors to the fade effect instead.
+### FadeColors (淡出颜色)
+类似于 [colors](/Items/Firework#Colors) 选项，但将颜色添加到淡出效果中。
 ```yml
 example_item:
   Id: firework_charge
@@ -42,16 +42,16 @@ example_item:
       - 255,0,255
       - 0,255,0
 ```
-### Flicker
-Whether the firework effect flickers
+### Flicker (闪烁)
+烟花效果是否闪烁
 ```yml
 example_item:
   Id: firework_charge
   Firework:
     Flicker: true
 ```
-### Trail
-Whether the firework effect has a trail
+### Trail (踪迹)
+烟花效果是否有踪迹
 ```yml
 example_item:
   Id: firework_charge

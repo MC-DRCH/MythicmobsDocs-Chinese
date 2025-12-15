@@ -1,24 +1,24 @@
-When a mechanic/targeter/etc. tells you one of your attributes can be a Shape ***and it links to this page***, it means that its value can be any among the following ones:
+当机制/目标选择器/等告诉你你的属性之一可以是 Shape (形状) ***并且它链接到此页面***时，这意味着它的值可以是以下任何一个：
 
 [[_TOC_]]
 
-And that the mechanic/targets/etc. in question can make use of the additional attribute specified in the SHAPE used when it is used.
+并且有问题的机制/目标/等可以使用在使用形状时指定的附加属性。
 
-# SPHERE
-| Attribute | Aliases   | Description                                                          | Default |
-|-----------|-----------|----------------------------------------------------------------------|---------|
-| radius    | r         | The radius of the sphere shape                                       | 5.0     |
-| livingonly | living, l | Whether to target only living entities                              | true    |
+# SPHERE (球体)
+| 属性 | 别名 | 描述 | 默认值 |
+|---|---|---|---|
+| radius    | r         | 球体形状的半径                                       | 5.0     |
+| livingonly | living, l | 是否仅针对活体实体                              | true    |
 
-# CUBE
-| Attribute | Aliases   | Description                                                          | Default |
-|-----------|-----------|----------------------------------------------------------------------|---------|
-| radius    | r         | Half the length of one of the cube's edges                           | 5.0     |
-| livingonly | living, l | Whether to target only living entities                              | true    |
+# CUBE (立方体)
+| 属性 | 别名 | 描述 | 默认值 |
+|---|---|---|---|
+| radius    | r         | 立方体边缘一半的长度                           | 5.0     |
+| livingonly | living, l | 是否仅针对活体实体                              | true    |
 
-# CYLINDER
-| Attribute | Aliases   | Description                                                          | Default |
-|-----------|-----------|----------------------------------------------------------------------|---------|
-| radius    | r         | The radius of the cylinder                                           | 5.0     |
-| height    | h         | The height of the cylinder                                           | 5.0     |
-| yOffset   | offsety, yo | The y offset                                                       | 0       |
+# CYLINDER (圆柱体)
+| 属性 | 别名 | 描述 | 默认值 |
+|---|---|---|---|
+| radius    | r         | 圆柱体的半径                                           | 5.0     |
+| height    | h         | 圆柱体的高度                                           | 5.0     |
+| yOffset   | offsety, yo | y 偏移量                                                       | 0       |

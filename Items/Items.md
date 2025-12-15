@@ -1,34 +1,33 @@
 ![](http://fs5.directupload.net/images/160306/or6m6n2s.jpg)
 
-Making custom items in Mythic Mobs is quite easy.
-Unlike mobs and skills however, items made with this plugin do not come with any special or unique options.
-Any items you create with MythicMobs could also be created by Minecraft commands,
-though making the items using the MythicMobs configurations is much more comfortable.
+在 Mythic Mobs 中制作自定义物品非常简单。
+然而，与生物和技能不同，使用此插件制作的物品没有任何特殊或独特的选项。
+您使用 MythicMobs 创建的任何物品也可以通过 Minecraft 命令创建，
+尽管使用 MythicMobs 配置制作物品要舒适得多。
 
-Of the following options available for items, only `internal_name` and `Id` are required. All other options/attributes are completely optional.
+在以下可用于物品的选项中，只有 `internal_name` 和 `Id` 是必需的。所有其他选项/属性都是完全可选的。
 
-You can make any number of files in the `\plugins\MythicMobs\Items` folder, and they can be
-named anything you like as long as the file ends in .yml.
+您可以在 `\plugins\MythicMobs\Items` 文件夹中创建任意数量的文件，并且它们可以命名为任何您喜欢的名称，只要文件以 .yml 结尾即可。
 
-Breaking Down The Item Configuration
+解析物品配置
 -------------------------
 
-#### Internal_Name
-This string will be how your item is referenced internally in MythicMobs and can be any name you like. 
-Must be alphanumeric, **NO SPACES ALLOWED**.
+#### Internal_Name (内部名称)
+此字符串将是 MythicMobs 内部引用您的物品的方式，可以是您喜欢的任何名称。
+必须是字母数字，**不允许包含空格**。
 ```yml
 example_item:
 ```
 
-#### Id
-The base material to use for your item, it can be any valid material that's listed [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html).
+#### Id (ID)
+用于物品的基础材料，可以是 [这里](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html) 列出的任何有效材料。
 ```yml
 example_item:
   Id: leather_chestplate
 ```
 
-#### Template
-Items can use [Templating](/Mobs/Templates) like mobs, while referencing other items.  
+#### Template (模板)
+物品可以像生物一样使用 [模板 (Templating)](/Mobs/Templates)，同时引用其他物品。
 ```yaml
 MyItem:
   Template: MyOtherItem
@@ -48,16 +47,16 @@ example_item:
 ```
 -->
 
-#### Display
-Sets the display name of the item.
+#### Display (显示名称)
+设置物品的显示名称。
 ```yml
 example_item:
   Id: leather_chestplate
   Display: <green>An Example Item</green>
 ```
 
-#### Lore
-Sets the lore of the item. You can generate a random number using `{min-max}`, `<random.#to#>`, or `<random.float.#to#>`.
+#### Lore (描述/说明)
+设置物品的描述。您可以使用 `{min-max}`, `<random.#to#>`, 或 `<random.float.#to#>` 生成随机数。
 ```yml
 example_item:
   Id: leather_chestplate
@@ -70,8 +69,8 @@ example_item:
     - There are some symbols, like <&sq>, that should never be put as is into a configuration. Use a placeholder!
 ```
 
-#### CustomModelData
-Sets the CustomModelData tag on the item. `Model` is also another alias for `CustomModelData`.
+#### CustomModelData (自定义模型数据)
+设置物品上的 CustomModelData 标签。 `Model` 也是 `CustomModelData` 的别名。
 ```yml
 example_item:
   Id: leather_chestplate
@@ -85,16 +84,16 @@ example_item:
   Model: 12345
 ```
 
-#### MaxDurability
-Changes the maximum number of uses an item has. Note: Must be an unstackable item.     
+#### MaxDurability (最大耐久度)
+更改物品的最大使用次数。注意：必须是不可堆叠的物品。
 ```yaml
 example_item:
   Id: diamond_sword
   MaxDurability: 600
 ```
 
-#### Durability
-Sets the amount of durability to take off the item. The below example sets a Diamond Sword to have 1461 durability since by default it has 1561.
+#### Durability (耐久度)
+设置要从物品上扣除的耐久度。下面的示例将钻石剑设置为具有 1461 耐久度，因为默认情况下它有 1561。
 ```yml
 example_item:
   Id: diamond_sword
@@ -102,8 +101,8 @@ example_item:
   Display: <green>An Example Item</green>
 ```
 
-#### Attributes
-Special field that allows the addition of item attributes to certain armor slots. See [Item Attributes](/Items/Attributes).
+#### Attributes (属性)
+特殊字段，允许将物品属性添加到某些盔甲槽。请参阅 [物品属性 (Item Attributes)](/Items/Attributes)。
 ```yml
 example_item:
   Id: leather_chestplate
@@ -113,8 +112,8 @@ example_item:
       Health: 25
 ```
 
-#### Amount
-Sets the default amount of items to give when this item is being called by the plugin.
+#### Amount (数量)
+设置当插件调用此物品时默认给予的物品数量。
 ```yml
 example_item:
   Id: leather_chestplate
@@ -122,8 +121,8 @@ example_item:
   Amount: 1
 ```
 
-#### Options
-A special field that comes with numerous sub-options. See [Item Options](/Items/Options).
+#### Options (选项)
+带有众多子选项的特殊字段。请参阅 [物品选项 (Item Options)](/Items/Options)。
 ```yml
 example_item:
   Id: leather_chestplate
@@ -133,10 +132,10 @@ example_item:
     Color: 255,0,0
 ```
 
-#### Enchantments
-Any items can have any enchantments(s).
-A list of available enchantments can be found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html).
-See also [enchantments](/items/Enchantments) page on how to configure item enchantments.
+#### Enchantments (附魔)
+任何物品都可以拥有任何附魔。
+可以在 [这里](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html) 找到可用附魔的列表。
+另请参阅 [附魔 (enchantments)](/items/Enchantments) 页面，了解如何配置物品附魔。
 ```yml
 example_item:
   Id: leather_chestplate
@@ -148,12 +147,12 @@ example_item:
     - THORNS:3
 ```
 
-#### Hide
-Special field that allows to hide specific things from the item tooltip.
-All possible flags can be found:
-- [here if you have **Spigot**](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemFlag.html)
-- [here if you have **Paper**](https://jd.papermc.io/paper/1.21.3/org/bukkit/inventory/ItemFlag.html) 
-> If the server version is <1.20.5, you can also use `HIDE_POTION_EFFECTS`
+#### Hide (隐藏)
+允许从物品提示中隐藏特定内容的特殊字段。
+可以找到所有可能的标志：
+- [这里如果您使用 **Spigot**](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemFlag.html)
+- [这里如果您使用 **Paper**](https://jd.papermc.io/paper/1.21.3/org/bukkit/inventory/ItemFlag.html)
+> 如果服务器版本 <1.20.5，您也可以使用 `HIDE_POTION_EFFECTS`
 ```yml
 example_item:
   Id: leather_chestplate
@@ -170,9 +169,9 @@ example_item:
     - ENCHANTS
 ```
 
-#### PotionEffects
-Sets the potion effects of the item. These effects won't do anything if the [base item](#id) is not a `potion`, `splash_potion`, `lingering_potion`, or `tipped_arrow`.
-See [Potions](/Items/Potions).
+#### PotionEffects (药水效果)
+设置物品的药水效果。如果 [基础物品 (#id)](#id) 不是 `potion`, `splash_potion`, `lingering_potion`, 或 `tipped_arrow`，这些效果将不起任何作用。
+请参阅 [药水 (Potions)](/Items/Potions)。
 ```yml
 example_item:
   Id: potion
@@ -182,18 +181,18 @@ example_item:
   PotionEffects:
     - CONFUSION 100 2
 ```
-| Effects Attributes | Aliases | Description                                                   | Default |
+| 效果属性 (Effects Attributes) | 别名 (Aliases) | 描述 (Description)                                                   | 默认值 (Default) |
 |--------------------|---------|---------------------------------------------------------------|---------|
-| duration           | d       | The duration of the effect                                    | 60      |
-| level              | l       | the level of the effect. The actual level will be this one +1 | 0       |
-| ambientparticles   | ambient, a | Whether ambient particles should be present                | false   |
-| hasparticles       | particles, p | Whether particles should be present                      | true    |
-| hasicon            | icon, i | Whether the effect icon should be displayed                   | true    |
+| duration           | d       | 效果的持续时间                                    | 60      |
+| level              | l       | 效果的等级。实际等级将是这个等级 +1 | 0       |
+| ambientparticles   | ambient, a | 是否应该出现环境粒子                | false   |
+| hasparticles       | particles, p | 是否应该出现粒子                      | true    |
+| hasicon            | icon, i | 是否应该显示效果图标                   | true    |
 
 
-#### BannerLayers
-Sets the banner layers of a banner or a shield.
-See [Banner Layers](/Items/Banner-Layers).
+#### BannerLayers (旗帜图案)
+设置旗帜或盾牌的旗帜图案。
+请参阅 [旗帜图案 (Banner Layers)](/Items/Banner-Layers)。
 ```yml
 example_item:
   Id: yellow_banner
@@ -203,8 +202,8 @@ example_item:
     - WHITE STRIPE_CENTER
 ```
 
-#### CanPlaceOn
-Sets what blocks this item can be placed on, if the player is in adventure mode.
+#### CanPlaceOn (可放置在)
+设置如果玩家处于冒险模式，此物品可以放置在哪些方块上。
 ```yaml
 MyCoolAnvil:
   Id: ANVIL
@@ -212,8 +211,8 @@ MyCoolAnvil:
   - diamond_block
 ```
 
-#### CanBreak
-Sets what blocks this item can break, if the player is in adventure mode.
+#### CanBreak (可破坏)
+设置如果玩家处于冒险模式，此物品可以破坏哪些方块。
 ```yaml
 MyCoolStick:
   Id: STICK
@@ -223,8 +222,8 @@ MyCoolStick:
   - obsidian
 ```
 
-#### BlockStates
-Allows you to specify the block states of items
+#### BlockStates (方块状态)
+允许您指定物品的方块状态
 ```yaml
 TestBlockStates:
   Material: OAK_SLAB
@@ -236,16 +235,16 @@ TestBlockStates:
   - waterlogged true
 ```
 
-#### Glider
-Allows item to be used as an elytra.  
-Used to handle the [glider component](https://minecraft.wiki/w/Data_component_format/glider) of an item.  
+#### Glider (滑翔)
+允许物品用作鞘翅。
+用于处理物品的 [glider 组件](https://minecraft.wiki/w/Data_component_format/glider)。
 ```yaml
 MyItem:
   Glider: true
 ```
 
-#### Group
-Sets the group the item is in for `/mm items browse`.
+#### Group (组)
+设置物品在 `/mm items browse` 中的组。
 ```yml
 example_item:
   Id: leather_chestplate
@@ -254,16 +253,16 @@ example_item:
 ```
 
 #### NBT
-Sets what NBT tags to put on your items.
-This allows cross-over with a lot of other plugins, or just for storing custom information.
+设置要在您的物品上放置哪些 NBT 标签。
+这允许与许多其他插件交叉使用，或者仅用于存储自定义信息。
 
-Before you add an NBT tag to your items, you have to know [SNBT formatting](https://minecraft.wiki/NBT_format#SNBT_format).
-A tag value's type can be changed by adding a prefix to the tag value:
+在向物品添加 NBT 标签之前，您必须了解 [SNBT 格式](https://minecraft.wiki/NBT_format#SNBT_format)。
+可以通过在标签值前添加前缀来更改标签值的类型：
 
-| Prefixes | int/ | float/ | double/ | byte/ | bool/ | boolean/ |
+| 前缀 (Prefixes) | int/ | float/ | double/ | byte/ | bool/ | boolean/ |
 |----------|------|--------|---------|-------|-------|----------|
 
-Let's convert this snbt:  `{name1:123,name2:"sometext1",name3:{subname1:456,subname2:"sometext2"}}` to mythic formatting:
+让我们将此 snbt: `{name1:123,name2:"sometext1",name3:{subname1:456,subname2:"sometext2"}}` 转换为 mythic 格式：
 
 ```yml
 example_item:
@@ -277,7 +276,7 @@ example_item:
 ```
 
 ```yml
-#An item with MYTHIC_TYPE tag
+#具有 MYTHIC_TYPE 标签的物品
 example_item:
   Id: stick
   NBT:
@@ -314,8 +313,8 @@ another_example_item:
       somedenizentag: a_string
 ```
 
-#### Trim
-Sets the trim of the item.
+#### Trim (纹饰)
+设置物品的纹饰。
 ```yaml
 example_item:
   Material: GOLDEN_CHESTPLATE
@@ -325,9 +324,9 @@ example_item:
       Pattern: wild
 ```
 
-#### Firework
-Sets several firework or firework_charge items.
-See [firework](/Items/Firework) for a break-down for each of its options.
+#### Firework (烟花)
+设置多个烟花或烟火之星物品。
+有关每个选项的细分，请参阅 [烟花 (firework)](/Items/Firework)。
 ```yml
 example_item:
   Id: firework
@@ -341,8 +340,8 @@ example_item:
     Trail: true
 ```
 
-#### Book
-Set of options for books
+#### Book (书)
+书的选项集
 ```yaml
 SomeBook:
   Id: WRITTEN_BOOK
@@ -354,9 +353,9 @@ SomeBook:
   - "Page 3"
 ```
 
-#### Consumable
-Allows item to be eaten. Includes customizable animations and sounds.  
-Used to handle the [consumable component](https://minecraft.wiki/w/Data_component_format/consumable) of an item.  
+#### Consumable (可消耗)
+允许物品被食用。包括可自定义的动画和声音。
+用于处理物品的 [consumable 组件](https://minecraft.wiki/w/Data_component_format/consumable)。
 ```yaml
 MyExampleItem:
   Consumable:
@@ -365,7 +364,7 @@ MyExampleItem:
     Animation: SPEAR
     Sound: item.crossbow.quick_charge_3
     ConsumeEffects:
-    # The following are SPECIAL MECHANICS and are the only ones that you can use in this field
+    # 以下是 特殊机制，是您唯一可以在此字段中使用的机制
     - potion{type=absorption;d=200}
     - randomteleport{radius=5}
     - removePotion{type=wither}
@@ -373,9 +372,9 @@ MyExampleItem:
     - sound{sound=entity.ghast.scream}     
 ```
 
-#### DeathProtection
-If present, this item protects the holder from dying by restoring a single health point, like a Totem of Undying does.  
-Used to handle the [death_protection component](https://minecraft.wiki/w/Data_component_format/death_protection) of an item.  
+#### DeathProtection (死亡保护)
+如果存在，此物品通过恢复一点生命值来保护持有者免于死亡，就像不死图腾一样。
+用于处理物品的 [death_protection 组件](https://minecraft.wiki/w/Data_component_format/death_protection)。
 ```yaml
 MyTotemItem:
   DeathProtection:
@@ -388,9 +387,9 @@ MyTotemItem:
 ```
 
 
-#### Food
-Used to handle the [food component](https://minecraft.wiki/w/Data_component_format/food) of an item.  
-Required [Consumable](/Items/Items#consumable) to be set in order to work
+#### Food (食物)
+用于处理物品的 [food 组件](https://minecraft.wiki/w/Data_component_format/food)。
+需要设置 [Consumable (可消耗)](/Items/Items#consumable) 才能工作
 ```yaml
 NetheritePops:
   Material: NETHERITE_SCRAP
@@ -402,19 +401,19 @@ NetheritePops:
 ```
 
 
-#### Equippable
-Used to handle the [equippable item component](https://minecraft.wiki/w/Data_component_format/equippable) of an item 
+#### Equippable (可装备)
+用于处理物品的 [equippable item 组件](https://minecraft.wiki/w/Data_component_format/equippable)
 
-| Tag               | Description                                                             | Default  |
+| 标签 (Tag)               | 描述 (Description)                                                             | 默认值 (Default)  |
 |-------------------|-------------------------------------------------------------------------|----------|
-| Model             | The resource location of the equipment model to use when equipped. If a namespace is not used, it will default to `minecraft:` |          |
-| Slot              | The [slot](/Skills/EquipSlot) to put the item on. If not specified, the plugin will try to "guess" it based on whether the base material contains any of the following strings: `_HELMET`, `_CHESTPLATE`, `_LEGGINGS`, `_BOOTS` or `SHIELD` |          |
-| CameraOverlay     | The resource location of the overlay texture to use when equipped. If a namespace is not used, it will default to `minecraft:` |          |
-| Dispensable       | Whether the item can be dispensed by using a dispenser                  | true     |
-| Swappable         | Whether the item can be equipped into the relevant slot by right-clicking | true   |
-| DamageOnHurt      | Whether this item is damaged when the wearing entity is damaged           | true   |
-| EquipSound        | The sound to play when the item is equipped                               | item.armor.equip_generic |
-| EntityTypes       | A list of Entity Types that can equip this item                           |        |
+| Model             | 装备时使用的装备模型的资源位置。如果不使用命名空间，则默认为 `minecraft:` |          |
+| Slot              | 放置物品的 [槽位 (slot)](/Skills/EquipSlot)。如果未指定，插件将根据基础材质是否包含以下任何字符串来尝试“猜测”它：`_HELMET`, `_CHESTPLATE`, `_LEGGINGS`, `_BOOTS` 或 `SHIELD` |          |
+| CameraOverlay     | 装备时使用的覆盖纹理的资源位置。如果不使用命名空间，则默认为 `minecraft:` |          |
+| Dispensable       | 物品是否可以通过使用发射器发射                  | true     |
+| Swappable         | 物品是否可以通过右键单击装备到相关槽位中 | true   |
+| DamageOnHurt      | 当佩戴实体受到伤害时，此物品是否受损           | true   |
+| EquipSound        | 物品装备时播放的声音                               | item.armor.equip_generic |
+| EntityTypes       | 可以装备此物品的实体类型列表                           |        |
 
 ```yaml
 KING_HELMET:
@@ -432,36 +431,36 @@ KING_HELMET:
       - "PLAYER"
 ```
 
-#### UseCooldown
-Used to handle the [use_cooldown item component](https://minecraft.wiki/w/Data_component_format/use_cooldown) of an item 
+#### UseCooldown (使用冷却)
+用于处理物品的 [use_cooldown item 组件](https://minecraft.wiki/w/Data_component_format/use_cooldown)
 
-| Tag               | Description                                                             | Default  |
+| 标签 (Tag)               | 描述 (Description)                                                             | 默认值 (Default)  |
 |-------------------|-------------------------------------------------------------------------|----------|
-| CooldownGroup     | The unique resource location to identify this cooldown group. If present, the item is included in a cooldown group and no longer shares cooldowns with its base item type, but instead with any other items that are part of the same cooldown group. If a namespace is not used, it will default to `minecraft:` |         |
-| CooldownSeconds   | The cooldown duration in seconds. Must be an integer, so the cooldown cannot be defined up to the tick |          |
+| CooldownGroup     | 用于标识此冷却组的唯一资源位置。如果存在，该物品将包含在一个冷却组中，并且不再与其基本物品类型共享冷却时间，而是与属于同一冷却组的任何其他物品共享冷却时间。如果不使用命名空间，则默认为 `minecraft:` |         |
+| CooldownSeconds   | 冷却持续时间（以秒为单位）。必须是整数，因此无法定义精确到 tick 的冷却时间 |          |
 
 ```yaml
 ExampleItem:
   Material: STICK
   UseCooldown:
-    CooldownGroup: coolwands # write only in lowercase!
+    CooldownGroup: coolwands # 只写小写！
     CooldownSeconds: 3
 ``` 
 
-#### Tool
-Used to handle the [tool item component](https://minecraft.wiki/w/Data_component_format/tool) of an item 
+#### Tool (工具)
+用于处理物品的 [tool item 组件](https://minecraft.wiki/w/Data_component_format/tool)
 
-| Tag               | Description                                                             | Default  |
+| 标签 (Tag)               | 描述 (Description)                                                             | 默认值 (Default)  |
 |-------------------|-------------------------------------------------------------------------|----------|
-| DamagePerBlock    | The amount of durability to remove each time a block is broken with this tool. Must be a non-negative integer |          |
-| DefaultMiningSpeed | The default mining speed of this tool, used if no rule overrides it    | 1.0      |
-| Rules             | A list of rules for the tool                                            |          |
+| DamagePerBlock    | 每次使用此工具破坏方块时要移除的耐久度。必须是非负整数 |          |
+| DefaultMiningSpeed | 此工具的默认挖掘速度，如果没有任何规则覆盖它则使用此速度    | 1.0      |
+| Rules             | 工具的规则列表                                            |          |
 
-| Rule Attributes    | Aliases | Description                                                   | Default |
+| 规则属性 (Rule Attributes)    | 别名 (Aliases) | 描述 (Description)                                                   | 默认值 (Default) |
 |--------------------|---------|---------------------------------------------------------------|---------|
-| materials          |         | A list of materials for which this rule applies. Can, optionally, also be a single block tag   |         |
-| speed              |         | If the material being mined matches, overrides the default mining speed   | 1.0     |
-| isCorrectForBlock  |         | If the material being mined matches, overrides whether or not this tool is considered correct to mine at its most efficient speed, and to drop items if the block's loot table requires it | false  | 
+| materials          |         | 此规则适用的材料列表。或者，也可以是单个方块标签   |         |
+| speed              |         | 如果正在挖掘的材料匹配，则覆盖默认挖掘速度   | 1.0     |
+| isCorrectForBlock  |         | 如果正在挖掘的材料匹配，则覆盖是否认为此工具适合以最有效的速度挖掘，以及如果方块的战利品表需要，是否掉落物品 | false  |
 
 ```yaml
 OBSIDIAN_BREAKER:
@@ -483,14 +482,14 @@ TREE_BREAKER:
     DamagePerBlock: 1
     DefaultMiningSpeed: 0.0
     Rules:
-      - materials: "completes_find_tree_tutorial" # Example of a Tag being used
+      - materials: "completes_find_tree_tutorial" # 使用标签的示例
         speed: 10000.0
         isCorrectForBlock: true
 ```
 
-#### TooltipStyle
-Used to handle the [tooltip style](https://minecraft.wiki/w/Data_component_format/tooltip_style) of an item.  
-The resource location of the custom sprites for the tooltip background and frame which references textures `/assets/<namespace>/textures/gui/sprites/tooltip/<id>_background` and `/assets/<namespace>/textures/gui/sprites/tooltip/<id>_frame`, which can be used with a TooltipStyle's value of <namespace>:<id>
+#### TooltipStyle (提示样式)
+用于处理物品的 [tooltip style](https://minecraft.wiki/w/Data_component_format/tooltip_style)。
+提示背景和框架的自定义精灵的资源位置，引用纹理 `/assets/<namespace>/textures/gui/sprites/tooltip/<id>_background` 和 `/assets/<namespace>/textures/gui/sprites/tooltip/<id>_frame`，可以使用 TooltipStyle 的值 <namespace>:<id>
 
 ```yaml
 ExampleItem:
@@ -498,8 +497,8 @@ ExampleItem:
   TooltipStyle: minecraft:verycooltooltip
 ```
 
-#### Spawner
-Configure the options for a SPAWNER item
+#### Spawner (刷怪笼)
+配置刷怪笼物品的选项
 ```yaml
 TestSpawner:
   Material: SPAWNER
@@ -522,15 +521,15 @@ TestSpawner:
 ```
 
 
-#### DropOptions
-Allows the item to be inherently dropped with specific [FancyDrops Options](/drops/FancyDrops#drop-attributes)
+#### DropOptions (掉落选项)
+允许物品固有地以特定的 [FancyDrops 选项 (FancyDrops Options)](/drops/FancyDrops#drop-attributes) 掉落
 
 ```yaml
 LegendarySword:
   Id: DIAMOND_SWORD
   Display: '<red>Legendary Sword'
   DropOptions:
-    # Default drop settings for this item
+    # 此物品的默认掉落设置
     DropGlowColor: GOLD
     DropBeamColor: '#FFA500' # Orange beam
     DropLootsplosion: true
@@ -544,9 +543,9 @@ LegendarySword:
     DropClientSide: false
 ```
 
-#### Rarity
-Sets the rarity of the item.  
-Can be COMMON, UNCOMMON, RARE and EPIC
+#### Rarity (稀有度)
+设置物品的稀有度。
+可以是 COMMON, UNCOMMON, RARE 和 EPIC
 ```yaml
 TheMusical:
   Rarity: EPIC
@@ -554,5 +553,5 @@ TheMusical:
 ```
 
 
-## Examples
-More item examples can be found in the [Examples](/examples/Common-Examples#items) section.
+## 示例
+可以在 [示例 (Examples)](/examples/Common-Examples#items) 部分找到更多物品示例。

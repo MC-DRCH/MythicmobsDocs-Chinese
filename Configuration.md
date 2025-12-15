@@ -1,5 +1,5 @@
 ```yaml
-# For more information, check out the plugin manual or join us on Discord:
+# 更多信息，请查看插件手册或加入我们的 Discord：
 # http://www.mythiccraft.io
 #  
 Configuration:

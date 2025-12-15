@@ -1,42 +1,27 @@
-<!-- Can't believe Lxlp deleted my vanilla mobs page just so he could be the one to add it to the wiki :( -->
+# 原版覆盖 (Vanilla Overrides)
 
-<!-- You better start to believe it! This my world (wiki) conquest! And it is only just beginning!  -->
+您是否曾经想自定义原版生物，而不仅仅是制作新的生物？使用原版覆盖，这是可能的！
 
-<!-- "Oh, I must say, your ambition is as grand as your imagination! But let's be real here, I'm not just a spectator in this so-called 'world conquest' of yours. I'm an unstoppable force, and if you think you can handle the storm I bring, then I'm more than happy to watch your dreams shatter like fragile glass. Best of luck, you'll need it!" 🌪️ -->
-<!-- Yeah, I got ChatGPT to write this -->
+## 什么是覆盖？
+原版覆盖是一种特殊类型的 MythicMob。像所有其他 MythicMobs 一样，它需要正常的生物语法，除了两个例外：
 
-<!-- Foolish mortal! To think that a mere AI could overtake me! BLASPHEMOUS! You will be annihilated by your very own kind! LASER EYES, ATTACK! -->
+  - **[内部名称 (Internal Name)](/Mobs/Mobs#internal_name) 必须是原版生物的 [类型名称 (name of the type)](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html)**
+  - **生物不需要任何 [Type (类型)](/Mobs/Mobs#type) 元素**
 
-<!-- shut up -->
+完成此操作后，配置的生物将覆盖任何类型为原版覆盖内部名称的原版实体（例如，如果覆盖名为 `Cow`，则所有牛生物都将成为该 mythicmob）。无论生物是如何生成的，这都有效。
 
-<!-- I must hold the title of last edited by at all times -->
+除此之外，在普通 mythicmob 上有效的所有内容也可以在原版覆盖中使用，因此您可以拥有例如带有伪装、自定义伤害修正或技能的覆盖！
 
-<!-- MUAHAHAHAHAH! I HAVE RETURNED!!!! -->
+但是请注意，并非所有生物都会成为原版覆盖：**通过繁殖其他生物生成的生物将不会成为覆盖！**
 
-<!-- I will erase pasta and pizza from the world. Italy will fall. -->
-
-Have you ever wanted to customize vanilla mobs too, instead of just making new ones? With Vanilla Overrides, it is possible!  
-
-## What is an override?
-A Vanilla Override is a special type of MythicMob. Like all other MythicMobs, it requires the normal mob syntax, apart from two exceptions:
-
-  - **The [Internal Name](/Mobs/Mobs#internal_name) must be [the name of the type](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html) of a vanilla mob**  
-  - **The mob does not need any [Type](/Mobs/Mobs#type) element**  
-
-After having done that, the configured mob will override any vanilla entity whose type is that of the internal name of the Vanilla Override (for instance, if an override is called `Cow`, then all cow mobs will become that mythicmob). This works regardless of how the mob is spawned.
-
-Apart from that, everything that works on a normal mythicmob can also be used in a Vanilla Override, so you can have, for instance, overrides with Disguises, with custom Damage Modifiers or with Skills!
-
-By aware, though, that not all Mobs will become Vanilla Overrides: **mobs spawned via breeding of other mobs will not become overrides!**
-
-## Examples
-```yml
+## 示例
+```yaml
 ZOMBIE:
   Options:
     PreventSunburn: true
 ```
 ##
-```yml
+```yaml
 CREEPER:
   Health: 100
   Display: '&bJohn'
@@ -47,7 +32,7 @@ CREEPER:
   - message{m="Oh no! I have died!"} @PlayersInRadius{r=30} ~onDeath
 ```
 ##
-The following show an example of a PILLAGER override that still manages to correctly give out the bad omen effect, when a normal override would prevent this from happening
+下面显示了一个 PILLAGER 覆盖的示例，它仍然设法正确地发出不祥之兆效果，而普通的覆盖会阻止这种情况发生
 ```yaml
 PILLAGER:
   Skills:

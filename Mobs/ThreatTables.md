@@ -1,16 +1,16 @@
-Threat Tables change how a mob tracks its targets. Normally Minecraft mobs do not follow any kind of rigid system of what to target - they will simply bounce back and forth between attacking whatever hits them. Threat Tables change that.
+仇恨列表 (Threat Tables) 改变了生物跟踪其目标的方式。通常 Minecraft 生物不遵循任何严格的目标跟踪系统——它们只会简单地在攻击任何击中它们的东西之间来回切换。仇恨列表改变了这一点。
 
-With Threat Tables enabled, mobs will keep track of how much damage each player does to them, and will attack the player that deals the most damage. That way you can avoid scenarios where one player will hit a mob and then run away while others follow behind smacking it forever, trivializing it.
+启用仇恨列表后，生物将跟踪每个玩家对其造成的伤害量，并将攻击造成最大伤害的玩家。这样，您就可以避免这样一种情况：一个玩家击中一个生物然后逃跑，而其他人在后面永远地攻击它，使战斗变得微不足道。
 
-Threat Tables come with several built-in features to make the mob's targeting intelligent, and use rules found in common MMORPGs. Players gain threat by dealing damage, and will lose threat if they kite the boss, stay outside of the boss' MaxCombatRange, or stay out of line of sight for long periods of time. Players will also drop threat if they leave the world or log off.
+仇恨列表具有多项内置功能，使生物的目标选择变得智能，并使用常见 MMORPG 中的规则。玩家通过造成伤害获得仇恨，如果他们风筝 Boss、停留在 Boss 的最大战斗距离之外或长时间处于视线之外，他们将失去仇恨。如果玩家离开世界或注销，他们也将失去仇恨。
 
-Mobs will only switch targets if another player passes `110%` threat over the current target.
+仅当另一个玩家的仇恨超过当前目标 `110%` 时，生物才会切换目标。
 
->Note that activating threat tables will slightly change the [AI target selectors](/Mobs/Custom-AI#ai-target-selectors) you specified for the mob. A mob with activated threat tables will attempt to attack any entity that deals damage to it - even if such entites are not listed in the AI target selectors or even if the AI target selector list for the mob has been swiped clean and the mob doesn't naturally attack anything or anyone.
+> 注意：激活仇恨列表将略微改变您为生物指定的 [AI 目标选择器](/Mobs/Custom-AI#ai-target-selectors)。激活了仇恨列表的生物将尝试攻击任何对其造成伤害的实体——即使此类实体未列在 AI 目标选择器中，或者即使该生物的 AI 目标选择器列表已被清空并且该生物自然不会攻击任何东西或任何人。
 
-## Enabling Threat Tables
+## 启用仇恨列表 (Enabling Threat Tables)
 
-Turning on Threat Tables for a mob is easy. Just add Modules.ThreatTable: true to your mob, like this:
+为生物开启仇恨列表很容易。只需将 `Modules.ThreatTable: true` 添加到您的生物中，如下所示：
 
 ```yaml
 BigScaryBoss:
@@ -21,14 +21,14 @@ BigScaryBoss:
     ThreatTable: true
 ```
 
-You can also enable Threat Tables using the [Mob Options section](/Mobs/Options#usethreattable)
+您也可以使用 [生物选项部分](/Mobs/Options#usethreattable) 启用仇恨列表。
 
-That's it!
+就是这样！
 
-## Manipulating Threat Levels
+## 操纵仇恨等级 (Manipulating Threat Levels)
 
-If a mob has threat tables enabled, it will always target the entity with the highest threat level on its own threat table. This process is fully automated and based on which entity does how much damage to the mob. Naturally, the entity (usually a player) dealing the most damage, will gain the most threat and become the target of the mob.
+如果生物启用了仇恨列表，它将始终以其自己的仇恨列表中具有最高仇恨等级的实体为目标。此过程是完全自动化的，并基于哪个实体对生物造成了多少伤害。自然地，造成最大伤害的实体（通常是玩家）将获得最大的仇恨并成为生物的目标。
 
-However if you would like to manually make your mob target specific entites, or just throw in some tweaks that make your mobs targeting even smarter, you can do so using the [Threat Mechanic](/Skills/Mechanics/threat).
+但是，如果您想手动使您的生物针对特定实体，或者只是进行一些调整以使您的生物目标选择更加智能，您可以使用 [Threat 机制](/Skills/Mechanics/threat) 来实现。
 
-Threat Tables also come with an API, including a “taunt” method and threat altering method if another plugin author ever wanted to have skills or abilities that interact with threat.
+仇恨列表还带有一个 API，如果另一个插件作者想要拥有与仇恨交互的技能或能力，包括一个“嘲讽”方法和仇恨改变方法。

@@ -1,83 +1,104 @@
-The Drops tag can be added to your custom mobs to allow them to drop items of your choice upon their death. There are three types of custom drops available in MythicMobs to distinguish between.
-
+要为您的生物添加战利品，您必须将 `Drops` 字段添加到您的生物中。
+您可以在 `Drops` 字段下添加任意数量的掉落物。
 
 [[_TOC_]]
 
+## 语法
 
-Drops are the simplest way to implement custom drops.
-
-## Drops Configuration
 ```yaml
-internal_mobname:
-  Type: <mobtype>
+InternalName:
+  Type: Zombie
   Drops:
-  - <drop> <amount> <chance>
-  - <drop> <amount> <chance>
+  - <item/xp/droptable> <amount> <chance>
+  - <item/xp/droptable> <amount> <chance>
   - ...
 ```
 
-### Drop
-Can be either an item from MythicMobs, a vanilla item, exp, a drop table or an item/experience for a supported plugin. The list of available [Drop Types](Drops#drop-types) is displayed below
+**`<item/xp/droptable>`**
+您可以从原版物品、MythicItems、Mythic 掉落表、经验中进行选择，甚至如果支持，还可以从其他插件中进行选择。
 
-### Amount
-The amount of items to be dropped.  
+**`<amount>`**
+要掉落多少物品。可以是像 `1-3` 这样的范围。
+也可以像使用 [变量](/Skills/Variables) 一样使用占位符，例如 `<caster.level>`
 
-Can be a number range, for example: `1-3` or `1to3`.  
-In this case, the number of dropped items will never be smaller than the leftmost number and never be **equal or greater** to the rightmost number
-> Writing `1to3` will drop at least 1 item and at most 2 items
+**`<chance>`**
+物品掉落的几率。0.5 = 50%
 
-### Chance
-The chance for the specified item to be dropped.
-  - Must be a number between 0 and 1 
-  - **Note:** allows percentage chances. (10% instead of 0.1).
+## 掉落类型
 
-## Drop Types
-| **Type**                    | **Explanation**                                          | **Example**                             |
-|-----------------------------|----------------------------------------------------------|-----------------------------------------|
-| [MythicMob](/drops/DropTypes/MythicMob)| Will drop a MythicMob                         |                |
-| [Mythic Item](/drops/DropTypes/MythicItem)| Will drop a Mythic Item                    |                |
-| [VanillaLootTable](/drops/DropTypes/VanillaLootTable) | Drop items from vanilla loot tables and datapacks | `- vanillaLootTable minecraft:table_name` |
-| **champions-exp**           | Will drop experience points for the plugin `Champions`.  |                                         |
-| [skillapi-exp](/drops/DropTypes/SkillAPIExp)| Will drop experience points for the plugin `SkillAPI` |                                         |
-| **heroesexp**               | Will drop experience points for the plugin `Heroes`.     |                                         |
-| [mcmmo-exp](/drops/DropTypes/McMMOExp)| Will drop experience points for the plugin `MCMMO`. | `- mcmmo-exp 69`                       |
-| **exp**                     | Will drop regular Minecraft experience points.           | `- exp 420`                                         |
-| [money](/drops/DropTypes/Money)| Will drop money for the plugin `Vault`.               | `- money 1500`                                        |
-| **mythicdrop &lt;item&gt;** | Will drop an &lt;item&gt; from the plugin `MythicDrops`. | `- mythicdrop CoolSword 1`                                        |
-| [phatloot](/drops/DropTypes/PhatLoot)| Will drop an &item from the plugin `PhatLoot`.    | `- phatloot LootTableName 1`                                        |
-| [command](/drops/DropTypes/Command)| Will run a command in console.                    | `- cmd{c="warp <trigger.name> spawn"} 1`  |
-| [mmoitems](https://gitlab.com/phoenix-dvpmt/mmoitems/-/wikis/Item%20Drop%20Tables#adding-mmoitems-to-mythicmobs-drop-tables)    | Drops a `mmoitems` item                                    | `- mmoitems{type=SWORD;id=CUTLASS} 1 1` |
-| **nothing**                 | Will drop nothing. Can help while creating weighted droptables | `- nothing`                                        |
-| [ItemVariable](/drops/DropTypes/ItemVariable)| Drops the item defined in the specified item variable    | `- itemvariable{variable=caster.stolenitem} 1 1`|
+### Vanilla Items (原版物品)
+要掉落原版物品，只需使用有效的 Bukkit Material 名称。
+您还可以将数据值添加到原版物品。
 
+- `dirt`
+- `diamond_sword`
+- `sand`
 
-### Example
-This example will have a 20% chance of dropping 3 diamonds, a 60% chance to run a command and a 12% chance to drop between 100 and 600 exp
+### Mythic Items (Mythic 物品)
+要掉落 Mythic 物品，只需使用物品的内部名称。
+
+- `MyCustomItem`
+- `SkeletonKingSword`
+
+### Mythic DropTables (Mythic 掉落表)
+要让生物掉落掉落表，只需使用掉落表的内部名称。
+
+- `MyCustomDropTable`
+- `SkeletonKingDrops`
+
+### Experience (经验)
+要掉落经验，请使用 `exp` 或 `experience`。
+- `exp`
+
+### Economy (经济)
+**需要 Vault**
+- `money` 或者是 `vault`
+
+### Supported Plugins (支持的插件)
+MythicMobs 能够从各种其他插件掉落物品。
+
+**MMOItems:**
+- `mmoitems <TYPE> <ID>`
+- `mmoitems SWORD CUTLASS`
+
+**ItemsAdder:**
+- `itemsadder <namespace:name>`
+- `itemsadder my_namespace:custom_item`
+
+**Oraxen:**
+- `oraxen <item_id>`
+- `oraxen my_custom_item`
+
+## 示例
+
 ```yaml
-YourMob:
-  Type: ZOMBIE
+SnowLovingZombie:
+  Type: zombie
   Drops:
-  - diamond 3 0.2
-  - cmd{c="crate give <trigger.name> RewardCrate 1"} 1 0.6
-  - exp 100to600 0.12
-```
-## In-line Drops
-
-For very basic equipment, you can add some inline item data so that you don't always have to create a mythic item.
-You can use all the item data from [Inline Item Configurations](/Mobs/Equipment#in-line-items)!
-
-```yaml
- Drops:
- - leather_chestplate{name="Dark Leather";lore="&8A vest made of darkened leather";color=BLACK} 1 1
+  - snowball 1-5 0.5
+  - snow_block 1 0.1
+  - exp 20 1
 ```
 
-### Example
-The below drops section will drop a Panda player head item that has 2 enchants on it, and will drop 3 pieces of diamond armor that all have names, lore, and enchantments on them!
+## 内联物品属性 (Inline item attributes)
+您还可以直接向掉落物添加属性，而无需创建 MythicItem。这在使用 [fancy drops](/drops/FancyDrops) 时特别有用。
+可用的内联属性：
 
+| 属性 | 别名 | 描述 |
+|---|---|---|
+| name | n | 物品的显示名称 (支持颜色代码) |
+| lore | l | 物品的描述 (Lore) (支持颜色代码) |
+| amount | a | 物品的数量 (覆盖掉落配置中的数量) |
+| enchants | enchant | 物品的附魔 (格式: `ENCHANT:LEVEL,ENCHANT:LEVEL`) |
+| color | c | 物品的颜色 (用于皮革盔甲和药水) |
+| potion | p | 药水类型 |
+| skullOwner | owner | 头颅所有者 (用于玩家头颅) |
+| model | m | CustomModelData |
+
+**示例:**
 ```yaml
+Panda:
+  Type: PANDA
   Drops:
-  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjY0NjNlNjRjZTI5NzY0ZGIzY2I0NjgwNmNlZTYwNmFmYzI0YmRmMGNlMTRiNjY2MGMyNzBhOTZjNzg3NDI2In19fQ==;enchants=WATER_WORKER:1,OXYGEN:3} 1 1
-  - DIAMOND_CHESTPLATE{name="Panda<&sq>s Will";lore="A Panda must be vigilant";enchants=PROTECTION_ENVIRONMENTAL:4,DURABILITY:3,MENDING:1,THORNS:2} 1 1
-  - DIAMOND_LEGGINGS{name="Panda<&sq>s Strength";lore="A Panda must be strong";enchants=PROTECTION_ENVIRONMENTAL:4,DURABILITY:3,MENDING:1,THORNS:2} 1 1
   - DIAMOND_BOOTS{name="Panda<&sq>s Speed";lore="A Panda must be fast";enchants=PROTECTION_ENVIRONMENTAL:4,DURABILITY:3,MENDING:1,PROTECTION_FALL:4,DEPTH_STRIDER:3} 1 1
 ```

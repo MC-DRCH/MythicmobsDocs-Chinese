@@ -1,28 +1,28 @@
 ![image](uploads/204528492902aa041447fe90880071d8/image.png)
 
-To make complex banner items in MythicMobs, you can use the following syntax.
-There is no hard limit placed by MythicMobs on the number of banner layers you can use, and you can go past the vanilla maximum of 6 layers set by Minecraft using this.
-However, going past 6 layers may cause unusual behavior and/or lag.
+要在 MythicMobs 中制作复杂的旗帜物品，可以使用以下语法。
+MythicMobs 对您可以使用的旗帜层数没有硬性限制，您可以使用它超过 Minecraft 设定的原版最大 6 层限制。
+但是，超过 6 层可能会导致异常行为和/或滞后。
 
-Banner layers are also applicable to shields.
+旗帜层也适用于盾牌。
 
-Syntax
+语法 (Syntax)
 ------
 ```yml
 Banner:
   Id: <banner/shield>
-  #For Banners, the base color is set by the item ID
+  #对于旗帜，底色由物品 ID 设置
   BannerLayers:
   - <color> <pattern>
   - <color> <pattern>
 ```
-Patterns
+图案 (Patterns)
 --------
 
-A list of available [patterns](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/banner/PatternType.html) can be found on the spigot javadocs.
+可以在 spigot javadocs 上找到可用 [图案](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/banner/PatternType.html) 的列表。
 
 <!--
-| **Patterns**             |                       |
+| **图案**             |                       |
 |--------------------------|-----------------------|
 | BASE                     | SQUARE\_BOTTOM\_LEFT  |
 | BORDER                   | SQUARE\_BOTTOM\_RIGHT |
@@ -47,7 +47,7 @@ A list of available [patterns](https://hub.spigotmc.org/javadocs/spigot/org/bukk
 | PIGLIN                   |                       |
 -->
 
-Examples
+示例 (Examples)
 --------
 ```yml
 SkeletonKingBannerShield:
