@@ -12,7 +12,7 @@ should be assumed incorrect unless it directly cites this documentation.
 -->
 
 ##### [首页 (Home)](home)
-##### [更新日志 (Changelogs)](/changelogs/Changelogs)
+##### [更新日志 (Changelogs)](/changelogs/Changelogs.md)
 ##### [高级功能 (Premium Features)](Premium-Features)
 ##### [命令与权限 (Commands and Permissions)](Commands-and-Permissions)
 ##### [Mythic 附属插件 (Add-ons)](Add-ons)
