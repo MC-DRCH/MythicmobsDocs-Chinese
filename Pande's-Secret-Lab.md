@@ -6,8 +6,8 @@
 
 
 
-# PANDE IS A CHAD
+# 潘德是个猛男
 
-**Phil was here**
+**菲尔曾到此一游**
 
-> Lxlp too! Again!
+> Lxlp 也是！ 再一次！

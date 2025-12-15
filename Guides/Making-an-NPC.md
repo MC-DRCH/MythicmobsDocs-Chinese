@@ -1,12 +1,12 @@
-**Difficulty: Beginner**
+**难度：初学者 (Difficulty: Beginner)**
 
-Using a few basic tricks you can use MythicMobs to create highly versatile NPC's. The basic idea is to create a mob that has no AI/movement and doesn't despawn. We can then attach various mechanics and skills to our NPC mob such as messages, commands, or any skill you can think of.
+使用一些基本的技巧，你可以使用 MythicMobs 来创建高度通用的 NPC。基本的想法是创建一个没有 AI/移动且不会消失的 mob。然后我们可以将各种机制和技能附加到我们的 NPC mob 上，例如消息、命令或你能想到的任何技能。
 
-# Step 1 - Basic NPC
+# 第一步 - 基本 NPC (Step 1 - Basic NPC)
 
-The first step is simply making your mob file, this can be anywhere, for this example we'll make a NPC subfolder.
+第一步仅仅是制作你的 mob 文件，这可以在任何地方，对于这个例子，我们将制作一个 NPC 子文件夹。
 
-Using the below mob as a base, we can make a simple NPC that just stands still. We are using [LibsDisguises](https://www.spigotmc.org/resources/libs-disguises-free.81/) to make the mob look like a player.
+使用下面的 mob 作为基础，我们可以制作一个简单的只会站着不动的 NPC。我们正在使用 [LibsDisguises](https://www.spigotmc.org/resources/libs-disguises-free.81/) 使 mob 看起来像一个玩家。
 
 `plugins/MythicMobs/Mobs/NPC/Steve.yml`
 
@@ -20,40 +20,40 @@ NPC_Steve:
     Despawn: persistent
 ```
 
-- `NPC_Steve` This is what you'll use to spawn your NPC. /mm m spawn NPC_Steve
-- `Type: INTERACTION` You can use whatever you like but we'll be using an interaction entity since it has no AI, no sound etc.
-- `Display: 'Steve the Guide'` This is what will appear above your NPC's head.
-- `Disguise: Player <Inherit> setSkin Steve setDynamicName true` This is what makes our NPC look like a player. You can replace "Steve" with whatever player's skin you'd like to use. You must keep the setDynamicName as true so the NPC can use the Display setting. The `<Inherit>` (case-sensitive) placeholder sets the NPC to show its `Display:` name.  For more information about using custom skins [read here](/Mobs/Disguises).
-- `AlwaysShowName: true` This makes the nameplate show above your NPC.
-- `Despawn: persistent` This will keep your NPC spawned on reloads, restarts and chunk unloads.
+- `NPC_Steve` 这是你将用来生成你的 NPC 的名称。/mm m spawn NPC_Steve
+- `Type: INTERACTION` 你可以使用任何你喜欢的，但我们将使用一个 interaction 实体，因为它没有 AI，没有声音等。
+- `Display: 'Steve the Guide'` 这是将出现在你的 NPC 头顶上的内容。
+- `Disguise: Player <Inherit> setSkin Steve setDynamicName true` 这是使我们的 NPC 看起来像玩家的原因。你可以用你想使用的任何玩家的皮肤替换 "Steve"。你必须保持 setDynamicName 为 true，以便 NPC 可以使用 Display 设置。`<Inherit>`（区分大小写）占位符设置 NPC 以显示其 `Display:` 名称。关于使用自定义皮肤的更多信息 [点击这里阅读](/Mobs/Disguises)。
+- `AlwaysShowName: true` 这使得名牌显示在你的 NPC 上方。
+- `Despawn: persistent` 这将使你的 NPC 在重载、重启和区块卸载时保持生成状态。
 
 
-# Step 2 - Adding messages and commands
+# 第二步 - 添加消息和命令 (Step 2 - Adding messages and commands)
 
-You can add messages or commands to your NPC using the [Message](/Skills/mechanics/message) and [Command](/Skills/mechanics/command) mechanics. For this guide we will be using @trigger and onInteract which will show the message or run the command for a user who right clicks the NPC. When you are testing make sure you're in SURVIVAL mode as creative mode players wont be targetable.
+你可以使用 [Message](/Skills/mechanics/message) 和 [Command](/Skills/mechanics/command) 机制向你的 NPC 添加消息或命令。对于本指南，我们将使用 @trigger 和 onInteract，这将为右键单击 NPC 的用户显示消息或运行命令。当你测试时，确保你处于 SURVIVAL (生存) 模式，因为 creative (创造) 模式玩家无法作为目标。
 
-### Message
-This example will send a message to the player when they right click the NPC. We are adding the [Universal Attribute](Skills/Mechanics#universal-attributes) `cd=3` which will give it a cooldown of 3 seconds between clicks.
+### 消息 (Message)
+这个例子将在玩家右键单击 NPC 时向他们发送一条消息。我们正在添加 [Universal Attribute (通用属性)](Skills/Mechanics#universal-attributes) `cd=3`，这将给点击之间 3 秒的冷却时间。
 ```yaml
   Skills:
   - message{m=&bWelcome to Hypixel &a<trigger.name>&b!;cd=3} @trigger ~onInteract
 ```
 
-### Commands
-This example will open a menu from DeluxeMenus for the player who right clicks the NPC.
+### 命令 (Commands)
+这个例子将为右键单击 NPC 的玩家打开一个来自 DeluxeMenus 的菜单。
 ```yaml
   Skills:
   - command{c="dm open shops-blocks <trigger.name>"} @trigger ~onInteract
 ```
 
-You can add as many skills or mechanics as you like to your NPC, not just messages and commands. You can run any mechanic and any metaskill.
+你可以向你的 NPC 添加任意数量的技能或机制，不仅仅是消息和命令。你可以运行任何机制和任何 metaskill。
 
 
-# Step 3 - ModelEngine (Optional)
+# 第三步 - ModelEngine (可选) (Step 3 - ModelEngine (Optional))
 
-If you want your NPC to use a ModelEngine model we can remove the disguise line and instead use 2 skills to apply a model to it. We will be using onSpawn and onLoad to make sure the model is always applied to the mob even after restarts. 
+如果你希望你的 NPC 使用 ModelEngine 模型，我们可以移除 disguise 行，改为使用 2 个技能将模型应用给它。我们将使用 onSpawn 和 onLoad 来确保模型即使在重启后也始终应用于 mob。
 
-You will also need to add a nametag bone to your models to display the name above them. You can do this by opening your model in Blockbench and creating an empty bone and calling it `tag_name`, then upload the newly edited model to your Blueprints folder and use `/meg reload`.
+你还需要向你的模型添加一个 nametag bone (名牌骨骼) 以在其上方显示名称。你可以通过在 Blockbench 中打开你的模型并创建一个空骨骼并将其命名为 `tag_name`，然后将新编辑的模型上传到你的 Blueprints 文件夹并使用 `/meg reload` 来完成此操作。
 
  `plugins/MythicMobs/Mobs/NPC/Steve.yml`
 ```yaml
@@ -68,14 +68,14 @@ NPC_Steve:
   - model{m=SteveModel;n=name;save=true} @self ~onSpawn
 ```
 
-With the model mechanic the attributes are
-- `m=SteveModel` This is where the name of your model goes, for example we have `plugins/ModelEngine/Blueprints/SteveModel.bbmodel`
-- `n=name` This is the name of our [nametag bone](https://git.mythiccraft.io/mythiccraft/model-engine-4/-/wikis/Modeling/Bone-Behaviors#nametag) we created.
-- `save=true` Tells ModelEngine that the model should be preserved, even across restarts
+对于 model 机制，属性是
+- `m=SteveModel` 这是你的模型名称所在的位置，例如我们有 `plugins/ModelEngine/Blueprints/SteveModel.bbmodel`
+- `n=name` 这是我们要创建的 [nametag bone](https://git.mythiccraft.io/mythiccraft/model-engine-4/-/wikis/Modeling/Bone-Behaviors#nametag) 的名称。
+- `save=true` 告诉 ModelEngine 模型应该被保留，即使跨越重启
 
 
-# Step 4 - Spawning the NPC
+# 第四步 - 生成 NPC (Step 4 - Spawning the NPC)
 
-You can now use `/mm reload` to reload the modified files and add your NPC into the server. Simply stand where you want the NPC to be and use `/mm m spawn NPC_Steve`.
+你现在可以使用 `/mm reload` 来重载修改后的文件并将你的 NPC 添加到服务器中。只需站在你想让 NPC 在的地方并使用 `/mm m spawn NPC_Steve`。
 
-You now have a NPC created by MythicMobs.
+你现在拥有了一个由 MythicMobs 创建的 NPC。

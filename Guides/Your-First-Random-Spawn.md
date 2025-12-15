@@ -1,18 +1,18 @@
-**Difficulty: Beginner**
+**难度：初学者 (Difficulty: Beginner)**
 
-The [Random Spawns](/Random-Spawns) system allows you to make your custom MythicMobs spawn in your worlds, at random! You can fine tune these spawns using many options and conditions, to make them spawn however you want them to!
+[Random Spawns](/Random-Spawns) 系统允许你让你的自定义 MythicMobs 在你的世界中随机生成！你可以使用许多选项和条件微调这些生成，让它们按照你想要的方式生成！
 
-There are 2 actions you can use when creating your spawn, ADD and REPLACE. Using replace will make MythicMobs overwrite vanilla mob spawns, this means there will be less vanilla mobs spawning, and you will have less control over it. Add on the other hand, generates spawn points along side vanilla spawn points, meaning it doesnt affect vanilla spawns, and you have more control. 
+创建生成时可以使用 2 个动作，ADD 和 REPLACE。使用 replace 将使 MythicMobs 覆盖原版 mob 生成，这意味着原版 mobs 生成将会减少，而且你对它的控制也会减少。另一方面，Add 会在原版生成点旁边生成生成点，这意味着它不会影响原版生成，而且你有更多的控制权。
 
-When using add you must enable the `GenerateSpawnPoints` setting in `/plugins/MythicMobs/config/config-spawning.yml` and you must be in Survival mode or Adventure mode for mobs to spawn.
+当使用 add 时，你必须在 `/plugins/MythicMobs/config/config-spawning.yml` 中启用 `GenerateSpawnPoints` 设置，并且你必须处于 Survival (生存) 模式或 Adventure (冒险) 模式才能让 mobs 生成。
 
-In this guide we will be using the ADD action since it is generally the better option.
+在本指南中，我们将使用 ADD 动作，因为它通常是更好的选择。
 
-Your Random Spawns go in the `/plugins/MythicMobs/RandomSpawns` folder and can also be put in subfolders for better organization. You can also create a `RandomSpawns` folder in a [pack](/Packs)
+你的 Random Spawns 放在 `/plugins/MythicMobs/RandomSpawns` 文件夹中，也可以放在子文件夹中以便更好地组织。你也可以在 [pack](/Packs) 中创建一个 `RandomSpawns` 文件夹。
 
 
-# Basic Setup
-The basic setup of a RandomSpawn includes a few settings.
+# 基本设置 (Basic Setup)
+RandomSpawn 的基本设置包括几个设置。
 
 ```yaml
 SkeletonKingSpawn:
@@ -23,19 +23,19 @@ SkeletonKingSpawn:
   Worlds: world,world_nether
 ```
 
-In this basic example, we are making our mob `SkeletonKing` spawn with a 10% chance in our worlds called `world` and `world_nether`.
+在这个基本示例中，我们要让我们的 mob `SkeletonKing` 在名为 `world` 和 `world_nether` 的世界中以 10% 的几率生成。
 
-- `Action: ADD` we are using the [ADD](/wikis/Random-Spawns#important-differences) action to generate spawn points.
-- `Type: SkeletonKing` the [Internal Name](/Mobs/Mobs#internal_name) of the MythicMob we are spawning.
-- `Chance: 0.1` chance is a percentage out of 1, so 0.1 is 10%
-- `Priority: 10` If we have multiple randomspawns and 2 are chosen to spawn at the same location, the one with the higher priority will spawn.
-- `Worlds: world,world_nether` the mob will only spawn in these worlds, on a basic server setup this is the overworld and nether.
+- `Action: ADD` 我们正在使用 [ADD](/wikis/Random-Spawns#important-differences) 动作来产生生成点。
+- `Type: SkeletonKing` 我们正在生成的 MythicMob 的 [Internal Name (内部名称)](/Mobs/Mobs#internal_name)。
+- `Chance: 0.1` chance 是 1 分制的百分比，所以 0.1 是 10%
+- `Priority: 10` 如果我们有多个 randomspawns 并且有 2 个被选中在同一位置生成，优先级较高的那个将会生成。
+- `Worlds: world,world_nether` mob 将只在这些世界中生成，在基本的服务器设置中，这是主世界和下界。
 
-### Biomes
+### 生物群系 (Biomes)
 
-We can go further and specify the biomes our mobs spawn in too! We can do this with the Biomes option. We can add just 1 or a list of multiple biomes.
+我们可以更进一步，指定我们的 mobs 生成的生物群系！我们可以使用 Biomes 选项来做到这一点。我们可以只添加 1 个或多个生物群系的列表。
 
-Biomes uses the [Spigot Biome Names](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/Biome.html)
+Biomes 使用 [Spigot Biome Names](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/Biome.html)
 ```yaml
 SkeletonKingSpawn:
   Action: ADD
@@ -45,10 +45,10 @@ SkeletonKingSpawn:
   Worlds: world,world_nether
   Biomes: JUNGLE,FOREST,SOUL_SAND_VALLEY
 ```
-In this example our mob can spawn in the worlds `world` and `nether` and only in the biomes `JUNGLE` `FOREST` and `SOUL_SAND_VALLEY`
+在这个例子中，我们的 mob 可以在世界 `world` 和 `nether` 中生成，并且只能在 `JUNGLE`, `FOREST` 和 `SOUL_SAND_VALLEY` 生物群系中生成。
 
-### Position Type
-When using the ADD action you can set a Position Type, this tells mythic if the mob should be spawned on land or in water.
+### 位置类型 (Position Type)
+当使用 ADD 动作时，你可以设置 Position Type，这告诉 mythic mob 应该在陆地上还是水中生成。
 ```yaml
 SkeletonKingSpawn:
   Action: ADD
@@ -59,10 +59,10 @@ SkeletonKingSpawn:
   Biomes: JUNGLE,FOREST,SOUL_SAND_VALLEY
   PositionType: LAND
 ```
-Now our SkeletonKing will only spawn on land and not in oceans and rivers.
+现在我们的 SkeletonKing 将只会在陆地上生成，不会在海洋和河流中生成。
 
-### Level
-If you use the [Levels](/Mobs/Levels) system and want your mobs to spawn with a specific level, you can set that too.
+### 等级 (Level)
+如果你使用 [Levels](/Mobs/Levels) 系统并希望你的 mobs 以特定等级生成，你也可以设置它。
 ```yaml
 SkeletonKingSpawn:
   Action: ADD
@@ -72,10 +72,10 @@ SkeletonKingSpawn:
   Priority: 10
   Worlds: world,world_nether
 ```
-This would spawn our mob with a level of 4.
+这将生成等级为 4 的 mob。
 
-# Adding Conditions
-We can add almost any [Condition](/Skills/conditions) to our random spawn to further decide how we want our mobs to spawn. We can typically only use Entity and Location type conditions, the Replace action will check Entity conditions.
+# 添加条件 (Adding Conditions)
+我们可以向我们的随机生成添加几乎任何 [Condition](/Skills/conditions) 来进一步决定我们要如何生成我们的 mobs。我们通常只能使用 Entity 和 Location 类型的条件，Replace 动作将检查 Entity 条件。
 
 ```yaml
 SkeletonKingSpawn:
@@ -89,14 +89,14 @@ SkeletonKingSpawn:
   - night true
   - raining true
 ```
-In this example we have added conditions to make our mob only spawn if its both night time, and raining. All the conditions in the list must be met for the mob to spawn.
+在这个例子中，我们添加了条件，使我们的 mob 只有在既是晚上又下雨的时候才会生成。列表中的所有条件都必须满足，mob 才会生成。
 
-**Advanced Note**
+**高级说明 (Advanced Note)**
 
-Using [Composite Conditions](/Skills/conditions#composite-conditions) you can setup conditions that would match one or the other but not both.
+使用 [Composite Conditions](/Skills/conditions#composite-conditions) 你可以设置匹配其中之一但不匹配两者的条件。
 
-# Limiting
-You can use conditions to limit your mob spawns and allow only certain amounts of your mobs to spawn. The 2 most common ways to do this is using the [MobsInRadius](/skills/conditions/mobsinradius) and [MobsInChunk](/skills/conditions/mobsinchunk) conditions.
+# 限制 (Limiting)
+你可以使用 conditions 来限制你的 mob 生成并只允许生成一定数量的 mobs。做这件事最常见的 2 种方式是使用 [MobsInRadius](/skills/conditions/mobsinradius) 和 [MobsInChunk](/skills/conditions/mobsinchunk) 条件。
 ```yaml
 SkeletonKingSpawn:
   Action: ADD
@@ -111,12 +111,12 @@ SkeletonKingSpawn:
   - mobsinchunk{a=<10} true
   - mobsinradius{t=SkeletonKing;a=<3;r=64} true
 ```
-In this example we are allowing our SkeletonKing to spawn only if there is less than 10 of *any* mob in the chunk, and less than 3 SkeletonKings within a 64 block radius.
+在这个例子中，我们只允许在区块中 *任何* mob 少于 10 个，并且在 64 方块半径内 SkeletonKings 少于 3 个的情况下生成我们的 SkeletonKing。
 
-# Scaling
-This section only applies if your mobs have [Level Modifiers](/Mobs/Levels) setup.
+# 缩放 (Scaling)
+本节仅适用于如果你的 mobs 设置了 [Level Modifiers](/Mobs/Levels)。
 
-We can use [WorldScaling](/Mobs/Levels#world-scaling) to determine if the mobs level should be increased based on the distance. By default this is enabled, so if your mobs have level modifiers, and you *don't* want them to increase in level based on the world scaling, set this to false.
+我们可以使用 [WorldScaling](/Mobs/Levels#world-scaling) 来决定 mobs 等级是否应该根据距离增加。默认情况下这是启用的，所以如果你的 mobs 有等级修饰符，并且你 *不* 希望它们根据世界缩放增加等级，请将其设置为 false。
 ```yaml
 SkeletonKingSpawn:
   Action: ADD

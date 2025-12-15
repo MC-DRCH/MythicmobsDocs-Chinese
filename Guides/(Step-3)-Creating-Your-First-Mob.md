@@ -1,13 +1,13 @@
-Now that you know all the basics, how to use them and where to use them, we will create our very first mob!
+既然你已经知道了所有的基础知识，如何使用它们以及在哪里使用它们，我们将创建我们的第一个生物 (mob)！
 
-We will be creating a simple mob, a skeleton king with a couple of basic skills and items.
+我们将创建一个简单的生物，一个拥有几个基本技能和物品的骷髅王 (skeleton king)。
 
-# Mob File
+# 生物文件 (Mob File)
 `/plugins/MythicMobs/Mobs/SkeletonKing.yml`
 
-The basic Mob, here we are giving our mob an Internal ID, Type, Display, Health and Damage.
+基本的 Mob，在这里我们给我们的 mob 一个 Internal ID (内部ID), Type (类型), Display (显示名称), Health (生命值) 和 Damage (伤害)。
 
-The Internal ID of this mob will be `SkeletonKing` this must be unique to every mob, and cannot be the same as other mobs. We will use this to spawn the mob `/mm m spawn SkeletonKing`
+这个 mob 的 Internal ID 将是 `SkeletonKing`，这对每个 mob 必须是唯一的，不能与其他 mobs 相同。我们将使用它来生成 mob `/mm m spawn SkeletonKing`
 ```yaml
 SkeletonKing:
   Type: WITHER_SKELETON
@@ -16,11 +16,11 @@ SkeletonKing:
   Damage: 10
 ```
 
-Next, we will add some options to our mob.
-- `AlwaysShowName: true` makes the mobs Display appear above its head
-- `MovementSpeed: 0.2` changes how fast the mob walks around
-- `MaxCombatDistance: 25` changes the amount of blocks players can fight the mob from
-- `PreventOtherDrops: true` stops the mob type from dropping its vanilla drops
+接下来，我们将向我们的 mob 添加一些选项 (options)。
+- `AlwaysShowName: true` 使 mobs Display 显示在其头顶上方
+- `MovementSpeed: 0.2` 改变 mob 走动的速度
+- `MaxCombatDistance: 25` 改变玩家可以与 mob 战斗的方块距离
+- `PreventOtherDrops: true` 阻止 mob 类型掉落其原版掉落物
 ```yaml
 SkeletonKing:
   Type: WITHER_SKELETON
@@ -34,7 +34,7 @@ SkeletonKing:
     PreventOtherDrops: true
 ```
 
-Now we will add some Equipment, this allows us to customize how our mob looks and what weapons it uses. The items we are using here consist of a vanilla pair of boots, and 2 Mythic Items which we will create in our Items File below.
+现在我们将添加一些装备 (Equipment)，这允许我们自定义我们的 mob 的外观以及它使用的武器。我们在这里使用的物品包括一双原版靴子，和 2 个 Mythic Items，我们将在下面的 Items File 中创建它们。
 ```yaml
 SkeletonKing:
   Type: WITHER_SKELETON
@@ -52,7 +52,7 @@ SkeletonKing:
   - SkeletonKingSword HAND
 ```
 
-Since we removed the vanilla drops from the mob, we will add our own. We will handle these drops with a DropTable which we will create below.
+由于我们移除了 mob 的原版掉落物，我们将添加我们自己的。我们将使用 DropTable 来处理这些掉落物，我们将在下面创建它。
 ```yaml
 SkeletonKing:
   Type: WITHER_SKELETON
@@ -72,9 +72,9 @@ SkeletonKing:
   - SkeletonKingDrops
 ```
 
-And finally, we will add some skills to our mob to give it interesting abilities!
+最后，我们将向我们的 mob 添加一些技能 (skills) 来赋予它有趣的能力！
 
-We are adding 2 mechanics and 2 MetaSkills to the mob, the MetaSkills will be created in the skills file below. Head to the [Mechanics](/Skills/Mechanics), [Targeters](/Skills/Targeters) and [Triggers](/Skills/Triggers) pages to see what the mechanic does!
+我们向 mob 添加了 2 个 mechanics 和 2 个 MetaSkills，MetaSkills 将在下面的技能文件中创建。前往 [Mechanics](/Skills/Mechanics), [Targeters](/Skills/Targeters) 和 [Triggers](/Skills/Triggers) 页面查看机制的作用！
 ```yaml
 SkeletonKing:
   Type: WITHER_SKELETON
@@ -98,21 +98,21 @@ SkeletonKing:
   - skill{s=SummonSkeletons} @self 0.1
   - skill{s=SmashAttack} @target 0.2
 ```
-By adding 0.2 and 0.1 after some of the mechanics, we are giving them a chance to execute, meaning they won't happen 100% of the time. The chance is out of 1 so 0.2 is a 20% chance.
+通过在一些机制后添加 0.2 和 0.1，我们给它们一个执行的机会，意味着它们不会 100% 发生。机会是 1 分制的，所以 0.2 是 20% 的机会。
 
-# Skills File
+# 技能文件 (Skills File)
 `/plugins/MythicMobs/Skills/SkeletonKing.yml`
 
-The skills file will contain the MetaSkills `SummonSkeletons` and `SmashAttack` which we used in our Mob file.
+技能文件将包含我们在 Mob 文件中使用的 MetaSkills `SummonSkeletons` 和 `SmashAttack`。
 
 ### SummonSkeletons
-Our skill has an internal ID of `SummonSkeletons` which is what we will use when calling the skill, we are giving it a Cooldown of 15 seconds, meaning that once the skill is executed it can't happen again for that duration.
+我们的技能有一个 `SummonSkeletons` 的 internal ID，这是我们在调用技能时将使用的，我们给它一个 15 秒的 Cooldown (冷却时间)，这意味着一旦技能被执行，它在那段时间内不能再次发生。
 
-Mechanics:
-- [message](/mechanics/message) We are sending a message to all players in a radius of 40 around the mob, informing them of the skeletons being spawned. We are using the caster.name placeholder which will get the Display setting from our mob, and the &co placeholder which will insert a : since that can mess up the syntax if used directly.
-- [delay 20](/mechanics/delay) This adds a delay of 20 ticks (1 second) between the message and the next mechanic
-- [summon](/mechanics/summon) We are summoning 2 basic skeleton mobs which will be placed randomly 5 blocks around the Skeleton King. The summon mechanic supports vanilla mobs (like we've used) or other MythicMobs using their Internal ID.
-We are repeating the delay and summon mechanics which will spawn a total of 6 skeletons over the course of 3 seconds.
+Mechanics (机制):
+- [message](/mechanics/message) 我们向 mob 周围 40 半径内的所有玩家发送消息，通知他们骷髅正在生成。我们使用了 caster.name 占位符，它将获取我们 mob 的 Display 设置，以及 &co 占位符，它将插入一个 : 因为如果直接使用会弄乱语法。
+- [delay 20](/mechanics/delay) 这在消息和下一个机制之间添加了 20 ticks (1 秒) 的延迟
+- [summon](/mechanics/summon) 我们正在召唤 2 个基本的 skeleton mobs，它们将随机放置在 Skeleton King 周围 5 个方块内。summon 机制支持原版 mobs（像我们使用的那样）或其他使用其 Internal ID 的 MythicMobs。
+我们重复 delay 和 summon 机制，这将在 3 秒的过程中生成总共 6 个骷髅。
 
 ```yaml
 SummonSkeletons:
@@ -126,8 +126,8 @@ SummonSkeletons:
   - delay 20
   - summon{mob=SKELETON;amount=2;radius=5} @Self
 ```
-> Note that, to repeat a mechanic multiple times, you can also use the `repeat` and `repeatInterval` universal attributes
-> So, the above metaskill can be rewritten as
+> 注意，要多次重复一个机制，你也可以使用 `repeat` 和 `repeatInterval` 通用属性
+> 所以，上面的 metaskill 可以重写为
 > ```yaml
 > SummonSkeletons:
 >   Cooldown: 15
@@ -138,19 +138,19 @@ SummonSkeletons:
 > ```
 
 ### SmashAttack
-This skill causes the mob to teleport to its target, deals damage to the target and throwing them in the air.
+这个技能使 mob 传送到其目标，对目标造成伤害并将他们抛向空中。
 
-We are using a condition to ensure that the target is within a set distance, if the target is too far, then the skill won't execute.
-- [TargetWithin{d=25}]() Ensures the target is within 25 blocks of the mob
+我们使用一个 condition (条件) 来确保目标在设定的距离内，如果目标太远，那么技能就不会执行。
+- [TargetWithin{d=25}]() 确保目标在 mob 的 25 个方块内
 
-Mechanics:
-- [message](/mechanics/message) We are showing all players in a 40 block radius a message warning of the attack
-- [teleport](/mechanics/teleport) Teleporting the mob directly to the targeted player
-- [sound](/mechanics/Sound) Playing an enderman teleport sound originating at the mobs location
-- [delay](/mechanics/delay) Delaying the skill by 10 ticks
-- [damage](/mechanics/damage) Dealing 5 damage directly to all players within 5 blocks of the mob, ignoring their armor
-- [throw](/mechanics/throw) Throwing the players with velocity and Y velocity
-- [fakeexplosion](/mechanics/FakeExplosion) Causing an explosion effect which does no damage and doesn't break blocks.
+Mechanics (机制):
+- [message](/mechanics/message) 我们向 40 方块半径内的所有玩家显示一条警告攻击的消息
+- [teleport](/mechanics/teleport) 将 mob 直接传送到目标玩家
+- [sound](/mechanics/Sound) 播放源自 mob 位置的末影人传送声音
+- [delay](/mechanics/delay) 将技能延迟 10 ticks
+- [damage](/mechanics/damage) 直接对 mob 5 个方块内的所有玩家造成 5 点伤害，无视他们的护甲
+- [throw](/mechanics/throw) 以 velocity 和 Y velocity 投掷玩家
+- [fakeexplosion](/mechanics/FakeExplosion) 造成爆炸效果，不造成伤害也不破坏方块。
 ```yaml
 SmashAttack:
   Cooldown: 8
@@ -165,12 +165,12 @@ SmashAttack:
   - throw{velocity=10;velocityY=5} @PlayersInRadius{r=5}
   - fakeexplosion @Self
 ```
-# Items File
+# 物品文件 (Items File)
 `/plugins/MythicMobs/Items/SkeletonKing.yml`
 
-Now we will create the items our mob needs for its armor and weapon.
+现在我们将创建我们的 mob 所需的护甲和武器物品。
 
-First we will create our sword. We will be giving it a Display and Lore which displays when you hover over the item in your inventory, and we will be giving it enchantments. The DAMAGE_ALL enchantment is the name for Sharpness. We are adding attributes to the sword which give the holder +10 health and 10% extra movement speed.
+首先我们将创建我们的剑。我们将给它一个 Display 和 Lore，当你将鼠标悬停在库存中的物品上时会显示这些信息，我们将给它 enchantments (附魔)。DAMAGE_ALL 附魔是 Sharpness (锋利) 的名称。我们向剑添加 attributes (属性)，给予持有者 +10 生命值和 10% 额外的移动速度。
 
 ```yaml
 SkeletonKingSword:
@@ -189,7 +189,7 @@ SkeletonKingSword:
       MovementSpeed: 0.1
 ```
 
-Now we will create our crown, much like the sword above we are giving it a Display, Lore, Enchantments and Attributes. We are also adding 2 Hide flags, this will hide the Attributes and Enchants from being displayed in the items lore.
+现在我们将创建我们的皇冠，就像上面的剑一样，我们给它 Display, Lore, Enchantments 和 Attributes。我们要添加 2 个 Hide flags (隐藏标记)，这将隐藏 Attributes 和 Enchants 不在物品 lore 中显示。
 
 ```yaml
 KingsCrown:
@@ -212,14 +212,14 @@ KingsCrown:
       KnockbackResistance: 10
 ```
 
-# Drops File
+# 掉落文件 (Drops File)
 `/plugins/MythicMobs/DropTables/SkeletonKing.yml`
 
-For our drops we are creating 2 drop tables, and making the first one drop the 2nd one. We are using a condition to make sure that items from the 2nd drop table only drop if the mob dies at night.
+对于我们的掉落物，我们创建了 2 个掉落表，并让第一个掉落第二个。我们使用一个 condition 来确保第二个掉落表中的物品只有在 mob 在夜间死亡时才会掉落。
 
-The format for drops is `<Drop Type> <Amount> <Chance>` so in our first drop table we are dropping 1 of the SkeletonKingItemDrops droptable 100% of the time and dropping a random amount of EXP between 100 and 150. In the SkeletonKingItemDrops we are giving the Crown a 1% Chance of dropping and the Sword a 10% chance of dropping. 
+掉落的格式是 `<Drop Type> <Amount> <Chance>` 所以在我们的第一个掉落表中，我们要 100% 的时间掉落 1 个 SkeletonKingItemDrops 掉落表，并掉落 100 到 150 之间的随机数量的 EXP。在 SkeletonKingItemDrops 中，我们给 Crown 1% 的掉落几率，给 Sword 10% 的掉落几率。
 
-We are using MinItems and MaxItems to indicate how many items we want the droptable to drop altogether, it will drop either 1 or 2 drops from the list. This is not the total amount of individual items, since the gold nuggets and diamonds have a range of items, they could drop 64 nuggets and 12 diamonds, which still fits into the MaxItems being 2.
+我们使用 MinItems 和 MaxItems 来指示我们希望掉落表总共掉落多少物品，它将从列表中掉落 1 或 2 个掉落物。这不是单个物品的总量，因为金粒和钻石有物品数量范围，它们可能掉落 64 个金粒和 12 个钻石，这仍然符合 MaxItems 为 2 的情况。
 
 ```yaml
 SkeletonKingDrops:
@@ -239,21 +239,21 @@ SkeletonKingItemDrops:
   - DIAMOND 1-12 0.8
 ```
 
-# Testing
-Now you have created all the files needed for our custom mob! The next thing to do is head in-game and use `/mm reload` to load the mob and its items into the server, then spawn it with `/mm m spawn SkeletonKing` and checking it works!
+# 测试 (Testing)
+现在你已经创建了我们的自定义 mob 所需的所有文件！接下来要做的是进入游戏并使用 `/mm reload` 将 mob 及其 items 加载到服务器中，然后使用 `/mm m spawn SkeletonKing` 生成它并检查它是否工作！
 
-# Random Spawn File
+# 随机生成文件 (Random Spawn File)
 `/plugins/MythicMobs/RandomSpawns/SkeletonKing.yml`
 
-Now that you have your mob, you may want to make it spawn randomly in the world. We can setup a simple RandomSpawns file which will make that happen!
+现在你有了你的 mob，你可能想让它在世界中随机生成。我们可以设置一个简单的 RandomSpawns 文件来实现这一点！
 
-RandomSpawns are fairly easy to use, and you can find the information on creating them on their wiki page. 
+RandomSpawns 使用起来相当简单，你可以在他们的 wiki 页面上找到有关创建它们的信息。
 
-For this guide we will be making a basic one which spawns our Skeleton King outside at night time. We will be using the REPLACE action which replaces a vanilla mob spawn with our custom mob, and giving it a condition to make it only replace Skeletons.
+对于本指南，我们将制作一个基本的生成，使我们的 Skeleton King 在夜间生成在室外。我们将使用 REPLACE 动作，它用我们的自定义 mob 替换原版 mob 生成，并给它一个条件，使它只替换 Skeletons。
 
-We are using a chance of `0.005` which will give the spawn a 0.5% chance of replacing a skeleton, every time a skeleton spawns.
+我们使用的几率是 `0.005`，这将使生成有 0.5% 的几率替换一个 skeleton，每次 skeleton 生成时。
 
-Make sure to replace `world` with the name of the world (or a list of worlds seperated by ,) you want the mob to spawn in.
+确保将 `world` 替换为你希望 mob 生成的世界名称（或用 , 分隔的世界列表）。
 
 ```yaml
 RandomSkeletonKing:
